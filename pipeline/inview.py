@@ -146,6 +146,8 @@ def _build_grid_kernel():
                     else:
                         c0 = int(np.floor((np.degrees(lms) - dl + 180.0) / step))
                         c1 = int(np.floor((np.degrees(lms) + dl + 180.0) / step))
+                        if c1 - c0 + 1 >= nlon:   # span reaches all the way round: visit each column once
+                            c0, c1 = 0, nlon - 1
                     for cc in range(c0, c1 + 1):
                         c = cc % nlon
                         i = r * nlon + c
@@ -204,6 +206,44 @@ def array_module(engine):
         import cupy as cp
         return cp, cp.asnumpy
     return np, np.asarray
+
+
+_point_numba = None
+
+
+def point_counts_f64(P, U, sats, eps_list):
+    """float64 exact counts at arbitrary ground points (cities, check samples) on the CPU."""
+    global _point_numba
+    if _point_numba is None:
+        import numba as nb
+
+        @nb.njit(parallel=True, cache=True)
+        def k(P, U, S, sins, out):
+            for i in nb.prange(P.shape[0]):
+                for j in range(S.shape[0]):
+                    dx, dy, dz = S[j, 0] - P[i, 0], S[j, 1] - P[i, 1], S[j, 2] - P[i, 2]
+                    se = (dx * U[i, 0] + dy * U[i, 1] + dz * U[i, 2]) / np.sqrt(dx * dx + dy * dy + dz * dz)
+                    for q in range(sins.shape[0]):
+                        if se >= sins[q]:
+                            out[q, i] += 1
+        _point_numba = k
+    S = np.ascontiguousarray(sats[np.isfinite(sats).all(axis=1)], dtype=np.float64)
+    out = np.zeros((len(eps_list), len(P)), dtype=np.int32)
+    _point_numba(np.ascontiguousarray(P, dtype=np.float64), np.ascontiguousarray(U, dtype=np.float64), S,
+                 np.sin(np.radians(np.array(eps_list, float))), out)
+    return {e: out[q] for q, e in enumerate(eps_list)}
+
+
+def open_counts(run_dir):
+    """Per-minute counts saved by run_day.py (uint8 memmap [minute][cell]), or None."""
+    from pathlib import Path
+    import json
+    run_dir = Path(run_dir)
+    f, s = run_dir / "counts.u8", run_dir / "summary.json"
+    if not (f.exists() and s.exists()):
+        return None
+    sm = json.loads(s.read_text())
+    return np.memmap(f, dtype=np.uint8, mode="r", shape=(sm["n_epochs"], sm["n_points"]))
 
 
 def make_counter(p, u, engine="gpu"):

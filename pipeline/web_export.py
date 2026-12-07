@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inview import array_module, ground_grid, make_counter  # noqa: E402
+from inview import array_module, ground_grid, make_counter, open_counts, point_counts_f64  # noqa: E402
 from to_itrf import rotation_matrices  # noqa: E402
 
 NODE_STEP_MIN = 5    # satellite position nodes (5 min: max interpolation error ~40 m, see checks)
@@ -126,9 +126,13 @@ def main():
         sums = cp.zeros((nwin, 720, 1440), dtype=cp.float32)
         anyz = cp.zeros((nwin, 720, 1440), dtype=cp.bool_)
         nin = np.zeros(nwin)
+        saved = open_counts(run)
         for e in range(m):
             w = e // GRID_WIN_MIN if e < m - 1 else nwin - 1
-            c = gc.counts(gc.upload_sats(itrf[:, e, :]), eps).reshape(720, 1440)
+            if saved is not None:
+                c = cp.asarray(saved[e]).reshape(720, 1440)
+            else:
+                c = gc.counts(gc.upload_sats(itrf[:, e, :]), eps).reshape(720, 1440)
             sums[w] += c
             anyz[w] |= (c == 0)
             nin[w] += 1
@@ -156,16 +160,25 @@ def main():
     if a.pop:
         pop = np.load(a.pop).ravel()
         cells = np.sort(rng.choice(np.flatnonzero(pop > 0), a.sample_cells, replace=False))
-        from inview import GpuCounter
-        gs = GpuCounter(p[cells], u[cells])  # validation sample: GPU kernel only
-        sample = {"cells": cells.tolist(), "lon": lon[cells].tolist(), "lat": lat[cells].tolist(), "eps": []}
-        for run in a.runs:
-            eps = json.loads((Path(run) / "summary.json").read_text())["eps_deg"]
-            arr = np.zeros((m, len(cells)), dtype=np.uint8)
-            for e in range(m):
-                arr[e] = to_np(gs.counts(gs.upload_sats(itrf[:, e, :]), eps))
-            arr.tofile(out / f"sample_counts_e{int(eps)}.bin")
-            sample["eps"].append(int(eps))
+        # reference counts at the sample: the CUDA kernel on a GPU, float64 exact on the CPU
+        eps_all = [int(json.loads((Path(r) / "summary.json").read_text())["eps_deg"]) for r in a.runs]
+        sample = {"cells": cells.tolist(), "lon": lon[cells].tolist(), "lat": lat[cells].tolist(), "eps": eps_all,
+                  "reference": "CUDA kernel (float32)" if a.engine == "gpu" else "float64 exact test (CPU)"}
+        arrs = {e: np.zeros((m, len(cells)), dtype=np.uint8) for e in eps_all}
+        if a.engine == "gpu":
+            from inview import GpuCounter
+            gs = GpuCounter(p[cells], u[cells])
+        for e in range(m):
+            if a.engine == "gpu":
+                sd = gs.upload_sats(itrf[:, e, :])
+                for q in eps_all:
+                    arrs[q][e] = to_np(gs.counts(sd, q))
+            else:
+                c = point_counts_f64(p[cells], u[cells], itrf[:, e, :], eps_all)
+                for q in eps_all:
+                    arrs[q][e] = np.minimum(c[q], 255)
+        for q in eps_all:
+            arrs[q].tofile(out / f"sample_counts_e{q}.bin")
         (out / "sample.json").write_text(json.dumps(sample))
     (out / "checks.json").write_text(json.dumps(checks, indent=1))
     print(json.dumps({k: v for k, v in checks.items() if not k.startswith("grid")}, indent=1))

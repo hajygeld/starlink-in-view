@@ -1,0 +1,10 @@
+{
+ "engine": "shapely 2.2.0 / GEOS 3.14.1 STRtree, prepared",
+ "workers": 16,
+ "points": 42569168,
+ "pairs": 42144457,
+ "elapsed_s": 328.40290323699946,
+ "assigned_pop": 8114290606.559105,
+ "row_groups": 62,
+ "endpoint": "aggregated (cell, adm0, pop) in host memory, from Parquet on disk"
+}

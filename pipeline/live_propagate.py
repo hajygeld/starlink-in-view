@@ -93,10 +93,12 @@ def main():
     info = {"tag": tag, "t0_utc": t0.isoformat(), "hours": a.hours, "n_omm": len(recs), "n_used": int(ok.sum()),
             "dropped": int((~ok).sum()), "eop": src,
             "epoch_age_h_at_t0": {"min": float(age_h.min()), "median": float(np.median(age_h)), "max": float(age_h.max())},
-            "fit_rms_km": {"median": float(np.nanmedian(rms[ok])), "p95": float(np.nanquantile(rms[ok], 0.95))}}
+            "fit_rms_km": {"median": float(np.nanmedian(rms[ok])), "p95": float(np.nanquantile(rms[ok], 0.95))},
+            "built_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "epoch_unix_by_norad": {str(int(n)): float(e) for n, e in zip(norad[ok], epochs[ok])}}
     (out / f"propagate_{tag}.json").write_text(json.dumps(info, indent=1))
     (out / "latest.txt").write_text(tag)
-    print(json.dumps(info, indent=1))
+    print(json.dumps({k: v for k, v in info.items() if k != "epoch_unix_by_norad"}, indent=1))
 
 
 if __name__ == "__main__":

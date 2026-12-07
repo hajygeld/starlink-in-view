@@ -1,0 +1,20 @@
+{
+ "eps_deg": 25.0,
+ "grid_deg": 0.25,
+ "n_points": 1036800,
+ "n_sats": 11176,
+ "n_epochs": 1441,
+ "min_height_km": 0.0,
+ "pair_tests": 16697265868800,
+ "kernel_s_total": 13.689128037452697,
+ "loop_s_total": 21.36366941,
+ "load_s": 0.2760939719999982,
+ "pair_tests_per_s_kernel": 1219746489558.517,
+ "pop_total": 8191988536.304918,
+ "pop_mean_day": 48.83240288873079,
+ "worst_minute_pop_ge_1": 1.0000000000000002,
+ "worst_minute_min_populated": 3,
+ "cells_ever_zero": 0,
+ "populated_cells_ever_zero": 0,
+ "pop_in_cells_ever_zero": 0.0
+}

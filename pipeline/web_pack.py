@@ -15,7 +15,10 @@ Satellite positions use an exact-error-bounded predictive code:
     float32 init   [sat][P][3]        (first P nodes, exact)
     int16 resid    [sat][xyz][K-P]    byte-plane shuffled: all low bytes, then all high bytes
 
-    python pipeline/web_pack.py web/data web/pub
+    python pipeline/web_pack.py web/data web/pub [--binary]
+
+  --binary writes plain gzip files (.gz) instead of gzip+base64 text (.txt). Use it where
+  the host serves binary files (GitHub Pages); artifacts only serve text types.
 """
 from __future__ import annotations
 
@@ -36,8 +39,17 @@ def b64gz(raw: bytes) -> str:
     return base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode("ascii")
 
 
+def write_packed(path_noext: Path, raw: bytes, binary: bool) -> str:
+    if binary:
+        path_noext.with_suffix(".gz").write_bytes(gzip.compress(raw, 9, mtime=0))
+        return path_noext.name + ".gz"
+    path_noext.with_suffix(".txt").write_text(b64gz(raw))
+    return path_noext.name + ".txt"
+
+
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+    binary = "--binary" in sys.argv[3:]
     dst.mkdir(parents=True, exist_ok=True)
     meta = json.loads((src / "sats.json").read_text())
     n = len(meta["norad"])
@@ -65,21 +77,25 @@ def main():
     shuffled = r16.view(np.uint8).reshape(-1, 2).T.copy().tobytes()
     init = np.ascontiguousarray(X[:P].transpose(1, 0, 2)).astype("<f4")
     blob = coef.astype("<f8").tobytes() + init.tobytes() + shuffled
-    (dst / "pos.txt").write_text(b64gz(blob))
-    np.ascontiguousarray(Xh[:, :50, :]).astype("<f8").tofile(dst.parent / "pos_reference_check.f64")  # first 50 sats, [node][sat][xyz], for the JS decode check
+    pos_name = write_packed(dst / "pos", blob, binary)
+    np.ascontiguousarray(Xh[:, :50, :]).astype("<f8").tofile(src / "pos_reference_check.f64")  # first 50 sats, [node][sat][xyz], for the JS decode check
 
     meta2 = {k: v for k, v in meta.items() if k not in ("sats_files", "nodes_per_file")}
-    meta2["positions"] = {"file": "pos.txt", "encoding": "gzip+base64", "order": P, "quantum_km": Q_KM,
+    meta2["positions"] = {"file": pos_name, "encoding": "gzip" if binary else "gzip+base64", "order": P, "quantum_km": Q_KM,
                           "n_sats": n, "n_nodes": int(K), "max_reconstruction_error_m": err_m}
     (dst / "sats.json").write_text(json.dumps(meta2))
 
-    sizes = {"pos.txt": (dst / "pos.txt").stat().st_size}
+    sizes = {pos_name: (dst / pos_name).stat().st_size}
+    files = {"positions": pos_name}
     for f in ["rot.bin", "pop_025.bin", "static_e25.bin", "static_e40.bin", "grid_e25.bin", "grid_e40.bin"]:
-        name = f.replace(".bin", ".txt")
-        (dst / name).write_text(b64gz((src / f).read_bytes()))
-        sizes[name] = (dst / name).stat().st_size
-    for f in ["methods.json", "cities.json", "countries.json", "borders.json", "cividis.json", "checks.json", "browser_vs_kernel.json"]:
-        shutil.copy(src / f, dst / f)
+        if (src / f).exists():
+            name = write_packed(dst / f.replace(".bin", ""), (src / f).read_bytes(), binary)
+            files[f.replace(".bin", "")] = name
+            sizes[name] = (dst / name).stat().st_size
+    for f in ["cities.json", "countries.json", "borders.json", "cividis.json", "checks.json", "browser_vs_kernel.json", "methods.json"]:
+        if (src / f).exists():
+            shutil.copy(src / f, dst / f)
+    (dst / "files.json").write_text(json.dumps(files))
     print(f"positions: order {P}, quantum {Q_KM * 1000:.0f} m, max reconstruction error {err_m:.3f} m")
     for k, v in sizes.items():
         print(f"  {k:16s} {v / 1e6:6.2f} MB")

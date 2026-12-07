@@ -1,0 +1,38 @@
+[
+ {
+  "city": "Copenhagen",
+  "lat": 55.6805,
+  "sat_minutes_above_40": 21632,
+  "share_53": 0.6756194526627219,
+  "share_70+polar": 0.3243805473372781,
+  "share_33/43": 0.0,
+  "median_highest_53_deg": 56.65269149445328
+ },
+ {
+  "city": "Moscow",
+  "lat": 55.7522,
+  "sat_minutes_above_40": 21068,
+  "share_53": 0.6697835580026581,
+  "share_70+polar": 0.33021644199734196,
+  "share_33/43": 0.0,
+  "median_highest_53_deg": 55.90998067780574
+ },
+ {
+  "city": "Stockholm",
+  "lat": 59.3508,
+  "sat_minutes_above_40": 8134,
+  "share_53": 0.0,
+  "share_70+polar": 1.0,
+  "share_33/43": 0.0,
+  "median_highest_53_deg": 30.370402952617233
+ },
+ {
+  "city": "Saint Petersburg",
+  "lat": 59.9411,
+  "sat_minutes_above_40": 8248,
+  "share_53": 0.0,
+  "share_70+polar": 1.0,
+  "share_33/43": 0.0,
+  "median_highest_53_deg": 27.708438267052248
+ }
+]

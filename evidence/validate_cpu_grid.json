@@ -1,0 +1,50 @@
+[
+ {
+  "epoch": 0,
+  "eps": 25,
+  "cpu_binned_s": 0.0888944709999997,
+  "threads": 16,
+  "binned_vs_f64_ref_mismatch": 0,
+  "binned_vs_gpu_mismatch": 27
+ },
+ {
+  "epoch": 0,
+  "eps": 40,
+  "cpu_binned_s": 0.05133697899999845,
+  "threads": 16,
+  "binned_vs_f64_ref_mismatch": 0,
+  "binned_vs_gpu_mismatch": 12
+ },
+ {
+  "epoch": 480,
+  "eps": 25,
+  "cpu_binned_s": 0.0925018489999978,
+  "threads": 16,
+  "binned_vs_f64_ref_mismatch": 0,
+  "binned_vs_gpu_mismatch": 26
+ },
+ {
+  "epoch": 480,
+  "eps": 40,
+  "cpu_binned_s": 0.06948935599999828,
+  "threads": 16,
+  "binned_vs_f64_ref_mismatch": 0,
+  "binned_vs_gpu_mismatch": 13
+ },
+ {
+  "epoch": 960,
+  "eps": 25,
+  "cpu_binned_s": 0.10568522400000191,
+  "threads": 16,
+  "binned_vs_f64_ref_mismatch": 0,
+  "binned_vs_gpu_mismatch": 29
+ },
+ {
+  "epoch": 960,
+  "eps": 40,
+  "cpu_binned_s": 0.05693589199999849,
+  "threads": 16,
+  "binned_vs_f64_ref_mismatch": 0,
+  "binned_vs_gpu_mismatch": 9
+ }
+]

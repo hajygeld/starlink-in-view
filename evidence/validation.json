@@ -1,0 +1,73 @@
+{
+ "grid_deg": 0.25,
+ "n_points": 1036800,
+ "n_sats": 11178,
+ "eps_deg": 25.0,
+ "epochs": [
+  {
+   "epoch_index": 0,
+   "utc": "2026-12-04T00:00:00",
+   "gpu_s": 0.01006722179999997,
+   "cpu_s": 10.034905696999886,
+   "gpu_vs_cpu_mismatch_points": 27,
+   "gpu_vs_cpu_max_abs_diff": 1,
+   "cpu_vs_brute_mismatch_points": 0,
+   "mean_count": 41.816305941358024,
+   "max_count": 101,
+   "frac_points_zero": 0.0,
+   "pair_tests_gpu": 11589350400
+  },
+  {
+   "epoch_index": 360,
+   "utc": "2026-12-04T06:00:00",
+   "gpu_s": 0.019843600800004423,
+   "cpu_s": 7.761407623999958,
+   "gpu_vs_cpu_mismatch_points": 25,
+   "gpu_vs_cpu_max_abs_diff": 1,
+   "cpu_vs_brute_mismatch_points": 0,
+   "mean_count": 41.75301986882716,
+   "max_count": 100,
+   "frac_points_zero": 0.0,
+   "pair_tests_gpu": 11589350400
+  },
+  {
+   "epoch_index": 720,
+   "utc": "2026-12-04T12:00:00",
+   "gpu_s": 0.013152108600024803,
+   "cpu_s": 7.432068381000136,
+   "gpu_vs_cpu_mismatch_points": 22,
+   "gpu_vs_cpu_max_abs_diff": 1,
+   "cpu_vs_brute_mismatch_points": 0,
+   "mean_count": 41.83960648148148,
+   "max_count": 105,
+   "frac_points_zero": 0.0,
+   "pair_tests_gpu": 11589350400
+  },
+  {
+   "epoch_index": 1080,
+   "utc": "2026-12-04T18:00:00",
+   "gpu_s": 0.01373422980000214,
+   "cpu_s": 7.346897117000026,
+   "gpu_vs_cpu_mismatch_points": 26,
+   "gpu_vs_cpu_max_abs_diff": 1,
+   "cpu_vs_brute_mismatch_points": 0,
+   "mean_count": 41.84345582561728,
+   "max_count": 110,
+   "frac_points_zero": 0.0,
+   "pair_tests_gpu": 11589350400
+  },
+  {
+   "epoch_index": 1440,
+   "utc": "2026-12-05T00:00:00",
+   "gpu_s": 0.013373481799999355,
+   "cpu_s": 7.16645992299982,
+   "gpu_vs_cpu_mismatch_points": 16,
+   "gpu_vs_cpu_max_abs_diff": 1,
+   "cpu_vs_brute_mismatch_points": 0,
+   "mean_count": 41.72316165123457,
+   "max_count": 104,
+   "frac_points_zero": 0.0,
+   "pair_tests_gpu": 11589350400
+  }
+ ]
+}

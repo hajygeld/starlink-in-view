@@ -213,7 +213,7 @@
   "cells_populated": {
    "cugeo": {
     "engine": "cuGeo geometry (GPU)",
-    "library": "/home/hajyg/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
+    "library": "~/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
     "cuda_sdk": [
      "0.1.0",
      "cuda-cpp",
@@ -253,7 +253,7 @@
   "cells_all": {
    "cugeo": {
     "engine": "cuGeo geometry (GPU)",
-    "library": "/home/hajyg/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
+    "library": "~/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
     "cuda_sdk": [
      "0.1.0",
      "cuda-cpp",

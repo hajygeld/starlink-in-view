@@ -1,0 +1,56 @@
+[
+ {
+  "points": 1000,
+  "sats": 11178,
+  "pairs_tested": 11178000,
+  "use_spheroid": true,
+  "seconds": 1.7878639749997092,
+  "pairs_per_s": 6252153.495067665,
+  "pairs_within": 79192
+ },
+ {
+  "points": 1000,
+  "sats": 11178,
+  "pairs_tested": 11178000,
+  "use_spheroid": false,
+  "seconds": 0.7600257829999464,
+  "pairs_per_s": 14707395.78844102,
+  "pairs_within": 79390
+ },
+ {
+  "points": 4000,
+  "sats": 11178,
+  "pairs_tested": 44712000,
+  "use_spheroid": true,
+  "seconds": 7.367641474000266,
+  "pairs_per_s": 6068699.210973358,
+  "pairs_within": 314589
+ },
+ {
+  "points": 4000,
+  "sats": 11178,
+  "pairs_tested": 44712000,
+  "use_spheroid": false,
+  "seconds": 3.0037682950005546,
+  "pairs_per_s": 14885302.59621498,
+  "pairs_within": 315073
+ },
+ {
+  "points": 16000,
+  "sats": 11178,
+  "pairs_tested": 178848000,
+  "use_spheroid": true,
+  "seconds": 29.900290550000136,
+  "pairs_per_s": 5981480.337153419,
+  "pairs_within": 948662
+ },
+ {
+  "points": 16000,
+  "sats": 11178,
+  "pairs_tested": 178848000,
+  "use_spheroid": false,
+  "seconds": 11.932200885999919,
+  "pairs_per_s": 14988684.963378618,
+  "pairs_within": 948372
+ }
+]

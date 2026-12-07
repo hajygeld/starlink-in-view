@@ -1,0 +1,20 @@
+{
+ "engine": "cuGeo geometry (GPU)",
+ "library": "~/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
+ "cuda_sdk": [
+  "0.1.0",
+  "cuda-cpp",
+  "postgis:3.6.4:geometry:xy"
+ ],
+ "rows_out": 342928,
+ "times_s": [
+  0.6484579250000024,
+  0.08585715700019136,
+  0.08469519799973568,
+  0.08671997300007206,
+  0.1035255319998214
+ ],
+ "cold_s": 0.6484579250000024,
+ "warm_median_s": 0.08671997300007206,
+ "endpoint": "Arrow table in host memory, from Parquet files on disk (includes file read)"
+}
