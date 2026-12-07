@@ -1,0 +1,39 @@
+{
+ "interpolation": {
+  "node_step_min": 5,
+  "lagrange_points": 8,
+  "storage": "float32",
+  "sats_checked": 600,
+  "epochs_checked": 1441,
+  "max_err_km": 0.03910843916685713,
+  "p99_err_km": 0.002743768424541877,
+  "median_err_km": 0.0008268271653836584
+ },
+ "shells": {
+  "33\u00b0": 52,
+  "43\u00b0": 3600,
+  "53\u00b0": 5035,
+  "70\u00b0": 977,
+  "97.6\u00b0 polar": 1514
+ },
+ "grid_e25": {
+  "windows": 145,
+  "shape": [
+   180,
+   360
+  ],
+  "cells_025_with_gap": 0,
+  "all_gap_cells_flagged_in_animation": true,
+  "bytes": 10570500
+ },
+ "grid_e40": {
+  "windows": 145,
+  "shape": [
+   180,
+   360
+  ],
+  "cells_025_with_gap": 258890,
+  "all_gap_cells_flagged_in_animation": true,
+  "bytes": 10570500
+ }
+}

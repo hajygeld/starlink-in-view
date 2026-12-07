@@ -1,0 +1,28 @@
+{
+ "decode": {
+  "seconds": 0.197,
+  "checked_values": 43350,
+  "mismatches": 0
+ },
+ "cells": 1000,
+ "minutes": 1441,
+ "seconds": 70.412,
+ "by_eps": {
+  "25": {
+   "compared": 1441000,
+   "mismatched": 236,
+   "maxAbs": 1,
+   "zeroKernel": 0,
+   "zeroBoth": 0,
+   "mismatch_rate": 0.00016377515614156835
+  },
+  "40": {
+   "compared": 1441000,
+   "mismatched": 95,
+   "maxAbs": 1,
+   "zeroKernel": 499,
+   "zeroBoth": 499,
+   "mismatch_rate": 0.00006592643997224149
+  }
+ }
+}
