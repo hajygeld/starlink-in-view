@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--hours", type=float, default=24.0)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--min-height-km", type=float, default=150.0, help="drop decayed/invalid propagations")
+    ap.add_argument("--reused-download", type=float, default=None,
+                    help="Unix time of an earlier SupGP download reused because CelesTrak could not be reached")
     a = ap.parse_args()
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
 
@@ -95,6 +97,8 @@ def main():
             "epoch_age_h_at_t0": {"min": float(age_h.min()), "median": float(np.median(age_h)), "max": float(age_h.max())},
             "fit_rms_km": {"median": float(np.nanmedian(rms[ok])), "p95": float(np.nanquantile(rms[ok], 0.95))},
             "built_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "reused_download_utc": (dt.datetime.fromtimestamp(a.reused_download, dt.timezone.utc).isoformat(timespec="minutes")
+                                    if a.reused_download else None),
             "epoch_unix_by_norad": {str(int(n)): float(e) for n, e in zip(norad[ok], epochs[ok])}}
     (out / f"propagate_{tag}.json").write_text(json.dumps(info, indent=1))
     (out / "latest.txt").write_text(tag)

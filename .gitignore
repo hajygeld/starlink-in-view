@@ -2,3 +2,5 @@ work/
 site/
 __pycache__/
 *.pyc
+
+cache/
