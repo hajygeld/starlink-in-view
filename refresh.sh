@@ -21,4 +21,5 @@ python pipeline/live_build.py --tag "$TAG" --data work/live --validated static/m
   --places static/places.csv --ne static/countries.csv --static-dir static --engine "$ENGINE" --out site/data
 python web/build_page.py site/index.html
 cp web/thumb.png site/thumb.png
+rm -rf site/data_raw site/pos_reference_check.f64   # intermediates, not part of the site
 echo "site built for window $TAG"
