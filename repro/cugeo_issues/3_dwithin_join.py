@@ -1,26 +1,19 @@
-"""cuGeo issue: the geography ST_DWithin join compares every pair.
+"""Geography ST_DWithin joins in cuGeo compare every pair.
 
-Self-contained reproduction with seeded synthetic data shaped like the original workload
-(the original used Starlink positions derived from SpaceX predictions; they are not needed here):
-  places      173,251 random points (always generated; runs use the first N), uniform on the sphere
-              within +/-72 degrees latitude, so the data never depends on the sizes requested
-  satellites  11,178 random sub-satellite points within +/-82 degrees, radius 400 to 1,000 km each
+Uses seeded synthetic data shaped like the original workload:
+  places      random points within 72 degrees of the equator (173,251 are generated,
+              and each run uses the first N, so the data doesn't depend on the sizes)
+  satellites  11,178 random points within 82 degrees, each with a radius of 400 to 1,000 km
 
-It measures:
-  1. the unfiltered geography join at growing sizes (spheroid and sphere): time should grow in
-     proportion to places x satellites, at a roughly constant number of pairs per second;
-  2. the same join with a conservative planar prefilter written in SQL: counts must be identical
-     at every place, and it should be faster;
-  3. the planar prefilter alone, and (optionally) two rewrites that give the same time.
+For each size it times the plain join with the spheroid and with the sphere. Then it runs the
+same join with a planar prefilter written in SQL, checks that every place gets the same count,
+and exits with status 1 if any count differs.
 
-The process exits with status 1 if any count differs. Run with cuGeo's Python environment
-(see 1_bare_cmake.sh stage uv):
     export CUGEO_GEOMETRY_CUDF_LIBRARY=.../libcugeo_geometry_cudf.so
-    .venv/bin/python repro/3_dwithin_join.py --sizes 1000,4000,16000 --compare-at 16000 [--full 173251] [--variants]
-Run `nvidia-smi --query-gpu=utilization.gpu --format=csv -l 1` alongside to see GPU load.
-"""
-from __future__ import annotations
+    python 3_dwithin_join.py --sizes 1000,4000,16000 --compare-at 16000 [--full 173251] [--variants]
 
+To watch the GPU while it runs: nvidia-smi --query-gpu=utilization.gpu --format=csv -l 1
+"""
 import argparse
 import json
 import struct
@@ -30,164 +23,184 @@ from pathlib import Path
 
 import cugeo.geometry as geo
 
-geo.build_identity()  # load cuGeo before pyarrow (see issue 2)
+# Load cuGeo's native library before pyarrow pulls in the system OpenSSL (see the OpenSSL report).
+geo.build_identity()
 
 import numpy as np  # noqa: E402
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 
-R_MEAN_M = 6371008.8
-MARGIN_DEG = 0.3
+EARTH_RADIUS_M = 6371008.8
+MARGIN_DEG = 0.3  # covers the difference between the sphere and the WGS 84 ellipsoid for these radii
 
-
-def wkb(lon, lat):
-    return pa.array([struct.pack("<BIdd", 1, 1, float(x), float(y)) for x, y in zip(lon, lat)], pa.binary())
-
-
-def sphere_points(rng, n, latmax):
-    s = np.sin(np.radians(latmax))
-    lat = np.degrees(np.arcsin(rng.uniform(-s, s, n)))
-    lon = rng.uniform(-180, 180, n)
-    return lon, lat
-
-
-def prefilter_rows(lon, lat, radius_m):
-    """Planar bound that never drops a true pair (see issue text), with antimeridian copies."""
-    theta = np.degrees(radius_m / R_MEAN_M) + MARGIN_DEG
-    polar = np.abs(lat) + theta >= 90.0
-    ratio = np.sin(np.radians(theta)) / np.cos(np.radians(lat))
-    dlon = np.where(polar | (ratio >= 1), 180.0, np.degrees(np.arcsin(np.clip(ratio, 0, 1))))
-    rdeg = np.where(polar | (dlon >= 180.0), 1000.0, np.sqrt(theta ** 2 + dlon ** 2))
-    idx = np.arange(len(lon))
-    east = idx[(~polar) & (lon + dlon > 180.0)]
-    west = idx[(~polar) & (lon - dlon < -180.0)]
-    rows = np.concatenate([idx, east, west])
-    plon = np.concatenate([lon, lon[east] - 360.0, lon[west] + 360.0])
-    assert (rdeg[rows][rdeg[rows] < 1000] < 180).all()
-    return rows, plon, rdeg
-
-
-UNFILTERED = """
+PLAIN = """
 SELECT p.cell AS cell, COUNT(*) AS n
 FROM points p JOIN sats s
   ON ST_DWithin(ST_GeomFromWKB(p.geometry, 4326)::geography,
-                ST_GeomFromWKB(s.geometry, 4326)::geography, s.radius_m, {mode})
+                ST_GeomFromWKB(s.geometry, 4326)::geography, s.radius_m, {spheroid})
 GROUP BY p.cell"""
-PREFILTERED = """
+
+FILTERED = """
 SELECT p.cell AS cell, COUNT(*) AS n
 FROM points p JOIN sats_pf s
   ON ST_DWithin(ST_GeomFromWKB(p.geometry), ST_GeomFromWKB(s.geom_pl), s.rdeg)
  AND ST_DWithin(ST_GeomFromWKB(p.geometry, 4326)::geography,
                 ST_GeomFromWKB(s.geom_ll, 4326)::geography, s.radius_m, true)
 GROUP BY p.cell"""
+
 PLANAR_ONLY = """
-SELECT COUNT(*) AS candidates FROM points p JOIN sats_pf s
+SELECT COUNT(*) AS candidates
+FROM points p JOIN sats_pf s
   ON ST_DWithin(ST_GeomFromWKB(p.geometry), ST_GeomFromWKB(s.geom_pl), s.rdeg)"""
+
 TWO_STAGE = """
-SELECT c.cell AS cell, COUNT(*) AS n FROM (
-  SELECT p.cell AS cell, p.geometry AS pg, s.geom_ll AS sg, s.radius_m AS radius_m
-  FROM points p JOIN sats_pf s ON ST_DWithin(ST_GeomFromWKB(p.geometry), ST_GeomFromWKB(s.geom_pl), s.rdeg)) c
-WHERE ST_DWithin(ST_GeomFromWKB(c.pg, 4326)::geography, ST_GeomFromWKB(c.sg, 4326)::geography, c.radius_m, true)
+SELECT c.cell AS cell, COUNT(*) AS n
+FROM (SELECT p.cell AS cell, p.geometry AS pg, s.geom_ll AS sg, s.radius_m AS radius_m
+      FROM points p JOIN sats_pf s
+        ON ST_DWithin(ST_GeomFromWKB(p.geometry), ST_GeomFromWKB(s.geom_pl), s.rdeg)) c
+WHERE ST_DWithin(ST_GeomFromWKB(c.pg, 4326)::geography,
+                 ST_GeomFromWKB(c.sg, 4326)::geography, c.radius_m, true)
 GROUP BY c.cell"""
+
 PRECAST = """
 SELECT p.cell AS cell, COUNT(*) AS n
-FROM (SELECT cell, ST_GeomFromWKB(geometry) AS g, ST_GeomFromWKB(geometry, 4326)::geography AS gg FROM points) p
-JOIN (SELECT radius_m, rdeg, ST_GeomFromWKB(geom_pl) AS g, ST_GeomFromWKB(geom_ll, 4326)::geography AS gg FROM sats_pf) s
+FROM (SELECT cell, ST_GeomFromWKB(geometry) AS g,
+             ST_GeomFromWKB(geometry, 4326)::geography AS gg FROM points) p
+JOIN (SELECT radius_m, rdeg, ST_GeomFromWKB(geom_pl) AS g,
+             ST_GeomFromWKB(geom_ll, 4326)::geography AS gg FROM sats_pf) s
   ON ST_DWithin(p.g, s.g, s.rdeg) AND ST_DWithin(p.gg, s.gg, s.radius_m, true)
 GROUP BY p.cell"""
 
 
-def timed(q, tables, reps=2):
-    geo.sql(q, tables=tables).to_arrow()  # warm-up
-    best, res = None, None
-    for _ in range(reps):
-        t0 = time.perf_counter(); res = geo.sql(q, tables=tables).to_arrow(); el = time.perf_counter() - t0
-        best = el if best is None else min(best, el)
-    return res, best
+def wkb_points(lon, lat):
+    return pa.array([struct.pack("<BIdd", 1, 1, x, y) for x, y in zip(lon, lat)], pa.binary())
 
 
-def counts(res):
-    return dict(zip(res["cell"].to_pylist(), res["n"].to_pylist()))
+def random_points(rng, n, max_lat):
+    s = np.sin(np.radians(max_lat))
+    lat = np.degrees(np.arcsin(rng.uniform(-s, s, n)))  # uniform over the sphere's surface
+    lon = rng.uniform(-180, 180, n)
+    return lon, lat
+
+
+def planar_bounds(lon, lat, radius_m):
+    """A planar radius (degrees) per circle that never excludes a point inside it.
+
+    Combines the circle's latitude half-width with its longitude half-width at its latitude.
+    Circles that cross the antimeridian get an extra row shifted by 360 degrees; circles that
+    reach a pole get a radius that covers the whole lon/lat plane.
+    Returns the source row of each output row, its planar longitude, and the radius per circle.
+    """
+    theta = np.degrees(radius_m / EARTH_RADIUS_M) + MARGIN_DEG
+    reaches_pole = np.abs(lat) + theta >= 90
+    ratio = np.sin(np.radians(theta)) / np.cos(np.radians(lat))
+    half_width = np.where(reaches_pole | (ratio >= 1), 180.0, np.degrees(np.arcsin(np.clip(ratio, 0, 1))))
+    radius_deg = np.where(reaches_pole | (half_width >= 180), 1000.0, np.hypot(theta, half_width))
+
+    rows = np.arange(len(lon))
+    east = rows[~reaches_pole & (lon + half_width > 180)]
+    west = rows[~reaches_pole & (lon - half_width < -180)]
+    source = np.concatenate([rows, east, west])
+    planar_lon = np.concatenate([lon, lon[east] - 360, lon[west] + 360])
+    # with radii under 180 degrees, a point can't fall within both a circle and its shifted copy
+    assert (radius_deg[source][radius_deg[source] < 1000] < 180).all()
+    return source, planar_lon, radius_deg
+
+
+def run(query, tables, repeats=2):
+    """Best time of `repeats` runs after one warm-up, and the last result."""
+    geo.sql(query, tables=tables).to_arrow()
+    best = float("inf")
+    for _ in range(repeats):
+        start = time.perf_counter()
+        result = geo.sql(query, tables=tables).to_arrow()
+        best = min(best, time.perf_counter() - start)
+    return result, best
+
+
+def counts_by_place(result):
+    return dict(zip(result["cell"].to_pylist(), result["n"].to_pylist()))
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--sizes", default="1000,4000,16000")
-    ap.add_argument("--compare-at", type=int, default=16000)
-    ap.add_argument("--full", type=int, default=0, help="also run this many places once, unfiltered and prefiltered")
-    ap.add_argument("--variants", action="store_true", help="also time the two-stage and pre-cast rewrites")
-    ap.add_argument("--sats", type=int, default=11178)
-    ap.add_argument("--places-total", type=int, default=173251, help="places generated from the seed")
-    ap.add_argument("--seed", type=int, default=20261207)
-    ap.add_argument("--out", default="issue3_results.json")
-    a = ap.parse_args()
-    rng = np.random.default_rng(a.seed)
-    sizes = [int(s) for s in a.sizes.split(",")]
-    nmax = max(sizes + [a.compare_at, a.full, a.places_total])
-    plon, plat = sphere_points(rng, nmax, 72)   # same data for any requested sizes
-    slon, slat = sphere_points(rng, a.sats, 82)
-    srad = rng.uniform(400e3, 1000e3, a.sats)
-    tmp = Path(tempfile.mkdtemp(prefix="cugeo_issue3_"))
-    pq.write_table(pa.table({"radius_m": srad, "geometry": wkb(slon, slat)}), tmp / "sats.parquet")
-    rows, pl, rdeg = prefilter_rows(slon, slat, srad)
-    pq.write_table(pa.table({"radius_m": srad[rows], "rdeg": rdeg[rows], "geom_ll": wkb(slon[rows], slat[rows]),
-                             "geom_pl": wkb(pl, slat[rows])}), tmp / "sats_pf.parquet")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sizes", default="1000,4000,16000")
+    parser.add_argument("--compare-at", type=int, default=16000)
+    parser.add_argument("--full", type=int, default=0, help="also compare at this many places (one timed run)")
+    parser.add_argument("--variants", action="store_true", help="also run the two-stage and pre-cast rewrites")
+    parser.add_argument("--sats", type=int, default=11178)
+    parser.add_argument("--places-total", type=int, default=173251)
+    parser.add_argument("--seed", type=int, default=20261207)
+    parser.add_argument("--out", default="issue3_results.json")
+    args = parser.parse_args()
 
-    def tables_for(n):
-        f = tmp / f"points_{n}.parquet"
-        if not f.exists():
-            pq.write_table(pa.table({"cell": np.arange(n, dtype=np.int64), "geometry": wkb(plon[:n], plat[:n])}), f)
-        return {"points": geo.table_from_file(f), "sats": geo.table_from_file(tmp / "sats.parquet"),
-                "sats_pf": geo.table_from_file(tmp / "sats_pf.parquet")}
+    sizes = [int(s) for s in args.sizes.split(",")]
+    rng = np.random.default_rng(args.seed)
+    place_lon, place_lat = random_points(rng, max(sizes + [args.compare_at, args.full, args.places_total]), 72)
+    sat_lon, sat_lat = random_points(rng, args.sats, 82)
+    sat_radius = rng.uniform(400e3, 1000e3, args.sats)
 
-    b = geo.build_identity()
-    rep = {"build": [str(b.cuda_sdk.version), str(b.cuda_sdk.provider), str(b.cuda_sdk.profile)],
-           "satellites": a.sats, "satellite_rows_with_antimeridian_copies": int(len(rows)), "seed": a.seed, "scaling": []}
-    print(f"{'places':>8} {'pairs':>14} {'spheroid s':>11} {'pairs/s':>12} {'sphere s':>9} {'pairs/s':>12} {'within':>10}")
+    workdir = Path(tempfile.mkdtemp(prefix="cugeo_dwithin_"))
+    pq.write_table(pa.table({"radius_m": sat_radius, "geometry": wkb_points(sat_lon, sat_lat)}),
+                   workdir / "sats.parquet")
+    source, planar_lon, radius_deg = planar_bounds(sat_lon, sat_lat, sat_radius)
+    pq.write_table(pa.table({"radius_m": sat_radius[source], "rdeg": radius_deg[source],
+                             "geom_ll": wkb_points(sat_lon[source], sat_lat[source]),
+                             "geom_pl": wkb_points(planar_lon, sat_lat[source])}),
+                   workdir / "sats_pf.parquet")
+
+    def tables(n):
+        path = workdir / f"points_{n}.parquet"
+        if not path.exists():
+            pq.write_table(pa.table({"cell": np.arange(n), "geometry": wkb_points(place_lon[:n], place_lat[:n])}), path)
+        return {"points": geo.table_from_file(path),
+                "sats": geo.table_from_file(workdir / "sats.parquet"),
+                "sats_pf": geo.table_from_file(workdir / "sats_pf.parquet")}
+
+    build = geo.build_identity()
+    report = {"build": [str(build.cuda_sdk.version), str(build.cuda_sdk.provider), str(build.cuda_sdk.profile)],
+              "seed": args.seed, "satellites": args.sats, "satellite_rows_with_copies": len(source),
+              "scaling": [], "comparisons": []}
+
+    print(f"{'places':>8} {'pairs':>14} {'spheroid s':>11} {'pairs/s':>12} {'sphere s':>9} {'pairs/s':>12} {'matches':>10}")
     for n in sizes:
-        t = tables_for(n)
-        r1, s1 = timed(UNFILTERED.format(mode="true"), t)
-        _, s2 = timed(UNFILTERED.format(mode="false"), t)
-        pairs = n * a.sats
-        within = int(sum(r1["n"].to_pylist()))
-        rep["scaling"].append({"places": n, "pairs": pairs, "spheroid_s": s1, "sphere_s": s2, "pairs_within": within})
-        print(f"{n:>8} {pairs:>14,} {s1:>11.2f} {pairs / s1:>12,.0f} {s2:>9.2f} {pairs / s2:>12,.0f} {within:>10,}")
-
-    def compare(n, reps=2):
-        t = tables_for(n)
-        ru, su = timed(UNFILTERED.format(mode="true"), t, reps)
-        rp, sp = timed(PREFILTERED, t, reps)
-        rc, sc = timed(PLANAR_ONLY, t, 1)
-        cu, cp = counts(ru), counts(rp)
-        out = {"places": n, "unfiltered_s": su, "prefiltered_s": sp, "planar_only_s": sc,
-               "candidates_after_prefilter": int(rc["candidates"][0].as_py()), "all_pairs": n * a.sats,
-               "places_identical": int(sum(cu.get(i, 0) == cp.get(i, 0) for i in range(n))),
-               "pairs_within": int(sum(cu.values()))}
-        if a.variants:
-            r2, s2 = timed(TWO_STAGE, t, reps); r3, s3 = timed(PRECAST, t, reps)
-            out.update({"two_stage_s": s2, "two_stage_identical": counts(r2) == cp,
-                        "precast_s": s3, "precast_identical": counts(r3) == cp})
-        geo_rate = out["candidates_after_prefilter"] / max(sp - sc, 1e-9)
-        out["geodesic_pairs_per_s_after_prefilter_estimate"] = geo_rate
-        print(json.dumps(out, indent=1))
-        problems = []
-        if out["places_identical"] != n:
-            problems.append(f"prefiltered counts differ at {n - out['places_identical']} of {n} places")
-        if a.variants and not (out["two_stage_identical"] and out["precast_identical"]):
-            problems.append("a rewritten query gave different counts")
-        print(("FAIL: " + "; ".join(problems)) if problems else f"PASS: identical counts at all {n:,} places")
-        failures.extend(problems)
-        return out
+        result, spheroid_s = run(PLAIN.format(spheroid="true"), tables(n))
+        _, sphere_s = run(PLAIN.format(spheroid="false"), tables(n))
+        pairs = n * args.sats
+        matches = sum(result["n"].to_pylist())
+        report["scaling"].append({"places": n, "pairs": pairs, "spheroid_s": spheroid_s,
+                                  "sphere_s": sphere_s, "matches": matches})
+        print(f"{n:>8} {pairs:>14,} {spheroid_s:>11.2f} {pairs / spheroid_s:>12,.0f} "
+              f"{sphere_s:>9.2f} {pairs / sphere_s:>12,.0f} {matches:>10,}")
 
     failures = []
-    rep["prefilter_compare"] = compare(a.compare_at)
-    if a.full:
-        rep["full"] = compare(a.full, reps=1)
-    rep["failures"] = failures
-    Path(a.out).write_text(json.dumps(rep, indent=1))
-    print("wrote", a.out)
-    if failures:
-        raise SystemExit(1)
+    for n, repeats in [(args.compare_at, 2)] + ([(args.full, 1)] if args.full else []):
+        plain, plain_s = run(PLAIN.format(spheroid="true"), tables(n), repeats)
+        filtered, filtered_s = run(FILTERED, tables(n), repeats)
+        candidates, planar_s = run(PLANAR_ONLY, tables(n), 1)
+        expected = counts_by_place(plain)
+        got = counts_by_place(filtered)
+        same = sum(expected.get(i, 0) == got.get(i, 0) for i in range(n))
+        row = {"places": n, "plain_s": plain_s, "filtered_s": filtered_s, "planar_only_s": planar_s,
+               "candidates": candidates["candidates"][0].as_py(), "pairs": n * args.sats,
+               "matches": sum(expected.values()), "places_with_same_count": same}
+        row["candidates_per_s_beyond_planar_step"] = row["candidates"] / max(filtered_s - planar_s, 1e-9)
+        if same != n:
+            failures.append(f"{n - same} of {n} places got a different count with the filter")
+        if args.variants:
+            two_stage, row["two_stage_s"] = run(TWO_STAGE, tables(n), repeats)
+            precast, row["precast_s"] = run(PRECAST, tables(n), repeats)
+            if counts_by_place(two_stage) != got or counts_by_place(precast) != got:
+                failures.append(f"a rewritten query gave different counts at {n} places")
+        report["comparisons"].append(row)
+        print(json.dumps(row, indent=1))
+        print(f"speedup with the filter: {plain_s / filtered_s:.1f}x; same count at {same:,} of {n:,} places")
+
+    report["failures"] = failures
+    Path(args.out).write_text(json.dumps(report, indent=1))
+    print("\n".join(f"FAIL: {f}" for f in failures) if failures else "PASS: the filter never changed a count")
+    print("wrote", args.out)
+    raise SystemExit(1 if failures else 0)
 
 
 if __name__ == "__main__":

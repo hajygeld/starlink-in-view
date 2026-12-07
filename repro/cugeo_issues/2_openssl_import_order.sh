@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# cuGeo issue: the native library fails to load after Python has loaded the system OpenSSL
-# (Ubuntu 24.04 with the distribution's Python). Needs the native build and the Python environment
-# from 1_bare_cmake.sh (stages fail, shim and uv). Loading the library needs no GPU.
+# cuGeo's native library won't load once Python has loaded the system OpenSSL
+# (Ubuntu 24.04 with the distribution's Python 3.12).
 #
 #   bash 2_openssl_import_order.sh
 #
-# Every case runs in a fresh interpreter; each prints PASS or FAIL against its expected result.
+# Needs the build and venv from 1_bare_cmake.sh (stages fail, shim, uv). No GPU needed.
+# Each case runs in a fresh interpreter and prints PASS or FAIL against what's expected.
 set -uo pipefail
 WORK=${WORK:-$HOME/cugeo-review}
 G="$WORK/cugeo/cugeo-geometry"
@@ -26,7 +26,8 @@ echo "symbol versions the env's libcurl needs from OpenSSL:"
 readelf --dyn-syms -W "$PREFIX/env/lib/libcurl.so.4" | grep -o '[A-Za-z0-9_]*@OPENSSL_3\.[2-9]\.[0-9]*' | sort -u
 
 ok=1
-run_case() {  # run_case <first statement> <expected: loads | substring of the error>
+# run_case "code to run first" "loads" | "text expected in the error"
+run_case() {
   local first="$1" expect="$2" out st
   out=$("$PY" -c "$first
 import cugeo.geometry as g

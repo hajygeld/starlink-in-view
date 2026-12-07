@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# cuGeo issue: the build fails without a system cmake on PATH (abi_mirrors.py calls bare "cmake").
+# cuGeo's build fails when there is no cmake on PATH, because tools/abi_mirrors.py runs plain "cmake".
 #
-#   bash 1_bare_cmake.sh static   # source checks only (seconds)
-#   bash 1_bare_cmake.sh fail     # native build without cmake on PATH: expect exit != 0 and the abi_mirrors error
-#   bash 1_bare_cmake.sh shim     # recovery build with only the env's cmake exposed: expect exit 0
-#   bash 1_bare_cmake.sh uv       # uv sync without cmake (expect failure), then with the shim (expect success)
+#   bash 1_bare_cmake.sh static   # look at the source (a few seconds)
+#   bash 1_bare_cmake.sh fail     # native build without cmake: should fail with the abi_mirrors error
+#   bash 1_bare_cmake.sh shim     # same build with only the env's cmake on PATH: should succeed
+#   bash 1_bare_cmake.sh uv       # uv sync without cmake (should fail), then with it (should succeed)
 #
-# Each stage prints PASS or FAIL and exits non-zero on FAIL. Compiling needs no GPU (set ARCH, e.g. 89);
-# stages fail and shim need about 16 GB RAM, network access to conda.anaconda.org, github.com, crates.io
-# and PyPI, and 30 to 60 minutes. Run on a host with no cmake on PATH (a fresh Ubuntu 24.04 container).
+# Each stage prints PASS or FAIL per check and exits non-zero if any check fails.
+# Run it somewhere without cmake, such as a fresh Ubuntu 24.04 container. Compiling doesn't need a GPU
+# (set ARCH, e.g. ARCH=89). The fail and shim stages take 30 to 60 minutes and about 16 GB of RAM.
 set -uo pipefail
 STAGE=${1:-static}
 WORK=${WORK:-$HOME/cugeo-review}
@@ -23,7 +23,8 @@ PREFIX="$PWD/build/review"
 SHIM="$WORK/cmake-shim"
 LIB="$PREFIX/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so"
 ok=1
-check() {  # check <description> <condition-result 0/1>
+# check "what should be true" $?
+check() {
   if [ "$2" -eq 0 ]; then echo "PASS: $1"; else echo "FAIL: $1"; ok=0; fi
 }
 no_cmake() { ! command -v cmake >/dev/null 2>&1; }
