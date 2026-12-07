@@ -1,0 +1,597 @@
+{
+ "day": "2026-12-04",
+ "days": {
+  "25": {
+   "2026-12-03": {
+    "n_sats": 11179,
+    "pop_mean_day": 48.90384830919173,
+    "worst_minute_pop_ge_1": 1.0000000000000002,
+    "worst_minute_min_populated": 2,
+    "pop_in_cells_ever_zero": 0.0,
+    "populated_cells_ever_zero": 0,
+    "kernel_s_total": 13.71684063053131,
+    "pair_tests": 16701747955200,
+    "pair_tests_per_s_kernel": 1217608952751.467,
+    "n_points": 1036800,
+    "n_epochs": 1441
+   },
+   "2026-12-04": {
+    "n_sats": 11178,
+    "pop_mean_day": 48.8753577298439,
+    "worst_minute_pop_ge_1": 1.0000000000000002,
+    "worst_minute_min_populated": 3,
+    "pop_in_cells_ever_zero": 0.0,
+    "populated_cells_ever_zero": 0,
+    "kernel_s_total": 13.831365524291993,
+    "pair_tests": 16700253926400,
+    "pair_tests_per_s_kernel": 1207419028661.2979,
+    "n_points": 1036800,
+    "n_epochs": 1441
+   },
+   "2026-12-05": {
+    "n_sats": 11176,
+    "pop_mean_day": 48.83240288873079,
+    "worst_minute_pop_ge_1": 1.0000000000000002,
+    "worst_minute_min_populated": 3,
+    "pop_in_cells_ever_zero": 0.0,
+    "populated_cells_ever_zero": 0,
+    "kernel_s_total": 13.689128037452697,
+    "pair_tests": 16697265868800,
+    "pair_tests_per_s_kernel": 1219746489558.517,
+    "n_points": 1036800,
+    "n_epochs": 1441
+   }
+  },
+  "40": {
+   "2026-12-03": {
+    "n_sats": 11179,
+    "pop_mean_day": 17.882170748775966,
+    "worst_minute_pop_ge_1": 0.9991577656238665,
+    "worst_minute_min_populated": 0,
+    "pop_in_cells_ever_zero": 42488196.560157046,
+    "populated_cells_ever_zero": 12674,
+    "kernel_s_total": 13.713258788108826,
+    "pair_tests": 16701747955200,
+    "pair_tests_per_s_kernel": 1217926986813.855,
+    "n_points": 1036800,
+    "n_epochs": 1441
+   },
+   "2026-12-04": {
+    "n_sats": 11178,
+    "pop_mean_day": 17.873154512959868,
+    "worst_minute_pop_ge_1": 0.9989949083078526,
+    "worst_minute_min_populated": 0,
+    "pop_in_cells_ever_zero": 41107614.06861173,
+    "populated_cells_ever_zero": 12634,
+    "kernel_s_total": 13.875179217338562,
+    "pair_tests": 16700253926400,
+    "pair_tests_per_s_kernel": 1203606358145.7166,
+    "n_points": 1036800,
+    "n_epochs": 1441
+   },
+   "2026-12-05": {
+    "n_sats": 11176,
+    "pop_mean_day": 17.853489194023155,
+    "worst_minute_pop_ge_1": 0.9987892189516835,
+    "worst_minute_min_populated": 0,
+    "pop_in_cells_ever_zero": 42357722.3602989,
+    "populated_cells_ever_zero": 11819,
+    "kernel_s_total": 13.725696485519409,
+    "pair_tests": 16697265868800,
+    "pair_tests_per_s_kernel": 1216496801194.4307,
+    "n_points": 1036800,
+    "n_epochs": 1441
+   }
+  }
+ },
+ "gap40_by_latitude": {
+  "total": 41107614.06861172,
+  "north_of_56": 40311365.34733802,
+  "56_to_62": 35727758.9761899,
+  "north_of_62": 4583606.3711481225,
+  "equatorial_pm5": 796248.7212737061,
+  "equatorial_cells_with_gap": 4,
+  "equatorial_cells_total": 57600
+ },
+ "validation": {
+  "grid_deg": 0.25,
+  "n_points": 1036800,
+  "n_sats": 11178,
+  "eps_deg": 25.0,
+  "epochs": [
+   {
+    "epoch_index": 0,
+    "utc": "2026-12-04T00:00:00",
+    "gpu_s": 0.01006722179999997,
+    "cpu_s": 10.034905696999886,
+    "gpu_vs_cpu_mismatch_points": 27,
+    "gpu_vs_cpu_max_abs_diff": 1,
+    "cpu_vs_brute_mismatch_points": 0,
+    "mean_count": 41.816305941358024,
+    "max_count": 101,
+    "frac_points_zero": 0.0,
+    "pair_tests_gpu": 11589350400
+   },
+   {
+    "epoch_index": 360,
+    "utc": "2026-12-04T06:00:00",
+    "gpu_s": 0.019843600800004423,
+    "cpu_s": 7.761407623999958,
+    "gpu_vs_cpu_mismatch_points": 25,
+    "gpu_vs_cpu_max_abs_diff": 1,
+    "cpu_vs_brute_mismatch_points": 0,
+    "mean_count": 41.75301986882716,
+    "max_count": 100,
+    "frac_points_zero": 0.0,
+    "pair_tests_gpu": 11589350400
+   },
+   {
+    "epoch_index": 720,
+    "utc": "2026-12-04T12:00:00",
+    "gpu_s": 0.013152108600024803,
+    "cpu_s": 7.432068381000136,
+    "gpu_vs_cpu_mismatch_points": 22,
+    "gpu_vs_cpu_max_abs_diff": 1,
+    "cpu_vs_brute_mismatch_points": 0,
+    "mean_count": 41.83960648148148,
+    "max_count": 105,
+    "frac_points_zero": 0.0,
+    "pair_tests_gpu": 11589350400
+   },
+   {
+    "epoch_index": 1080,
+    "utc": "2026-12-04T18:00:00",
+    "gpu_s": 0.01373422980000214,
+    "cpu_s": 7.346897117000026,
+    "gpu_vs_cpu_mismatch_points": 26,
+    "gpu_vs_cpu_max_abs_diff": 1,
+    "cpu_vs_brute_mismatch_points": 0,
+    "mean_count": 41.84345582561728,
+    "max_count": 110,
+    "frac_points_zero": 0.0,
+    "pair_tests_gpu": 11589350400
+   },
+   {
+    "epoch_index": 1440,
+    "utc": "2026-12-05T00:00:00",
+    "gpu_s": 0.013373481799999355,
+    "cpu_s": 7.16645992299982,
+    "gpu_vs_cpu_mismatch_points": 16,
+    "gpu_vs_cpu_max_abs_diff": 1,
+    "cpu_vs_brute_mismatch_points": 0,
+    "mean_count": 41.72316165123457,
+    "max_count": 104,
+    "frac_points_zero": 0.0,
+    "pair_tests_gpu": 11589350400
+   }
+  ]
+ },
+ "bench_kernel": {
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "cpu_threads": 16,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "n_points": 1036800,
+  "n_sats": 11178,
+  "eps_deg": 25.0,
+  "runs": [
+   {
+    "epoch": 0,
+    "gpu_kernel_s": 0.009564664200024709,
+    "cpu_numba_s": 1.5648538609998468,
+    "cpu_kdtree_f64_s": 9.654211242000201,
+    "speedup_vs_numba": 163.60782023019735,
+    "speedup_vs_kdtree": 1009.3622776610663,
+    "gpu_vs_numba_mismatch": 0,
+    "gpu_vs_f64_mismatch": 27,
+    "numba_vs_f64_mismatch": 27
+   },
+   {
+    "epoch": 480,
+    "gpu_kernel_s": 0.00955447199999071,
+    "cpu_numba_s": 1.5901594049996675,
+    "cpu_kdtree_f64_s": 7.417121038000005,
+    "speedup_vs_numba": 166.43090324627187,
+    "speedup_vs_kdtree": 776.2983698112482,
+    "gpu_vs_numba_mismatch": 1,
+    "gpu_vs_f64_mismatch": 26,
+    "numba_vs_f64_mismatch": 27
+   },
+   {
+    "epoch": 960,
+    "gpu_kernel_s": 0.012553713000033894,
+    "cpu_numba_s": 1.4942996469999343,
+    "cpu_kdtree_f64_s": 8.111981408000247,
+    "speedup_vs_numba": 119.0324844128506,
+    "speedup_vs_kdtree": 646.1818434098617,
+    "gpu_vs_numba_mismatch": 1,
+    "gpu_vs_f64_mismatch": 29,
+    "numba_vs_f64_mismatch": 30
+   }
+  ]
+ },
+ "cugeo": {
+  "cells_populated": {
+   "cugeo": {
+    "engine": "cuGeo geometry (GPU)",
+    "library": "/home/hajyg/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
+    "cuda_sdk": [
+     "0.1.0",
+     "cuda-cpp",
+     "postgis:3.6.4:geometry:xy"
+    ],
+    "rows_out": 161473,
+    "times_s": [
+     0.8539616119996936,
+     0.09274572100002842,
+     0.09676093600000968,
+     0.08392739500004609,
+     0.08681623099982971
+    ],
+    "cold_s": 0.8539616119996936,
+    "warm_median_s": 0.09274572100002842,
+    "endpoint": "Arrow table in host memory, from Parquet files on disk (includes file read)"
+   },
+   "geos": {
+    "engine": "GeoPandas sjoin / GEOS 3.14.1 (CPU, 1 thread)",
+    "rows_out": 161473,
+    "times_s": [
+     14.019951217000198
+    ],
+    "cold_s": 14.019951217000198,
+    "warm_median_s": null,
+    "endpoint": "Arrow table in host memory, from Parquet files on disk (includes file read)",
+    "parity": {
+     "pairs_geos": 161473,
+     "pairs_cugeo": 161473,
+     "only_geos": 0,
+     "only_cugeo": 0,
+     "examples_only_geos": [],
+     "examples_only_cugeo": []
+    }
+   }
+  },
+  "cells_all": {
+   "cugeo": {
+    "engine": "cuGeo geometry (GPU)",
+    "library": "/home/hajyg/src/cugeo/cugeo-geometry/build/geometry-local/cugeo-geometry-cudf-build/libcugeo_geometry_cudf.so",
+    "cuda_sdk": [
+     "0.1.0",
+     "cuda-cpp",
+     "postgis:3.6.4:geometry:xy"
+    ],
+    "rows_out": 342928,
+    "times_s": [
+     0.6484579250000024,
+     0.08585715700019136,
+     0.08469519799973568,
+     0.08671997300007206,
+     0.1035255319998214
+    ],
+    "cold_s": 0.6484579250000024,
+    "warm_median_s": 0.08671997300007206,
+    "endpoint": "Arrow table in host memory, from Parquet files on disk (includes file read)"
+   },
+   "geos": {
+    "engine": "GeoPandas sjoin / GEOS 3.14.1 (CPU, 1 thread)",
+    "rows_out": 342928,
+    "times_s": [
+     49.052333009999984
+    ],
+    "cold_s": 49.052333009999984,
+    "warm_median_s": null,
+    "endpoint": "Arrow table in host memory, from Parquet files on disk (includes file read)",
+    "parity": {
+     "pairs_geos": 342928,
+     "pairs_cugeo": 342928,
+     "only_geos": 0,
+     "only_cugeo": 0,
+     "examples_only_geos": [],
+     "examples_only_cugeo": []
+    }
+   }
+  },
+  "pixels": {
+   "cugeo": {
+    "engine": "cuGeo geometry (GPU)",
+    "rows_out": 178291,
+    "matched_pixels": 42144457,
+    "assigned_pop": 8114290606.559104,
+    "times_s": [
+     2.1726600420001887,
+     0.4393897459999607,
+     0.44490310599985605
+    ],
+    "cold_s": 2.1726600420001887,
+    "warm_median_s": 0.44490310599985605,
+    "endpoint": "aggregated (cell, adm0, pop) Arrow table in host memory, from Parquet on disk"
+   },
+   "geos_16p": {
+    "engine": "shapely 2.2.0 / GEOS 3.14.1 STRtree, prepared",
+    "workers": 16,
+    "points": 42569168,
+    "pairs": 42144457,
+    "elapsed_s": 328.40290323699946,
+    "assigned_pop": 8114290606.559105,
+    "row_groups": 62,
+    "endpoint": "aggregated (cell, adm0, pop) in host memory, from Parquet on disk"
+   },
+   "geos_1t": {
+    "engine": "shapely 2.2.0 / GEOS 3.14.1 STRtree, prepared",
+    "workers": 1,
+    "points": 42569168,
+    "pairs": 42144457,
+    "elapsed_s": 2143.2258361549993,
+    "assigned_pop": 8114290606.559105,
+    "row_groups": 62,
+    "endpoint": "aggregated (cell, adm0, pop) in host memory, from Parquet on disk"
+   }
+  },
+  "nearest": {
+   "cugeo": {
+    "stage": "nearest",
+    "rows": 424711,
+    "times_s": [
+     1.4189468510000012,
+     0.7113221569999979,
+     0.7332812739999994
+    ]
+   },
+   "compare": {
+    "geos_s": 179.32090266,
+    "points": 424711,
+    "geos_rows": 424717,
+    "cugeo_rows": 424711,
+    "ids_both": 424711,
+    "ids_agree": 424711,
+    "dist_km_median": 1.0921866695490594,
+    "dist_km_p99": 62.36993460423284
+   },
+   "unmatched": {
+    "stage": "unmatched",
+    "rows": 424711,
+    "pop": 77697929.74581417,
+    "times_s": [
+     1.713908423999996,
+     0.3225578589999998,
+     0.27952086200000537
+    ]
+   }
+  },
+  "dwithin": {
+   "unfiltered": {
+    "query": "geography ST_DWithin join, per-row radius",
+    "use_spheroid": true,
+    "times_s": [
+     302.029055614
+    ],
+    "pairs_proxy": 8496459,
+    "pairs_exact": 8496448,
+    "cells": 173251,
+    "cells_equal": 168123,
+    "cells_proxy_more": 2567,
+    "cells_proxy_fewer": 2561,
+    "max_abs_diff": 2
+   },
+   "prefilter_full": {
+    "points": 173251,
+    "candidates_after_prefilter": 30815600,
+    "planar_prefilter_only_s": 0.8811535460000073,
+    "prefiltered_join_s": [
+     51.627988792,
+     51.46765039700006
+    ],
+    "pairs_prefiltered": 8496459,
+    "pairs_exact_elevation": 8496448,
+    "two_stage_s": [
+     51.07311168700005,
+     51.17338320300007
+    ],
+    "two_stage_equals_prefiltered": true,
+    "precast_s": [
+     51.242380374999925,
+     51.009211016999984
+    ],
+    "precast_equals_prefiltered": true,
+    "identical_to_unfiltered_cells": 173251,
+    "differs_from_unfiltered_cells": 0
+   },
+   "prefilter_16k": {
+    "points": 16000,
+    "candidates_after_prefilter": 3194201,
+    "planar_prefilter_only_s": 0.9063098249999939,
+    "prefiltered_join_s": [
+     5.985012154999993,
+     5.768549219999997
+    ],
+    "pairs_prefiltered": 948662,
+    "pairs_exact_elevation": 948603,
+    "two_stage_s": [
+     5.761386404000007,
+     5.7254923659999974
+    ],
+    "two_stage_equals_prefiltered": true,
+    "precast_s": [
+     5.713285151000008,
+     5.69582600199999
+    ],
+    "precast_equals_prefiltered": true
+   },
+   "scaling": [
+    {
+     "points": 1000,
+     "sats": 11178,
+     "pairs_tested": 11178000,
+     "use_spheroid": true,
+     "seconds": 1.7878639749997092,
+     "pairs_per_s": 6252153.495067665,
+     "pairs_within": 79192
+    },
+    {
+     "points": 1000,
+     "sats": 11178,
+     "pairs_tested": 11178000,
+     "use_spheroid": false,
+     "seconds": 0.7600257829999464,
+     "pairs_per_s": 14707395.78844102,
+     "pairs_within": 79390
+    },
+    {
+     "points": 4000,
+     "sats": 11178,
+     "pairs_tested": 44712000,
+     "use_spheroid": true,
+     "seconds": 7.367641474000266,
+     "pairs_per_s": 6068699.210973358,
+     "pairs_within": 314589
+    },
+    {
+     "points": 4000,
+     "sats": 11178,
+     "pairs_tested": 44712000,
+     "use_spheroid": false,
+     "seconds": 3.0037682950005546,
+     "pairs_per_s": 14885302.59621498,
+     "pairs_within": 315073
+    },
+    {
+     "points": 16000,
+     "sats": 11178,
+     "pairs_tested": 178848000,
+     "use_spheroid": true,
+     "seconds": 29.900290550000136,
+     "pairs_per_s": 5981480.337153419,
+     "pairs_within": 948662
+    },
+    {
+     "points": 16000,
+     "sats": 11178,
+     "pairs_tested": 178848000,
+     "use_spheroid": false,
+     "seconds": 11.932200885999919,
+     "pairs_per_s": 14988684.963378618,
+     "pairs_within": 948372
+    }
+   ]
+  }
+ },
+ "shell_story": [
+  {
+   "city": "Copenhagen",
+   "lat": 55.6805,
+   "sat_minutes_above_40": 21632,
+   "share_53": 0.6756194526627219,
+   "share_70+polar": 0.3243805473372781,
+   "share_33/43": 0.0,
+   "median_highest_53_deg": 56.65269149445328
+  },
+  {
+   "city": "Moscow",
+   "lat": 55.7522,
+   "sat_minutes_above_40": 21068,
+   "share_53": 0.6697835580026581,
+   "share_70+polar": 0.33021644199734196,
+   "share_33/43": 0.0,
+   "median_highest_53_deg": 55.90998067780574
+  },
+  {
+   "city": "Stockholm",
+   "lat": 59.3508,
+   "sat_minutes_above_40": 8134,
+   "share_53": 0.0,
+   "share_70+polar": 1.0,
+   "share_33/43": 0.0,
+   "median_highest_53_deg": 30.370402952617233
+  },
+  {
+   "city": "Saint Petersburg",
+   "lat": 59.9411,
+   "sat_minutes_above_40": 8248,
+   "share_53": 0.0,
+   "share_70+polar": 1.0,
+   "share_33/43": 0.0,
+   "median_highest_53_deg": 27.708438267052248
+  }
+ ],
+ "web_checks": {
+  "interpolation": {
+   "node_step_min": 5,
+   "lagrange_points": 8,
+   "storage": "float32",
+   "sats_checked": 600,
+   "epochs_checked": 1441,
+   "max_err_km": 0.03910843916685713,
+   "p99_err_km": 0.002743768424541877,
+   "median_err_km": 0.0008268271653836584
+  },
+  "shells": {
+   "33\u00b0": 52,
+   "43\u00b0": 3600,
+   "53\u00b0": 5035,
+   "70\u00b0": 977,
+   "97.6\u00b0 polar": 1514
+  },
+  "grid_e25": {
+   "windows": 145,
+   "shape": [
+    180,
+    360
+   ],
+   "cells_025_with_gap": 0,
+   "all_gap_cells_flagged_in_animation": true,
+   "bytes": 10570500
+  },
+  "grid_e40": {
+   "windows": 145,
+   "shape": [
+    180,
+    360
+   ],
+   "cells_025_with_gap": 258890,
+   "all_gap_cells_flagged_in_animation": true,
+   "bytes": 10570500
+  }
+ },
+ "browser_vs_kernel": {
+  "decode": {
+   "seconds": 0.197,
+   "checked_values": 43350,
+   "mismatches": 0
+  },
+  "cells": 1000,
+  "minutes": 1441,
+  "seconds": 70.412,
+  "by_eps": {
+   "25": {
+    "compared": 1441000,
+    "mismatched": 236,
+    "maxAbs": 1,
+    "zeroKernel": 0,
+    "zeroBoth": 0,
+    "mismatch_rate": 0.00016377515614156835
+   },
+   "40": {
+    "compared": 1441000,
+    "mismatched": 95,
+    "maxAbs": 1,
+    "zeroKernel": 499,
+    "zeroBoth": 499,
+    "mismatch_rate": 6.592643997224149e-05
+   }
+  }
+ },
+ "positions_encoding": {
+  "file": "pos.txt",
+  "encoding": "gzip+base64",
+  "order": 8,
+  "quantum_km": 0.002,
+  "n_sats": 11178,
+  "n_nodes": 289,
+  "max_reconstruction_error_m": 0.9999999419960659
+ },
+ "near_miss": {
+  "place": "Libreville cell (0.375\u00b0N, 9.375\u00b0E)",
+  "utc": "2026-12-04T22:52",
+  "max_elevation_deg": 39.635,
+  "method": "float64 elevation recount over all 11,178 satellites"
+ }
+}

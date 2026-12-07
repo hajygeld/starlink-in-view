@@ -1,0 +1,7 @@
+numpy>=2.1
+pyerfa>=2.0
+astropy>=7.0
+sgp4>=2.24
+numba>=0.61
+pandas>=2.2
+pyarrow>=18
