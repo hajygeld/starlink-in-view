@@ -33,6 +33,7 @@ def main():
                     help="exclude satellites below this height at each epoch (0 = keep all)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--engine", default="gpu", choices=["gpu", "cpu"])
+    ap.add_argument("--save-counts", action="store_true", help="write every minute's counts to <out>/counts.u8 for later steps")
     a = ap.parse_args()
     cp, to_np = array_module(a.engine)
 
@@ -58,6 +59,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     frame_idx = list(range(0, len(t), a.frame_every))
     frames = np.zeros((len(frame_idx), n), dtype=np.uint8)
+    saved = np.memmap(out / "counts.u8", dtype=np.uint8, mode="w+", shape=(len(t), n)) if a.save_counts else None
 
     rows = []
     buf = cp.empty(n, dtype=cp.uint8)
@@ -93,7 +95,11 @@ def main():
         rows.append(row)
         if e in frame_idx:
             frames[frame_idx.index(e)] = to_np(c)
+        if saved is not None:
+            saved[e] = to_np(c)
     if gpu: cp.cuda.Device().synchronize()
+    if saved is not None:
+        saved.flush(); del saved
     t_run = time.perf_counter() - t_run
 
     m = len(t)

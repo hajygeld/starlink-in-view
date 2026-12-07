@@ -1,0 +1,23 @@
+{
+ "points": 173251,
+ "candidates_after_prefilter": 30815600,
+ "planar_prefilter_only_s": 0.8811535460000073,
+ "prefiltered_join_s": [
+  51.627988792,
+  51.46765039700006
+ ],
+ "pairs_prefiltered": 8496459,
+ "pairs_exact_elevation": 8496448,
+ "two_stage_s": [
+  51.07311168700005,
+  51.17338320300007
+ ],
+ "two_stage_equals_prefiltered": true,
+ "precast_s": [
+  51.242380374999925,
+  51.009211016999984
+ ],
+ "precast_equals_prefiltered": true,
+ "identical_to_unfiltered_cells": 173251,
+ "differs_from_unfiltered_cells": 0
+}

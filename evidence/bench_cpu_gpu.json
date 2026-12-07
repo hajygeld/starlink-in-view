@@ -1,0 +1,43 @@
+{
+ "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+ "cpu_threads": 16,
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "n_points": 1036800,
+ "n_sats": 11178,
+ "eps_deg": 25.0,
+ "runs": [
+  {
+   "epoch": 0,
+   "gpu_kernel_s": 0.009564664200024709,
+   "cpu_numba_s": 1.5648538609998468,
+   "cpu_kdtree_f64_s": 9.654211242000201,
+   "speedup_vs_numba": 163.60782023019735,
+   "speedup_vs_kdtree": 1009.3622776610663,
+   "gpu_vs_numba_mismatch": 0,
+   "gpu_vs_f64_mismatch": 27,
+   "numba_vs_f64_mismatch": 27
+  },
+  {
+   "epoch": 480,
+   "gpu_kernel_s": 0.00955447199999071,
+   "cpu_numba_s": 1.5901594049996675,
+   "cpu_kdtree_f64_s": 7.417121038000005,
+   "speedup_vs_numba": 166.43090324627187,
+   "speedup_vs_kdtree": 776.2983698112482,
+   "gpu_vs_numba_mismatch": 1,
+   "gpu_vs_f64_mismatch": 26,
+   "numba_vs_f64_mismatch": 27
+  },
+  {
+   "epoch": 960,
+   "gpu_kernel_s": 0.012553713000033894,
+   "cpu_numba_s": 1.4942996469999343,
+   "cpu_kdtree_f64_s": 8.111981408000247,
+   "speedup_vs_numba": 119.0324844128506,
+   "speedup_vs_kdtree": 646.1818434098617,
+   "gpu_vs_numba_mismatch": 1,
+   "gpu_vs_f64_mismatch": 29,
+   "numba_vs_f64_mismatch": 30
+  }
+ ]
+}

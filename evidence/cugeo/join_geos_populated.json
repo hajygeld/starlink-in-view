@@ -1,0 +1,18 @@
+{
+ "engine": "GeoPandas sjoin / GEOS 3.14.1 (CPU, 1 thread)",
+ "rows_out": 161473,
+ "times_s": [
+  14.019951217000198
+ ],
+ "cold_s": 14.019951217000198,
+ "warm_median_s": null,
+ "endpoint": "Arrow table in host memory, from Parquet files on disk (includes file read)",
+ "parity": {
+  "pairs_geos": 161473,
+  "pairs_cugeo": 161473,
+  "only_geos": 0,
+  "only_cugeo": 0,
+  "examples_only_geos": [],
+  "examples_only_cugeo": []
+ }
+}

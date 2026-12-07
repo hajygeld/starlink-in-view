@@ -1,0 +1,14 @@
+{
+ "query": "geography ST_DWithin join, per-row radius",
+ "use_spheroid": true,
+ "times_s": [
+  302.029055614
+ ],
+ "pairs_proxy": 8496459,
+ "pairs_exact": 8496448,
+ "cells": 173251,
+ "cells_equal": 168123,
+ "cells_proxy_more": 2567,
+ "cells_proxy_fewer": 2561,
+ "max_abs_diff": 2
+}

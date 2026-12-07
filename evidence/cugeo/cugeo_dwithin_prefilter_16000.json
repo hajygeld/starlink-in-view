@@ -1,0 +1,21 @@
+{
+ "points": 16000,
+ "candidates_after_prefilter": 3194201,
+ "planar_prefilter_only_s": 0.9063098249999939,
+ "prefiltered_join_s": [
+  5.985012154999993,
+  5.768549219999997
+ ],
+ "pairs_prefiltered": 948662,
+ "pairs_exact_elevation": 948603,
+ "two_stage_s": [
+  5.761386404000007,
+  5.7254923659999974
+ ],
+ "two_stage_equals_prefiltered": true,
+ "precast_s": [
+  5.713285151000008,
+  5.69582600199999
+ ],
+ "precast_equals_prefiltered": true
+}

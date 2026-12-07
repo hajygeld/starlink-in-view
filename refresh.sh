@@ -14,12 +14,15 @@ else
 fi
 python pipeline/live_propagate.py work/raw/supgp.json --t0 auto --hours 24 --out-dir work/live
 TAG=$(cat work/live/latest.txt)
-python pipeline/live_validate.py work/live --tag "$TAG" --sample 300 --minutes 60 \
+
+# Positions against SpaceX's own forecast at +0, +6, +12, +18 and +23 h (small byte ranges only)
+python pipeline/live_validate.py work/live --tag "$TAG" --sample 300 --offsets-h 0,6,12,18,23 --span-min 10 \
   --out work/live/validate_positions.json || echo "position check against SpaceX skipped"
+
 python pipeline/live_build.py --tag "$TAG" --data work/live --validated static/methods_validated.json \
   --pop static/pop_0.25.npy --assign static/cell_country_pop.parquet \
-  --places static/places.csv --ne static/countries.csv --static-dir static --engine "$ENGINE" --out site/data
+  --places static/places.csv --ne static/countries.csv --static-dir static \
+  --engine "$ENGINE" --site site --binary
 python web/build_page.py site/index.html
 cp web/thumb.png site/thumb.png
-rm -rf site/data_raw site/pos_reference_check.f64   # intermediates, not part of the site
 echo "site built for window $TAG"

@@ -1,6 +1,6 @@
 // Sky geometry shared by the "Your sky" page and its Node test.
 // Same method as pipeline/inview.py and pipeline/web_export.py:
-//   positions: EME2000 nodes every 10 min, 8-point Lagrange window (same window rule)
+//   positions: EME2000 nodes every 5 min (node_step_s in sats.json), 8-point Lagrange window (same window rule)
 //   frame:     per-minute GCRS->ITRS matrices; sub-minute times add Earth rotation
 //   test:      elevation above the WGS 84 geodetic horizon of the observer
 

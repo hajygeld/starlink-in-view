@@ -20,32 +20,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inview import array_module, geodetic_to_ecef, ground_grid, make_counter  # noqa: E402
-
-
-_city_numba = None
-
-
-def city_counts_numba(P, U, sats, eps_list):
-    """float64 exact counts on the CPU (same test as city_counts_f64)."""
-    global _city_numba
-    if _city_numba is None:
-        import numba as nb
-
-        @nb.njit(parallel=True, cache=True)
-        def k(P, U, S, sins, out):
-            for i in nb.prange(P.shape[0]):
-                for j in range(S.shape[0]):
-                    dx, dy, dz = S[j, 0] - P[i, 0], S[j, 1] - P[i, 1], S[j, 2] - P[i, 2]
-                    se = (dx * U[i, 0] + dy * U[i, 1] + dz * U[i, 2]) / np.sqrt(dx * dx + dy * dy + dz * dz)
-                    for q in range(sins.shape[0]):
-                        if se >= sins[q]:
-                            out[q, i] += 1
-        _city_numba = k
-    S = np.ascontiguousarray(sats[np.isfinite(sats).all(axis=1)], dtype=np.float64)
-    out = np.zeros((len(eps_list), len(P)), dtype=np.int32)
-    _city_numba(np.ascontiguousarray(P), np.ascontiguousarray(U), S, np.sin(np.radians(np.array(eps_list, float))), out)
-    return {e: out[q] for q, e in enumerate(eps_list)}
+from inview import array_module, geodetic_to_ecef, ground_grid, make_counter, open_counts, point_counts_f64  # noqa: E402
 
 
 def read_table(path):
@@ -104,7 +79,7 @@ def main():
     P, U = geodetic_to_ecef(pl["longitude"].to_numpy(), pl["latitude"].to_numpy())
     counts = {e: np.zeros((m, len(pl)), dtype=np.uint8) for e in eps_list}
     for k in range(m):
-        c = city_counts_f64(cp, P, U, R[:, k, :], eps_list) if a.engine == "gpu" else city_counts_numba(P, U, R[:, k, :], eps_list)
+        c = city_counts_f64(cp, P, U, R[:, k, :], eps_list) if a.engine == "gpu" else point_counts_f64(P, U, R[:, k, :], eps_list)
         for e in eps_list:
             counts[e][k] = np.minimum(c[e], 255)
     cities = []
@@ -129,10 +104,11 @@ def main():
     lon, lat, p, u = ground_grid(0.25)
     gc = make_counter(p, u, a.engine)
     worst = {e: cp.full(len(codes), 2.0) for e in eps_list}
+    saved = {e: open_counts(runs[e]) for e in eps_list}
     for k in range(m):
-        sd = gc.upload_sats(R[:, k, :])
+        sd = None if all(saved[e] is not None for e in eps_list) else gc.upload_sats(R[:, k, :])
         for e in eps_list:
-            c = gc.counts(sd, e)
+            c = cp.asarray(saved[e][k]) if saved[e] is not None else gc.counts(sd, e)
             cov = cp.bincount(cidx_d, weights=pop_d * (c[cell_d] >= 1), minlength=len(codes)) / cpop
             cp.minimum(worst[e], cov, out=worst[e])
     tab = pd.DataFrame({"adm0": codes, "pop": to_np(cpop)})

@@ -1,0 +1,14 @@
+{
+ "engine": "cuGeo geometry (GPU)",
+ "rows_out": 178291,
+ "matched_pixels": 42144457,
+ "assigned_pop": 8114290606.559104,
+ "times_s": [
+  2.1726600420001887,
+  0.4393897459999607,
+  0.44490310599985605
+ ],
+ "cold_s": 2.1726600420001887,
+ "warm_median_s": 0.44490310599985605,
+ "endpoint": "aggregated (cell, adm0, pop) Arrow table in host memory, from Parquet on disk"
+}
