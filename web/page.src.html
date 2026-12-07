@@ -819,7 +819,8 @@ function renderMethods() {
       ["Period", periodText()],
       ["Satellites", `${fmt(pr.n_used)} of ${fmt(pr.n_omm)} (${plural(pr.dropped, "was", "were")} left out as decayed or invalid)`],
       ["How closely CelesTrak's orbits fit SpaceX's predictions (CelesTrak's figure)", `typically ${fmt(pr.fit_rms_km.median * 1000, 0)} m, 95% within ${fmt(pr.fit_rms_km.p95 * 1000, 0)} m`],
-      ["Age of the orbit data at the start of the period", `typically ${fmt(pr.epoch_age_h_at_t0.median, 1)} hours, at most ${fmt(pr.epoch_age_h_at_t0.max, 1)} hours`]]);
+      ["Age of the orbit data at the start of the period", `typically ${fmt(pr.epoch_age_h_at_t0.median, 1)} hours, at most ${fmt(pr.epoch_age_h_at_t0.max, 1)} hours`],
+      ...(pr.reused_download_utc ? [["CelesTrak download", `CelesTrak could not be reached for this update, so the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${new Date(pr.reused_download_utc).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })} were used again`]] : [])]);
     if (pc && pc.by_check_time) {
       h += `<p>To measure how far these positions drift from SpaceX's own predictions across the period, the job downloads small pieces of SpaceX's current prediction files for ${fmt(pc.satellites_attempted)} random satellites at five points in the period and compares positions minute by minute. ${fmt(pc.satellites_compared)} satellites were compared; ${fmt(pc.failed_or_unusable)} could not be downloaded or read, and ${fmt(pc.not_in_spacex_manifest)} had no SpaceX file.</p>`;
       h += table(["Hours into the period", "Age of the orbit data", "Typical difference", "90% within", "99% within", "Largest difference", "Comparisons"],
