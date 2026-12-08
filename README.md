@@ -3,7 +3,7 @@
 How many Starlink satellites can be seen from each place on Earth, minute by minute?
 For every point on a 0.25-degree grid (1,036,800 points) and every minute of a 24-hour
 period, this project counts the satellites that are at least 25 or 40 degrees above the
-horizon, weights the result by where people live, and shows it on a page with a sky view
+horizon, weights the result by where people live and shows it on a page with a sky view
 for any place.
 
 Live page: <https://hajygeld.github.io/starlink-in-view/>. It is recalculated every 4 hours

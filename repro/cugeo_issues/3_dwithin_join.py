@@ -89,7 +89,7 @@ def planar_bounds(lon, lat, radius_m):
     Combines the circle's latitude half-width with its longitude half-width at its latitude.
     Circles that cross the antimeridian get an extra row shifted by 360 degrees; circles that
     reach a pole get a radius that covers the whole lon/lat plane.
-    Returns the source row of each output row, its planar longitude, and the radius per circle.
+    Returns the source row of each output row, its planar longitude and the radius per circle.
     """
     theta = np.degrees(radius_m / EARTH_RADIUS_M) + MARGIN_DEG
     reaches_pole = np.abs(lat) + theta >= 90
@@ -108,7 +108,7 @@ def planar_bounds(lon, lat, radius_m):
 
 
 def run(query, tables, repeats=2):
-    """Best time of `repeats` runs after one warm-up, and the last result."""
+    """Run once to warm up, then `repeats` times; return the last result and the best time."""
     geo.sql(query, tables=tables).to_arrow()
     best = float("inf")
     for _ in range(repeats):
