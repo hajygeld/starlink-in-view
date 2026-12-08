@@ -6,8 +6,9 @@ period, this project counts the satellites that are at least 25 or 40 degrees ab
 horizon, weights the result by where people live and shows it on a page with a sky view
 for any place.
 
-Live page: <https://hajygeld.github.io/starlink-in-view/>. It is recalculated every 4 hours
-by `.github/workflows/refresh.yml`.
+Live page: <https://hajygeld.github.io/starlink-in-view/>. It is recalculated about every 4 hours
+by `.github/workflows/refresh.yml`, which runs every hour and rebuilds when the published data
+is more than 3.5 hours old.
 
 > This is geometry, not service. A satellite high in the sky is necessary for a Starlink
 > connection but not sufficient: beams, ground stations, capacity, licensing and the
@@ -20,7 +21,7 @@ SpaceX's public feed. It holds the validated results and the benchmarks, includi
 cuGeo work. The days on either side (3 and 5 December) were run the same way as a check.
 
 **The live page** uses CelesTrak's orbits for Starlink, which CelesTrak fits to the same
-SpaceX predictions, and runs the same calculation every 4 hours on GitHub's servers. Every
+SpaceX predictions, and runs the same calculation about every 4 hours on GitHub's servers. Every
 refresh also measures how far its positions are from SpaceX's own current predictions, at
 5 points across the 24-hour period, by downloading small byte ranges of SpaceX's files.
 
