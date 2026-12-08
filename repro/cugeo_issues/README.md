@@ -6,9 +6,9 @@ checkouts and builds.
 
 | Script | Report | Needs |
 |---|---|---|
-| `1_bare_cmake.sh` | The build fails without a system `cmake` on PATH | A host with no `cmake`; stages `static`, `fail`, `shim`, `uv` |
-| `2_openssl_import_order.sh` | The native library fails to load after Python has loaded the system OpenSSL | The build from script 1; the distribution's Python |
-| `3_dwithin_join.py` | Geography `ST_DWithin` joins compare every pair | The build and venv from script 1 plus `pyarrow`; an NVIDIA GPU; uses seeded synthetic data |
+| `1_bare_cmake.sh` | [NVIDIA/cugeo#3](https://github.com/NVIDIA/cugeo/issues/3): the build fails without a system `cmake` on PATH | A host with no `cmake`; stages `static`, `fail`, `shim`, `uv` |
+| `2_openssl_import_order.sh` | [NVIDIA/cugeo#4](https://github.com/NVIDIA/cugeo/issues/4): the native library fails to load after Python has loaded the system OpenSSL | The build from script 1; the distribution's Python |
+| `3_dwithin_join.py` | [NVIDIA/cugeo#5](https://github.com/NVIDIA/cugeo/issues/5): geography `ST_DWithin` joins compare every pair | The build and venv from script 1 plus `pyarrow`; an NVIDIA GPU; uses seeded synthetic data |
 
 Set `WORK` to choose the working directory (default `~/cugeo-review`).
 

@@ -41,6 +41,15 @@ refresh also measures how far its positions are from SpaceX's own current predic
 | Page data matches the calculation (positions, compression, browser counts) | `pipeline/web_export.py`, `pipeline/web_pack.py`, `web/test_skycalc.mjs` | `evidence/page_checks_dec4.json`, `evidence/browser_vs_kernel_dec4.json`; live checks in each period's `methods.json` |
 | Live positions against SpaceX's own predictions across the period | `pipeline/live_validate.py` | each period's `methods.json` (`live.position_check`) |
 
+## Reports to NVIDIA cuGeo
+
+Three problems found while building this were reported to the cuGeo maintainers, each with a
+reproduction in `repro/cugeo_issues/`:
+
+- [NVIDIA/cugeo#3](https://github.com/NVIDIA/cugeo/issues/3): the build fails when `cmake` is not on PATH.
+- [NVIDIA/cugeo#4](https://github.com/NVIDIA/cugeo/issues/4): the native library fails to load after Python has loaded the system OpenSSL.
+- [NVIDIA/cugeo#5](https://github.com/NVIDIA/cugeo/issues/5): geography `ST_DWithin` joins compare every pair.
+
 ## Environment for the study
 
 Windows 11 with WSL2 Ubuntu 24.04, NVIDIA RTX 5070 Ti (compute capability 12.0), driver
