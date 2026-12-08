@@ -7,7 +7,7 @@
 #   bash 1_bare_cmake.sh uv       # uv sync without cmake (should fail), then with it (should succeed)
 #
 # Each stage prints PASS or FAIL per check and exits non-zero if any check fails.
-# Run it somewhere without cmake, such as a fresh Ubuntu 24.04 container. Compiling doesn't need a GPU
+# Run it somewhere without cmake, such as a fresh Ubuntu 24.04 container. Compiling does not need a GPU
 # (set ARCH, e.g. ARCH=89). The fail and shim stages take 30 to 60 minutes and about 16 GB of RAM.
 set -uo pipefail
 STAGE=${1:-static}

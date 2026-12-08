@@ -2,7 +2,7 @@
 
 Uses seeded synthetic data shaped like the original workload:
   places      random points within 72 degrees of the equator (173,251 are generated,
-              and each run uses the first N, so the data doesn't depend on the sizes)
+              and each run uses the first N, so the data does not depend on the sizes)
   satellites  11,178 random points within 82 degrees, each with a radius of 400 to 1,000 km
 
 For each size it times the plain join with the spheroid and with the sphere. Then it runs the
@@ -102,7 +102,7 @@ def planar_bounds(lon, lat, radius_m):
     west = rows[~reaches_pole & (lon - half_width < -180)]
     source = np.concatenate([rows, east, west])
     planar_lon = np.concatenate([lon, lon[east] - 360, lon[west] + 360])
-    # with radii under 180 degrees, a point can't fall within both a circle and its shifted copy
+    # with radii under 180 degrees, a point cannot fall within both a circle and its shifted copy
     assert (radius_deg[source][radius_deg[source] < 1000] < 180).all()
     return source, planar_lon, radius_deg
 

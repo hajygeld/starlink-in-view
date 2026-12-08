@@ -1,7 +1,7 @@
 # Reproductions for three NVIDIA cuGeo reports
 
 Scripts for three problems found while building on cuGeo at commit `d0a34a0` (Ubuntu 24.04, x86_64).
-Each one prints PASS or FAIL for every expected result. They've been run on two separate fresh
+Each one prints PASS or FAIL for every expected result. They have been run on two separate fresh
 checkouts and builds.
 
 | Script | Report | Needs |
