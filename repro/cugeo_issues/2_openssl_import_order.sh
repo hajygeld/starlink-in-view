@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# cuGeo's native library won't load once Python has loaded the system OpenSSL
+# cuGeo's native library will not load once Python has loaded the system OpenSSL
 # (Ubuntu 24.04 with the distribution's Python 3.12).
 #
 #   bash 2_openssl_import_order.sh
 #
 # Needs the build and venv from 1_bare_cmake.sh (stages fail, shim, uv). No GPU needed.
-# Each case runs in a fresh interpreter and prints PASS or FAIL against what's expected.
+# Each case runs in a fresh interpreter and prints PASS or FAIL against what is expected.
 set -uo pipefail
 WORK=${WORK:-$HOME/cugeo-review}
 G="$WORK/cugeo/cugeo-geometry"
