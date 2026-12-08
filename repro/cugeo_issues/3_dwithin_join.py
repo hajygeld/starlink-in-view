@@ -9,6 +9,10 @@ For each size it times the plain join with the spheroid and with the sphere. The
 same join with a planar prefilter written in SQL, checks that every place gets the same count,
 and exits with status 1 if any count differs.
 
+The venv from `uv sync --locked --no-default-groups` does not include pyarrow, so add it first
+(cuGeo pins 25.0.1):
+
+    uv pip install --python .venv/bin/python pyarrow==25.0.1
     export CUGEO_GEOMETRY_CUDF_LIBRARY=.../libcugeo_geometry_cudf.so
     python 3_dwithin_join.py --sizes 1000,4000,16000 --compare-at 16000 [--full 173251] [--variants]
 
