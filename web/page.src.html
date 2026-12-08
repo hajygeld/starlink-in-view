@@ -1,15 +1,17 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Starlink In View</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta property="og:title" content="Starlink in view">
-<meta property="og:description" content="How many Starlink satellites can be seen from each place on Earth, minute by minute: every point on a 0.25-degree grid, every minute of a 24-hour period.">
+<meta property="og:description" content="How many Starlink satellites can be seen from each place on Earth minute by minute and where the sky goes empty.">
 <meta property="og:image" content="https://hajygeld.github.io/starlink-in-view/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: operator console. Finding and question first, readouts, then map (2fr) and sky (1fr), time bar, countries, methods. Single dark look by design. */
+/* Layout: the finding first, then the map that shows it, then one place's sky, then the proof. Detail is folded away. Single dark look by design. */
 :root {
   color-scheme: dark;
   --bg: #0E1116;
@@ -30,278 +32,247 @@
 }
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
-body { font-family: var(--sans); font-size: 14px; line-height: 1.5; margin: 0; }
-.wrap { max-width: 1480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 48px; display: grid; gap: 14px; }
+body { font-family: var(--sans); font-size: 15px; line-height: 1.5; margin: 0; overflow-wrap: break-word; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 600; color: var(--fg-bright); }
-h1 { font-size: 24px; line-height: 1.25; max-width: 32ch; }
-h2 { font-size: 15px; }
+h2 { font-size: 16px; }
 h3 { font-size: 14px; }
 p { margin: 0; }
-.label { font-size: 12px; color: var(--fg-dim); }
 a { color: var(--focus); }
-button, input, select { font: inherit; color: inherit; }
+button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dim { color: var(--fg-dim); }
+.small { font-size: 13px; }
 
-/* header */
-.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: end; border-bottom: 1px solid var(--grid); padding-bottom: 14px; }
-.lead { color: var(--fg); max-width: 78ch; margin-top: 8px; }
-.period { color: var(--fg-dim); font-size: 13px; margin-top: 6px; max-width: 78ch; }
-.controls { display: grid; gap: 10px; justify-items: end; }
-.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--grid); border-radius: var(--r); overflow: hidden; }
-.seg button { background: transparent; border: 0; padding: 5px 10px; cursor: pointer; color: var(--fg-dim); font-size: 12px; }
-.seg button[aria-pressed="true"] { background: var(--grid); color: var(--fg-bright); }
-.clock { font-family: var(--mono); font-size: 18px; color: var(--fg-bright); }
+/* hero */
+.hero { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-dim); }
+.hero h1 { font-size: clamp(24px, 3.6vw, 40px); line-height: 1.15; max-width: 28ch; font-weight: 500; }
+.hero h1 .big { color: var(--zero); font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.hero .sub { font-size: clamp(15px, 1.6vw, 18px); color: var(--fg); max-width: 62ch; }
+.hero .meta { font-size: 13px; color: var(--fg-dim); max-width: 80ch; }
 .banner { background: var(--warn-bg); border: 1px solid var(--zero); border-radius: var(--r); padding: 10px 12px; color: var(--fg-bright); }
 
-/* readouts */
-.readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--grid); border: 1px solid var(--grid); border-radius: var(--r); overflow: hidden; }
-.ro { background: var(--panel); padding: 12px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
-.ro .big { font-family: var(--mono); font-size: 26px; color: var(--fg-bright); line-height: 1.15; font-variant-numeric: tabular-nums; }
-.ro .big small { font-family: var(--sans); font-size: 13px; color: var(--fg-dim); }
-.ro .what { color: var(--fg); font-size: 13px; }
-.ro .src { color: var(--fg-dim); font-size: 12px; }
-.ro button.show { justify-self: start; margin-top: 2px; background: transparent; border: 1px solid var(--grid); border-radius: var(--r); padding: 3px 8px; font-size: 12px; color: var(--fg); cursor: pointer; }
-.ro button.show:hover { border-color: var(--fg-dim); }
+/* panels and controls */
+.panel { background: var(--panel); border: 1px solid var(--grid); border-radius: var(--r); padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; }
+.bar > * { min-width: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--grid); border-radius: var(--r); overflow: hidden; }
+.seg button { background: transparent; border: 0; padding: 6px 11px; cursor: pointer; color: var(--fg-dim); font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--grid); color: var(--fg-bright); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; min-width: 0; }
+.label { font-size: 12px; color: var(--fg-dim); }
 
-/* console */
-.console { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
-.panel { background: var(--panel); border: 1px solid var(--grid); border-radius: var(--r); padding: 12px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+/* map */
 .mapbox { position: relative; width: 100%; aspect-ratio: 2 / 1; background: #0A0D12; border: 1px solid var(--grid); }
 .mapbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
-.hover { position: absolute; pointer-events: none; background: rgba(14,17,22,0.95); border: 1px solid var(--grid); border-radius: var(--r); padding: 6px 8px; font-size: 12px; white-space: nowrap; z-index: 2; line-height: 1.5; }
-.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 12px; color: var(--fg-dim); }
-.ramp { display: inline-grid; grid-template-columns: auto 160px auto; align-items: center; gap: 6px; }
-.ramp canvas { width: 160px; height: 10px; border: 1px solid var(--grid); }
+.hover { position: absolute; pointer-events: none; background: rgba(14,17,22,0.95); border: 1px solid var(--grid); border-radius: var(--r); padding: 6px 8px; font-size: 12px; z-index: 2; line-height: 1.5; width: max-content; max-width: 260px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 13px; color: var(--fg-dim); }
+.ramp { display: inline-grid; grid-template-columns: auto 120px auto; align-items: center; gap: 6px; }
+.ramp canvas { width: 120px; height: 10px; border: 1px solid var(--grid); }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; }
-.status { color: var(--fg-dim); font-size: 12px; }
+.status { color: var(--fg-dim); font-size: 13px; }
+.time { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.time .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--fg-dim); }
+.clock { font-family: var(--mono); font-size: 16px; color: var(--fg-bright); white-space: nowrap; }
+input[type=range] { accent-color: var(--fg-dim); width: 100%; min-width: 0; }
 
-/* sky */
+/* one place's sky */
+.sky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 18px 28px; align-items: start; }
+.sky .left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .search { position: relative; display: grid; gap: 4px; }
-.search input { width: 100%; background: var(--bg); border: 1px solid var(--grid); border-radius: var(--r); padding: 7px 9px; }
+.search input { width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--grid); border-radius: var(--r); padding: 8px 10px; }
 .results { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; background: var(--panel-2); border: 1px solid var(--grid); border-radius: var(--r); margin-top: 2px; max-height: 260px; overflow: auto; }
 .results button { display: flex; justify-content: space-between; width: 100%; text-align: left; background: transparent; border: 0; padding: 6px 9px; cursor: pointer; gap: 10px; }
 .results button:hover, .results button:focus-visible { background: var(--grid); }
-.results .c { color: var(--fg-dim); font-size: 12px; }
 .picks { display: flex; flex-wrap: wrap; gap: 6px; }
-.picks button { background: transparent; border: 1px solid var(--grid); border-radius: 999px; padding: 2px 9px; font-size: 12px; cursor: pointer; color: var(--fg); }
+.picks button { background: transparent; border: 1px solid var(--grid); border-radius: 999px; padding: 2px 10px; font-size: 13px; cursor: pointer; color: var(--fg); }
 .picks button[aria-pressed="true"] { border-color: var(--fg-dim); color: var(--fg-bright); background: var(--grid); }
-.obs { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.obs .name { font-weight: 600; color: var(--fg-bright); font-size: 15px; }
-.obs .ll { color: var(--fg-dim); font-size: 12px; }
-.domebox { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; justify-self: center; }
+.place { font-size: 18px; font-weight: 600; color: var(--fg-bright); }
+.sentence { font-size: 15px; }
+.sentence .src { color: var(--fg-dim); font-size: 12px; display: block; margin-top: 4px; }
+.strip { width: 100%; height: 84px; display: block; }
+.domecol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; }
+.domebox { width: 100%; max-width: 360px; aspect-ratio: 1; }
 .domebox canvas { width: 100%; height: 100%; }
 .count { text-align: center; }
-.count .n { font-family: var(--mono); font-size: 34px; color: var(--fg-bright); }
+.count .n { font-family: var(--mono); font-size: 32px; color: var(--fg-bright); }
 .count .n.zero { color: var(--zero); }
 .count .t { color: var(--fg-dim); font-size: 13px; display: block; }
-.note { color: var(--fg-dim); font-size: 12px; }
-.slider { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-size: 12px; color: var(--fg-dim); }
-input[type=range] { accent-color: var(--fg-dim); width: 100%; }
-.strip { width: 100%; height: 92px; display: block; }
-.sentence { background: var(--bg); border: 1px solid var(--grid); border-radius: var(--r); padding: 8px 10px; font-size: 13px; }
-.sentence .src { color: var(--fg-dim); font-size: 12px; display: block; margin-top: 4px; }
-.shells { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--fg-dim); }
+.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 12px; color: var(--fg-dim); width: 100%; }
+.shells { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 12px; color: var(--fg-dim); }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
 
-/* time bar */
-.timebar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--grid); border-radius: var(--r); padding: 10px 12px; }
-.timebar .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--fg-dim); padding-inline: 2px; }
-.speedlabel { font-size: 12px; color: var(--fg-dim); margin-right: 6px; }
+/* proof */
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--grid); border: 1px solid var(--grid); border-radius: var(--r); overflow: hidden; }
+.proof > div { background: var(--panel); padding: 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.proof .big { font-family: var(--mono); font-size: 26px; color: var(--fg-bright); }
+.proof p, .proof a { font-size: 13px; }
 
-/* tables */
+/* folded detail */
+details.panel > summary { cursor: pointer; font-weight: 600; color: var(--fg-bright); font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.panel > summary::after { content: "Show"; font-weight: 400; font-size: 13px; color: var(--focus); }
+details.panel[open] > summary::after { content: "Hide"; }
+details.panel > summary::-webkit-details-marker { display: none; }
 .tablewrap { overflow-x: auto; border: 1px solid var(--grid); border-radius: var(--r); }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
-th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; white-space: normal; }
-th { font-weight: 500; color: var(--fg-dim); font-size: 12px; background: var(--panel); position: sticky; top: 0; white-space: normal; vertical-align: bottom; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; }
+td { white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; white-space: normal; font-family: var(--sans); }
+th { font-weight: 500; color: var(--fg-dim); font-size: 12px; background: var(--panel); position: sticky; top: 0; vertical-align: bottom; }
 th button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0; font: inherit; text-align: inherit; }
 th[aria-sort] button { color: var(--fg-bright); }
-td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-td:first-child { font-family: var(--sans); }
 td.gap { color: var(--zero); }
-.scroll { max-height: 460px; overflow: auto; }
+.scroll { max-height: 440px; overflow: auto; }
 .filter { background: var(--bg); border: 1px solid var(--grid); border-radius: var(--r); padding: 5px 8px; width: 220px; max-width: 100%; }
-
-/* methods */
-.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.methods .panel p { color: var(--fg); max-width: 75ch; }
+.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.methods > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
 .methods .full { grid-column: 1 / -1; }
+.methods p { max-width: 78ch; }
 .source { color: var(--fg-dim); font-size: 12px; }
 .caveat { border-left: 2px solid var(--fg-dim); padding-left: 10px; }
-.links { display: grid; gap: 4px; font-size: 13px; }
+.links { display: grid; gap: 4px; font-size: 14px; }
 
-@media (max-width: 1100px) {
-  .console { grid-template-columns: minmax(0, 1fr); }
-  .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .sky { grid-template-columns: minmax(0, 1fr); }
+  .domecol { order: -1; }
+  .proof { grid-template-columns: minmax(0, 1fr); }
   .methods { grid-template-columns: minmax(0, 1fr); }
-  .top { grid-template-columns: minmax(0, 1fr); }
-  .controls { justify-items: start; }
 }
 @media (max-width: 560px) {
-  .readouts { grid-template-columns: minmax(0, 1fr); }
-  .timebar { grid-template-columns: minmax(0, 1fr); }
-  .ro .big { font-size: 22px; }
-  h1 { font-size: 20px; }
+  .time { grid-template-columns: minmax(0, 1fr); }
+  .wrap { padding-block: 18px 40px; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
 <div class="wrap">
-  <header class="top">
-    <div>
-      <h1 id="headline">How many Starlink satellites can be seen from each place on Earth?</h1>
-      <p class="lead" id="lead">This page counts, for every place on Earth and every minute of a 24-hour period, how many Starlink satellites are high enough in the sky to be visible: at least 25 degrees or at least 40 degrees above the horizon. The places are the centres of a 0.25-degree grid, 1,036,800 points in all. A satellite overhead is not the same as a working connection: this is geometry only.</p>
-      <p class="period" id="period">Loading the period and data source.</p>
-    </div>
-    <div class="controls">
-      <div>
-        <div class="label" id="mask-label">Count satellites at least this high above the horizon</div>
-        <div class="seg" role="group" aria-labelledby="mask-label">
-          <button id="mask-25" type="button" aria-pressed="false">25°</button>
-          <button id="mask-40" type="button" aria-pressed="true">40°</button>
-        </div>
-      </div>
-      <div><div class="label">Time shown</div><div class="clock"><span id="clock">00:00:00</span> UTC</div></div>
-    </div>
+  <header class="hero">
+    <div class="eyebrow">Starlink in view</div>
+    <h1><span class="big" id="hero-num">–</span> <span id="hero-text">people had at least one minute with no Starlink satellite 40 degrees or more above their horizon.</span></h1>
+    <p class="sub" id="hero-sub"></p>
+    <p class="meta" id="period">Loading the latest data.</p>
   </header>
 
   <div class="banner" id="outdated" role="status" hidden></div>
 
-  <section class="readouts" aria-label="Main results">
-    <div class="ro">
-      <div class="label" id="ro-gap-label">People with at least one minute when no satellite was 40° or more above the horizon</div>
-      <div class="big" id="ro-gap">–</div>
-      <div class="what" id="ro-gap-what"></div>
-      <div class="src" id="ro-gap-src"></div>
-      <button class="show" type="button" id="show-gap">Show these places on the map</button>
-    </div>
-    <div class="ro">
-      <div class="label">Satellites visible to the average person</div>
-      <div class="big" id="ro-mean">–</div>
-      <div class="what">Averaged over the period and weighted by where people live.</div>
-      <div class="src" id="ro-mean-src"></div>
-      <button class="show" type="button" id="show-mean">Show the average on the map</button>
-    </div>
-    <div class="ro">
-      <div class="label">4 December study: placing 42.6 million population squares in countries</div>
-      <div class="big" id="ro-cugeo">–</div>
-      <div class="what" id="ro-cugeo-what"></div>
-      <div class="src" id="ro-cugeo-src"></div>
-      <button class="show" type="button" id="show-cugeo">See the cuGeo results</button>
-    </div>
-    <div class="ro">
-      <div class="label">4 December study: elevation checks for one full day</div>
-      <div class="big" id="ro-kernel">–</div>
-      <div class="what" id="ro-kernel-what"></div>
-      <div class="src">Every result was also calculated by separate double-precision code, and the two were compared.</div>
-      <button class="show" type="button" id="show-kernel">See the checks</button>
-    </div>
-  </section>
-
-  <main class="console">
-    <section class="panel" aria-labelledby="map-h">
-      <div class="panel-head">
-        <h2 id="map-h">Satellites visible from each place</h2>
+  <section class="panel" aria-labelledby="map-h">
+    <div class="bar">
+      <h2 id="map-h">Where the sky went empty</h2>
+      <div class="controls">
         <div class="seg" role="group" aria-label="What the map shows">
-          <button type="button" data-layer="live" aria-pressed="true">At the time shown</button>
-          <button type="button" data-layer="mean" aria-pressed="false">Average over the period</button>
-          <button type="button" data-layer="zero" aria-pressed="false">Minutes with none visible</button>
-          <button type="button" data-layer="min" aria-pressed="false">Fewest in any minute</button>
+          <button type="button" data-layer="zero" aria-pressed="true">Empty minutes</button>
+          <button type="button" data-layer="mean" aria-pressed="false">Average</button>
+          <button type="button" data-layer="live" aria-pressed="false">At the time shown</button>
+        </div>
+        <div class="seg" role="group" aria-label="Count satellites at least this high above the horizon">
+          <button id="mask-25" type="button" aria-pressed="false">25°</button>
+          <button id="mask-40" type="button" aria-pressed="true">40°</button>
         </div>
       </div>
-      <div class="mapbox" id="mapbox">
-        <canvas id="map" aria-label="World map of visible satellites. Click a place to see its sky."></canvas>
-        <div class="hover" id="hover" hidden></div>
-      </div>
-      <div class="legend" id="legend"></div>
-      <div class="status" id="map-status">Loading map data.</div>
-    </section>
-
-    <section class="panel" aria-labelledby="sky-h">
-      <div class="panel-head"><h2 id="sky-h">The sky from one place</h2><span class="status" id="sky-status">Loading satellite positions.</span></div>
-      <div class="search">
-        <label class="label" for="city">Search for a city, or click anywhere on the map</label>
-        <input id="city" type="search" autocomplete="off" placeholder="Stockholm, Libreville, Denver">
-        <div class="results" id="results" hidden></div>
-      </div>
-      <div class="picks" id="picks" aria-label="Example cities"></div>
-      <div class="obs"><span class="name" id="obs-name">–</span><span class="ll num" id="obs-ll"></span></div>
-      <div class="domebox"><canvas id="dome" aria-label="The sky seen from this place: the edge is the horizon, the centre is straight up"></canvas></div>
-      <div class="count"><span class="n" id="count">–</span><span class="t" id="count-t"></span></div>
-      <p class="note">The circle is the whole sky seen from this place, as if looking up: the edge is the horizon and the centre is straight overhead. Faint dots are satellites below the height you chose.</p>
-      <div class="slider"><label for="elev">Minimum height above the horizon</label><input id="elev" type="range" min="0" max="60" step="1" value="40"><span class="num" id="elev-v">40°</span></div>
-      <div class="shells">
-        <span><span class="dot" style="background:var(--shell-53)"></span>Satellites in 53° orbits</span>
-        <span><span class="dot" style="background:var(--shell-hi)"></span>Satellites in 70° and polar orbits</span>
-        <span><span class="dot" style="border:1.5px solid var(--fg-dim)"></span>Satellites in 33° and 43° orbits</span>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <canvas id="map" aria-label="World map. Click a place to see its sky."></canvas>
+      <div class="hover" id="hover" hidden></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="status" id="map-status">Loading map data.</div>
+    <div class="time">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Playback">
+          <button type="button" id="now" aria-pressed="false" hidden>Now</button>
+          <button type="button" id="play" aria-pressed="false">Play</button>
+        </div>
+        <div class="seg" role="group" aria-label="Playback speed">
+          <button type="button" data-speed="1" aria-pressed="false">Real time</button>
+          <button type="button" data-speed="600" aria-pressed="false">10 minutes a second</button>
+          <button type="button" data-speed="3600" aria-pressed="true">1 hour a second</button>
+          <button type="button" data-speed="14400" aria-pressed="false">4 hours a second</button>
+        </div>
       </div>
       <div>
-        <div class="label" id="strip-label">Satellites at least 40° up at this place, minute by minute over the period. Orange marks are minutes with none.</div>
-        <canvas class="strip" id="strip" aria-labelledby="strip-label"></canvas>
+        <input id="time" type="range" min="0" max="1440" step="1" value="0" aria-label="Time within the period, UTC">
+        <div class="ticks" id="ticks"></div>
       </div>
-      <div class="sentence" id="sentence">Calculating this place.</div>
-    </section>
-  </main>
-
-  <section class="timebar" aria-label="Time">
-    <div>
-      <div class="seg" role="group" aria-label="Playback">
-        <button type="button" id="now" aria-pressed="false" hidden>Now</button>
-        <button type="button" id="play" aria-pressed="false">Play</button>
-      </div>
-      <div class="seg" role="group" aria-label="Playback speed" style="margin-top:6px">
-        <button type="button" data-speed="1" aria-pressed="false">Real time</button>
-        <button type="button" data-speed="600" aria-pressed="false">10 min per second</button>
-        <button type="button" data-speed="3600" aria-pressed="true">1 hour per second</button>
-        <button type="button" data-speed="14400" aria-pressed="false">4 hours per second</button>
-      </div>
+      <div class="clock"><span id="clock">00:00</span> UTC</div>
     </div>
-    <div>
-      <input id="time" type="range" min="0" max="1440" step="1" value="0" aria-label="Time within the period, UTC">
-      <div class="ticks" id="ticks"></div>
-    </div>
-    <div class="clock num" id="clock2">00:00</div>
   </section>
 
-  <section class="panel" aria-labelledby="ct-h">
-    <div class="panel-head">
-      <h2 id="ct-h">Countries</h2>
-      <input class="filter" id="ct-filter" type="search" placeholder="Filter countries" aria-label="Filter countries">
+  <section class="panel" aria-labelledby="sky-h">
+    <div class="bar"><h2 id="sky-h">The sky from one place</h2><span class="status" id="sky-status">Loading satellite positions.</span></div>
+    <div class="sky">
+      <div class="left">
+        <div class="search">
+          <label class="label" for="city">Search for a city, or click anywhere on the map</label>
+          <input id="city" type="search" autocomplete="off" placeholder="Stockholm, Libreville, Denver">
+          <div class="results" id="results" hidden></div>
+        </div>
+        <div class="picks" id="picks" aria-label="Example cities"></div>
+        <div><div class="place" id="obs-name">–</div><div class="small dim num" id="obs-ll"></div></div>
+        <p class="sentence" id="sentence">Calculating this place.</p>
+        <div>
+          <div class="label" id="strip-label">Satellites at 40° or higher, minute by minute. Orange marks are minutes with none.</div>
+          <canvas class="strip" id="strip" aria-labelledby="strip-label"></canvas>
+        </div>
+      </div>
+      <div class="domecol">
+        <div class="domebox"><canvas id="dome" aria-label="The sky seen from this place: the edge is the horizon, the centre is straight up"></canvas></div>
+        <div class="count"><span class="n" id="count">–</span><span class="t" id="count-t"></span></div>
+        <div class="slider"><label for="elev">Height limit</label><input id="elev" type="range" min="0" max="60" step="1" value="40"><span class="num" id="elev-v">40°</span></div>
+        <div class="shells">
+          <span><span class="dot" style="background:var(--shell-53)"></span>53° orbits</span>
+          <span><span class="dot" style="background:var(--shell-hi)"></span>70° and polar orbits</span>
+          <span><span class="dot" style="border:1.5px solid var(--fg-dim)"></span>other orbits</span>
+        </div>
+        <p class="small dim" style="text-align:center">The circle is the sky seen looking up: horizon at the edge, straight overhead at the centre.</p>
+      </div>
     </div>
-    <p class="source" id="ct-src"></p>
+  </section>
+
+  <section class="proof" aria-label="How the numbers were made">
+    <div><div class="big" id="pf-cugeo">–</div><p id="pf-cugeo-t"></p><a href="#m-cugeo" data-open="methods">cuGeo results</a></div>
+    <div><div class="big" id="pf-kernel">–</div><p id="pf-kernel-t"></p><a href="#m-kernel" data-open="methods">CUDA program</a></div>
+    <div><div class="big" id="pf-check">–</div><p id="pf-check-t"></p><a href="#m-live" data-open="methods">Checks</a></div>
+  </section>
+
+  <details class="panel" id="countries">
+    <summary>Countries</summary>
+    <div class="bar"><p class="source" id="ct-src"></p><input class="filter" id="ct-filter" type="search" placeholder="Filter countries" aria-label="Filter countries"></div>
     <div class="tablewrap scroll"><table id="ct"><thead></thead><tbody></tbody></table></div>
     <p class="source">Population: GHS-POP 2025 from the European Commission's Joint Research Centre, at about 1 km. Each populated square was placed in a country with NVIDIA cuGeo. Squares just outside a coastline were given to the nearest country.</p>
-  </section>
+  </details>
 
-  <section class="methods" id="methods" aria-labelledby="m-h">
-    <div class="panel full"><h2 id="m-h">How this was calculated</h2>
-      <p class="caveat" id="caveat"></p>
-      <p>A place counts a satellite as visible when the satellite is at least the chosen height above that place's horizon, measured on the WGS 84 shape of the Earth. Every satellite is checked against every grid point, every minute.</p>
-    </div>
-    <div class="panel full" id="m-live" hidden><h3>This period's data and checks</h3></div>
-    <div class="panel" id="m-valid"><h3>4 December study: checks</h3></div>
-    <div class="panel" id="m-kernel"><h3>4 December study: custom CUDA program</h3></div>
-    <div class="panel full" id="m-cugeo"><h3>4 December study: NVIDIA cuGeo</h3></div>
-    <div class="panel full" id="m-shell"><h3>4 December study: why the change happens at 56°N</h3></div>
-    <div class="panel" id="m-days"><h3>3, 4 and 5 December compared</h3></div>
-    <div class="panel" id="m-near"><h3>4 December study: where the gaps were and the near misses</h3></div>
-    <div class="panel full" id="m-links"><h3>Code and data</h3>
-      <div class="links">
-        <a href="https://github.com/hajygeld/starlink-in-view">Code for this page and the 4 December study (GitHub)</a>
-        <a href="https://celestrak.org/NORAD/elements/supplemental/">CelesTrak supplemental orbits for Starlink</a>
-        <a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php">GHS-POP population grid (Joint Research Centre)</a>
-        <a href="https://www.naturalearthdata.com">Natural Earth country borders and cities</a>
+  <details class="panel" id="methods">
+    <summary>How this was calculated</summary>
+    <div class="methods">
+      <div class="full">
+        <p class="caveat" id="caveat"></p>
+        <p>A place counts a satellite as visible when the satellite is at least the chosen height above that place's horizon, measured on the WGS 84 shape of the Earth. Every satellite is checked against every point of a 0.25-degree grid (1,036,800 points), every minute.</p>
       </div>
-      <p class="source">Problems found in NVIDIA cuGeo while building this, reported to its maintainers with reproductions:</p>
-      <div class="links">
-        <a href="https://github.com/NVIDIA/cugeo/issues/3">Build fails when cmake is not on PATH (issue 3)</a>
-        <a href="https://github.com/NVIDIA/cugeo/issues/4">Native library fails to load after Python has loaded the system OpenSSL (issue 4)</a>
-        <a href="https://github.com/NVIDIA/cugeo/issues/5">Prune candidate pairs in geography ST_DWithin joins (issue 5)</a>
+      <div class="full" id="m-live" hidden><h3>This period's data and checks</h3></div>
+      <div id="m-valid"><h3>4 December study: checks</h3></div>
+      <div id="m-kernel"><h3>4 December study: custom CUDA program</h3></div>
+      <div class="full" id="m-cugeo"><h3>4 December study: NVIDIA cuGeo</h3></div>
+      <div class="full" id="m-shell"><h3>4 December study: why the change happens at 56°N</h3></div>
+      <div id="m-days"><h3>3, 4 and 5 December compared</h3></div>
+      <div id="m-near"><h3>4 December study: where the gaps were and the near misses</h3></div>
+      <div class="full" id="m-links"><h3>Code and data</h3>
+        <div class="links">
+          <a href="https://github.com/hajygeld/starlink-in-view">Code for this page and the 4 December study (GitHub)</a>
+          <a href="https://celestrak.org/NORAD/elements/supplemental/">CelesTrak supplemental orbits for Starlink</a>
+          <a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php">GHS-POP population grid (Joint Research Centre)</a>
+          <a href="https://www.naturalearthdata.com">Natural Earth country borders and cities</a>
+        </div>
+        <p class="source">Problems found in NVIDIA cuGeo while building this, reported to its maintainers with reproductions:</p>
+        <div class="links">
+          <a href="https://github.com/NVIDIA/cugeo/issues/3">Build fails when cmake is not on PATH (issue 3)</a>
+          <a href="https://github.com/NVIDIA/cugeo/issues/4">Native library fails to load after Python has loaded the system OpenSSL (issue 4)</a>
+          <a href="https://github.com/NVIDIA/cugeo/issues/5">Prune candidate pairs in geography ST_DWithin joins (issue 5)</a>
+        </div>
       </div>
     </div>
-  </section>
+  </details>
 </div>
 
 <script type="module">
@@ -333,9 +304,13 @@ const ZERO = css("--zero"), GRID = css("--grid"), FG = css("--fg"), DIM = css("-
 const SH53 = css("--shell-53"), SHHI = css("--shell-hi");
 const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const ZRGB = hexRGB(ZERO);
+const BG_RGB = [14, 17, 22];
+const mix = (a, b, t) => a.map((v, k) => Math.round(v * t + b[k] * (1 - t)));
+const EMPTY_DIM = 0.1;   // places with an empty minute where nobody lives
+const BACK_DIM = 0.16;   // everywhere else on the empty-minutes map
 
 const S = {
-  mask: 40, layer: "live", minute: 0, tsec: 0, playing: false, speed: 3600,
+  mask: 40, layer: "zero", minute: 0, tsec: 0, playing: false, speed: 3600,
   elev: 40, obs: null, obsCity: null, base: "data/", files: null,
   data: {}, grid: {}, stat: {}, sky: null, strip: null, stripKey: "",
 };
@@ -355,14 +330,14 @@ async function boot() {
   Object.assign(S.data, { methods, cities, countries, borders, lut });
   S.L = methods.live || null;
   if (S.L) T0 = Date.parse(S.L.t0_utc) / 1000;
-  renderHeader(); renderReadouts(); renderMethods(); renderCountries(); buildPicks(); renderTicks(); checkOutdated();
+  renderHero(); renderProof(); renderMethods(); renderCountries(); buildPicks(); renderTicks(); checkOutdated();
   setInterval(checkOutdated, 60000);
   const [pop, st40] = await Promise.all([getBin(fileOf("pop_025", "pop_025.txt")), getBin(fileOf("static_e40", "static_e40.txt"))]);
   S.data.pop = new Float32Array(pop);
   S.stat[40] = parseStatic(st40);
   S.grid[40] = parseGrid(await getBin(fileOf("grid_e40", "grid_e40.txt")));
-  $("map-status").textContent = "";
-  setLayer("live");
+  $("map-status").hidden = true;
+  setLayer("zero");
   const city = findCity("Stockholm") ?? cities[0];
   if (S.L) setMinute(nowMinute());
   else { const first = city.e40.zero_utc[0]; if (first) setMinute(+first.slice(0, 2) * 60 + +first.slice(3, 5)); }
@@ -390,6 +365,7 @@ async function ensureMask(e) {
     if (!S.stat[e]) S.stat[e] = parseStatic(await getBin(fileOf(`static_e${e}`, `static_e${e}.txt`)));
     if (!S.grid[e]) S.grid[e] = parseGrid(await getBin(fileOf(`grid_e${e}`, `grid_e${e}.txt`)));
   } catch {
+    $("map-status").hidden = false;
     $("map-status").textContent = "A newer period has been published since this page loaded. Reload the page to see it.";
     throw new Error("stale");
   }
@@ -405,22 +381,27 @@ async function loadSky() {
   } catch { $("sky-status").textContent = "Satellite positions could not be loaded. Reload the page."; }
 }
 
-// ---------------------------------------------------------------- header, period, outdated data
+// ---------------------------------------------------------------- hero, period, outdated data
 function nowMinute() { return Math.max(0, Math.min(1440, Math.floor((Date.now() / 1000 - T0) / 60))); }
 function periodText() { return `${hhmm(0)} UTC on ${dayLbl(0)} to ${hhmm(1440)} UTC on ${dayLbl(1440)}`; }
-function renderHeader() {
+function renderHero() {
   const m = S.data.methods, L = S.L;
   const g = (L ?? m).gap40_by_latitude;
-  $("headline").textContent = `${fmtMil(g.total)} people had at least one minute with no Starlink satellite 40 degrees or more above their horizon`;
+  const s25 = L ? L.summary["25"] : m.days["25"][m.day], s40 = L ? L.summary["40"] : m.days["40"][m.day];
+  $("hero-num").textContent = fmtMil(g.total);
+  $("hero-text").textContent = L
+    ? "people get at least one minute in these 24 hours with no Starlink satellite 40 degrees or more above their horizon."
+    : "people had at least one minute on 4 December with no Starlink satellite 40 degrees or more above their horizon.";
+  $("hero-sub").textContent = `${fmt(100 * g.north_of_56 / g.total, 0)}% of them live north of latitude 56°N, where the main group of Starlink satellites never passes overhead. The average person can see ${fmt(s25.pop_mean_day, 1)} satellites at 25° or higher and ${fmt(s40.pop_mean_day, 1)} at 40° or higher.`;
   if (L) {
     const built = L.built_utc ? new Date(L.built_utc) : null;
-    $("period").textContent = `Period shown: ${periodText()}, the next 24 hours from when the data was last updated. ` +
-      `${fmt(L.summary["25"].n_sats)} satellites. Orbits come from CelesTrak, which fits them to SpaceX's published position predictions. ` +
-      `The data is recalculated every 4 hours${built ? `; this version was made at ${built.toISOString().slice(11, 16)} UTC on ${built.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}` : ""}.`;
+    $("period").textContent = `Every place on Earth, every minute from ${periodText()}.` +
+      `${built ? ` Updated at ${built.toISOString().slice(11, 16)} UTC on ${built.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}.` : ""}` +
+      " Geometry only: a satellite overhead does not guarantee a connection.";
     $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection but not sufficient: beams, ground stations, capacity, licensing and the user's dish all matter, so these figures describe geometry, not service. Satellite positions for the period shown are calculated from CelesTrak's orbits, which are fitted to SpaceX's published predictions; how far they differ from SpaceX's own predictions is measured below. The 4 December study used SpaceX's own published predictions directly.";
     $("now").hidden = false; $("now").onclick = () => { if (S.playing) $("play").click(); setMinute(nowMinute()); };
   } else {
-    $("period").textContent = `Period shown: ${periodText()}. ${fmt(m.days["25"][m.day].n_sats)} satellites. Positions are SpaceX's own published predictions, as published before 00:00 UTC on 4 December.`;
+    $("period").textContent = `Every place on Earth, every minute from ${periodText()}, using SpaceX's own published predictions. Geometry only: a satellite overhead does not guarantee a connection.`;
     $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection but not sufficient: beams, ground stations, capacity, licensing and the user's dish all matter, so these figures describe geometry, not service. Positions are SpaceX's own published predictions, as published before 00:00 UTC on the day.";
   }
 }
@@ -432,31 +413,27 @@ function checkOutdated() {
   } else b.hidden = true;
 }
 function renderTicks() {
-  $("ticks").innerHTML = [0, 360, 720, 1080, 1440].map((m, i) => `<span>${hhmm(m)}${i === 4 ? " UTC" : ""}</span>`).join("");
+  $("ticks").innerHTML = [0, 360, 720, 1080, 1440].map((m) => `<span>${hhmm(m)}</span>`).join("");
 }
 
-// ---------------------------------------------------------------- readouts
-function renderReadouts() {
-  const m = S.data.methods, L = S.L;
-  const g = (L ?? m).gap40_by_latitude, d25 = m.days["25"][m.day];
-  const s25 = L ? L.summary["25"] : d25, s40 = L ? L.summary["40"] : m.days["40"][m.day];
-  $("ro-gap").textContent = fmtMil(g.total);
-  $("ro-gap-what").textContent = `${fmt(100 * g.north_of_56 / g.total, 0)}% of them live north of latitude 56°N.`;
-  $("ro-gap-src").textContent = L ? "Period shown above, checked for every minute and every grid point." : "4 December, checked for every minute and every grid point.";
-  $("ro-mean").innerHTML = `${fmt(s25.pop_mean_day, 1)} <small>at 25° or higher</small><br>${fmt(s40.pop_mean_day, 1)} <small>at 40° or higher</small>`;
-  const r = (e) => { const v = Object.values(m.days[e]).map((x) => x.pop_mean_day); return [Math.min(...v), Math.max(...v)]; };
-  const [a25, b25] = r("25"), [a40, b40] = r("40");
-  $("ro-mean-src").textContent = `On 3, 4 and 5 December, using SpaceX's own predictions, the averages ranged from ${fmt(a25, 2)} to ${fmt(b25, 2)} at 25° and from ${fmt(a40, 2)} to ${fmt(b40, 2)} at 40°.`;
-  const px = m.cugeo.pixels;
-  $("ro-cugeo").textContent = fmtS(px.cugeo.cold_s);
-  $("ro-cugeo-what").textContent = `with NVIDIA cuGeo on the graphics card. GEOS, the standard library, took ${fmtS(px.geos_16p.elapsed_s)} on 16 processor cores. Both gave identical results.`;
-  $("ro-cugeo-src").textContent = `That is the first run. Repeat runs took ${fmtS(px.cugeo.warm_median_s)}.`;
-  $("ro-kernel").textContent = fmtS(d25.kernel_s_total);
-  $("ro-kernel-what").textContent = `${fmt(d25.pair_tests / 1e12, 1)} trillion checks of one satellite against one place, on one RTX 5070 Ti graphics card, by a CUDA program written for this study.`;
-  $("show-gap").onclick = () => { setMask(40); setLayer("zero"); $("mapbox").scrollIntoView({ behavior: "smooth", block: "center" }); };
-  $("show-mean").onclick = () => { setLayer("mean"); $("mapbox").scrollIntoView({ behavior: "smooth", block: "center" }); };
-  $("show-cugeo").onclick = () => $("m-cugeo").scrollIntoView({ behavior: "smooth" });
-  $("show-kernel").onclick = () => $("m-valid").scrollIntoView({ behavior: "smooth" });
+// ---------------------------------------------------------------- proof
+function renderProof() {
+  const m = S.data.methods, L = S.L, px = m.cugeo.pixels, d25 = m.days["25"][m.day];
+  $("pf-cugeo").textContent = fmtS(px.cugeo.cold_s);
+  $("pf-cugeo-t").textContent = `to place 42.6 million population squares in countries with NVIDIA cuGeo on the graphics card. The standard library, GEOS, took ${fmtS(px.geos_16p.elapsed_s)} on 16 processor cores. The results are identical.`;
+  $("pf-kernel").textContent = fmtS(d25.kernel_s_total);
+  $("pf-kernel-t").textContent = `for ${fmt(d25.pair_tests / 1e12, 1)} trillion checks of one satellite against one place, covering a full day, on one RTX 5070 Ti with a CUDA program written for this study.`;
+  const bk = L ? L.browser_check : m.browser_vs_kernel;
+  const pc = L?.position_check?.by_check_time?.[0];
+  if (!bk && pc) {
+    $("pf-check").textContent = pc.diff_km.median < 1 ? `${fmt(pc.diff_km.median * 1000, 0)} m` : `${fmt(pc.diff_km.median, 1)} km`;
+    $("pf-check-t").textContent = "typical difference between this page's satellite positions and SpaceX's own predictions at the start of the period.";
+  } else if (bk) {
+    const worst = Math.max(...Object.values(bk.by_eps).map((r) => r.mismatch_rate));
+    $("pf-check").textContent = fmt(100 * (1 - worst), 2) + "%";
+    $("pf-check-t").textContent = `of the counts this page works out in your browser match the main calculation exactly${L && L.position_check ? ". Every update also compares satellite positions with SpaceX's own predictions" : ""}.`;
+  }
+  document.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", () => { $(a.dataset.open).open = true; }));
 }
 
 // ---------------------------------------------------------------- map
@@ -466,9 +443,15 @@ const overlay = document.createElement("canvas"), octx = overlay.getContext("2d"
 let overlayKey = "";
 function vmaxFor(e) { return e === 25 ? 90 : 36; }
 function cividis(v, vmax) { const i = Math.max(0, Math.min(255, Math.round((v / vmax) * 255))); return S.data.lut[i]; }
+const MAP_TITLE = {
+  zero: (e) => `Where the sky went empty: places with a minute with no satellite at ${e}° or higher`,
+  mean: (e) => `Average number of satellites at ${e}° or higher over the period`,
+  live: (e) => `Satellites at ${e}° or higher around the time shown`,
+};
 
 function paintLayer() {
   const e = S.mask, vmax = vmaxFor(e);
+  $("map-h").textContent = MAP_TITLE[S.layer](e);
   if (S.layer === "live") {
     const G = S.grid[e]; if (!G) return;
     const w = Math.min(G.nwin - 1, Math.floor(S.minute / 10)), cells = 64800;
@@ -478,31 +461,28 @@ function paintLayer() {
       const i = r * 360 + c, o = ((179 - r) * 360 + c) * 4, z = G.cum[w * cells + i];
       let rgb = cividis(G.mean[w * cells + i], vmax);
       if (z === 2) rgb = ZRGB;
-      else if (z === 1) rgb = rgb.map((v, k) => Math.round(v * 0.45 + ZRGB[k] * 0.55));
+      else if (z === 1) rgb = mix(ZRGB, rgb, 0.55);
       px[o] = rgb[0]; px[o + 1] = rgb[1]; px[o + 2] = rgb[2]; px[o + 3] = 255;
     }
     lctx.putImageData(img, 0, 0);
   } else {
     const T = S.stat[e]; if (!T) return;
+    const pop = S.data.pop;
     layerCanvas.width = 1440; layerCanvas.height = 720;
     const img = lctx.createImageData(1440, 720), px = img.data;
     for (let r = 0; r < 720; r++) for (let c = 0; c < 1440; c++) {
       const i = r * 1440 + c, o = ((719 - r) * 1440 + c) * 4;
       let rgb;
       if (S.layer === "mean") rgb = cividis(T.mean[i] / 100, vmax);
-      else if (S.layer === "min") rgb = T.min[i] === 0 ? ZRGB : cividis(T.min[i], vmax / 2);
-      else {
-        const z = T.zero[i];
-        if (z > 0) { const a = 0.45 + 0.55 * Math.min(1, Math.log10(z) / Math.log10(1440)); rgb = ZRGB.map((v) => Math.round(v * a + 14 * (1 - a))); }
-        else rgb = cividis(T.mean[i] / 100, vmax).map((v) => Math.round(v * 0.32 + 14 * 0.68));
-      }
+      else if (T.zero[i] > 0) rgb = pop && pop[i] > 0 ? ZRGB : mix(ZRGB, BG_RGB, EMPTY_DIM);
+      else rgb = mix(cividis(T.mean[i] / 100, vmax), BG_RGB, BACK_DIM);
       px[o] = rgb[0]; px[o + 1] = rgb[1]; px[o + 2] = rgb[2]; px[o + 3] = 255;
     }
     lctx.putImageData(img, 0, 0);
   }
   drawMap();
 }
-// borders, grid lines and the 56°N line are drawn once per size and reused every frame
+// borders and the 56°N line are drawn once per size and reused every frame
 function drawOverlay(W, H, dpr) {
   const key = `${W}x${H}x${dpr}`;
   if (key === overlayKey) return;
@@ -510,9 +490,6 @@ function drawOverlay(W, H, dpr) {
   overlay.width = Math.round(W * dpr); overlay.height = Math.round(H * dpr);
   octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H);
   const X = (lon) => ((lon + 180) / 360) * W, Y = (lat) => ((90 - lat) / 180) * H;
-  octx.strokeStyle = "rgba(201,209,217,0.10)"; octx.lineWidth = 1;
-  for (let lat = -60; lat <= 60; lat += 30) { octx.beginPath(); octx.moveTo(0, Y(lat)); octx.lineTo(W, Y(lat)); octx.stroke(); }
-  for (let lon = -120; lon <= 120; lon += 60) { octx.beginPath(); octx.moveTo(X(lon), 0); octx.lineTo(X(lon), H); octx.stroke(); }
   octx.strokeStyle = "rgba(201,209,217,0.38)"; octx.lineWidth = 0.6;
   for (const line of S.data.borders) {
     octx.beginPath();
@@ -522,9 +499,9 @@ function drawOverlay(W, H, dpr) {
     }
     octx.stroke();
   }
-  octx.setLineDash([4, 4]); octx.strokeStyle = "rgba(230,237,243,0.55)";
+  octx.setLineDash([4, 4]); octx.strokeStyle = "rgba(230,237,243,0.6)";
   octx.beginPath(); octx.moveTo(0, Y(56)); octx.lineTo(W, Y(56)); octx.stroke(); octx.setLineDash([]);
-  octx.fillStyle = BRIGHT; octx.font = "11px " + css("--mono"); octx.fillText("56°N", 6, Y(56) - 4);
+  octx.fillStyle = BRIGHT; octx.font = "12px " + css("--mono"); octx.fillText("56°N", 6, Y(56) - 5);
 }
 function drawMap() {
   const dpr = window.devicePixelRatio || 1, W = map.clientWidth, H = map.clientHeight;
@@ -540,35 +517,27 @@ function drawMap() {
     const x = ((S.obs.lon + 180) / 360) * W, y = ((90 - S.obs.lat) / 180) * H;
     mctx.strokeStyle = BRIGHT; mctx.lineWidth = 1.5;
     mctx.beginPath(); mctx.arc(x, y, 6, 0, 2 * Math.PI); mctx.stroke();
-    mctx.beginPath(); mctx.moveTo(x - 10, y); mctx.lineTo(x - 4, y); mctx.moveTo(x + 4, y); mctx.lineTo(x + 10, y);
-    mctx.moveTo(x, y - 10); mctx.lineTo(x, y - 4); mctx.moveTo(x, y + 4); mctx.lineTo(x, y + 10); mctx.stroke();
   }
 }
 function drawLegend() {
   const e = S.mask, vmax = vmaxFor(e), L = $("legend");
-  const ramp = document.createElement("canvas"); ramp.width = 160; ramp.height = 10;
-  const rc = ramp.getContext("2d");
-  for (let x = 0; x < 160; x++) { const c = S.data.lut[Math.round((x / 159) * 255)]; rc.fillStyle = `rgb(${c})`; rc.fillRect(x, 0, 1, 10); }
-  const top = S.layer === "min" ? vmax / 2 : vmax;
-  const what = {
-    live: `Number of satellites at least ${e}° up, averaged over the 10 minutes around the time shown, in 1-degree squares`,
-    mean: `Average number of satellites at least ${e}° up over the whole period`,
-    min: `Fewest satellites at least ${e}° up in any single minute of the period`,
-    zero: `Other places show the average number at least ${e}° up, dimmed`,
-  }[S.layer];
-  const zeroTxt = {
-    live: `No satellite at least ${e}° up for at least one minute in these 10 minutes. Faded orange: this happened earlier in the period.`,
-    mean: "",
-    min: `Orange: a minute with none at least ${e}° up`,
-    zero: `Orange: minutes with no satellite at least ${e}° up. Brighter means more minutes, from 1 to all 1,440.`,
-  }[S.layer];
   L.innerHTML = "";
+  if (S.layer === "zero") {
+    L.innerHTML = `<span><span class="swatch" style="background:var(--zero)"></span>where people live</span>` +
+      `<span><span class="swatch" style="background:rgb(${mix(ZRGB, BG_RGB, EMPTY_DIM)})"></span>where nobody lives</span>` +
+      `<span>Hover over the map for a place's figures, or click it to see that place's sky.</span>`;
+    return;
+  }
+  const ramp = document.createElement("canvas"); ramp.width = 120; ramp.height = 10;
+  const rc = ramp.getContext("2d");
+  for (let x = 0; x < 120; x++) { const c = S.data.lut[Math.round((x / 119) * 255)]; rc.fillStyle = `rgb(${c})`; rc.fillRect(x, 0, 1, 10); }
   const r = document.createElement("span"); r.className = "ramp";
   r.innerHTML = `<span class="num">0</span>`; r.appendChild(ramp);
-  r.insertAdjacentHTML("beforeend", `<span class="num">${top} or more</span>`);
+  r.insertAdjacentHTML("beforeend", `<span class="num">${vmax} or more</span>`);
   L.appendChild(r);
-  L.insertAdjacentHTML("beforeend", `<span>${what}</span>`);
-  if (zeroTxt) L.insertAdjacentHTML("beforeend", `<span><span class="swatch" style="background:var(--zero)"></span>${zeroTxt}</span>`);
+  L.insertAdjacentHTML("beforeend", S.layer === "live"
+    ? `<span>satellites at ${e}° or higher, averaged over 10 minutes</span><span><span class="swatch" style="background:var(--zero)"></span>none at some minute in those 10 minutes</span>`
+    : `<span>satellites at ${e}° or higher, averaged over the period</span>`);
 }
 function setLayer(l) {
   S.layer = l;
@@ -578,9 +547,7 @@ function setLayer(l) {
 async function setMask(e) {
   S.mask = e;
   $("mask-25").setAttribute("aria-pressed", String(e === 25)); $("mask-40").setAttribute("aria-pressed", String(e === 40));
-  if (!S.grid[e]) $("map-status").textContent = "Loading map data.";
   try { await ensureMask(e); } catch { return; }
-  $("map-status").textContent = "";
   setElev(e); paintLayer(); drawLegend(); renderSentence();
 }
 document.querySelectorAll("[data-layer]").forEach((b) => (b.onclick = () => setLayer(b.dataset.layer)));
@@ -596,24 +563,20 @@ map.addEventListener("mousemove", (ev) => {
   const ci = Math.min(1439, Math.floor((lon + 180) * 4)), ri = Math.min(719, Math.floor((lat + 90) * 4)), i = ri * 1440 + ci;
   const T = S.stat[e]; if (!T) return;
   const pop = S.data.pop ? S.data.pop[i] : 0;
-  let live = "";
-  if (S.layer === "live" && S.grid[e]) {
-    const G = S.grid[e], w = Math.min(G.nwin - 1, Math.floor(S.minute / 10)), j = Math.floor(lat + 90) * 360 + Math.floor(lon + 180);
-    live = `<br>Around the time shown, in this 1-degree square: ${G.mean[w * 64800 + j]} on average${G.cum[w * 64800 + j] === 2 ? `, <span style="color:var(--zero)">none at some minute</span>` : ""}`;
-  }
   h.innerHTML = `<b>${ll(lat, lon)}</b>` +
-    `<br>Average at ${e}° or higher over the period: ${(T.mean[i] / 100).toFixed(1)}` +
-    `<br>Fewest in any minute: ${T.min[i]}` +
-    `<br>Minutes with none: <span style="color:${T.zero[i] ? "var(--zero)" : "inherit"}">${fmt(T.zero[i])}</span>` +
-    `<br>People living in this grid square: ${fmt(pop)}` + live +
-    `<br><span style="color:var(--fg-dim)">Click to see the sky from here</span>`;
+    `<br>Minutes with no satellite at ${e}° or higher: <span style="color:${T.zero[i] ? "var(--zero)" : "inherit"}">${fmt(T.zero[i])}</span>` +
+    `<br>Average at ${e}° or higher: ${(T.mean[i] / 100).toFixed(1)}, fewest ${T.min[i]}` +
+    `<br>People in this grid square: ${fmt(pop)}`;
   h.hidden = false;
   const x = fx * r.width, y = fy * r.height;
   h.style.left = Math.max(4, Math.min(x + 14, r.width - h.offsetWidth - 4)) + "px";
   h.style.top = Math.max(4, Math.min(y + 14, r.height - h.offsetHeight - 4)) + "px";
 });
 map.addEventListener("mouseleave", () => ($("hover").hidden = true));
-map.addEventListener("click", (ev) => { const { lon, lat } = cellAt(ev); setObserver(lon, lat, ll(lat, lon), null); });
+map.addEventListener("click", (ev) => {
+  const { lon, lat } = cellAt(ev); setObserver(lon, lat, ll(lat, lon), null);
+  $("sky-h").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 new ResizeObserver(() => { overlayKey = ""; drawMap(); drawDome(); drawStrip(); }).observe(document.body);
 
 // ---------------------------------------------------------------- places and cities
@@ -623,7 +586,7 @@ function findCity(n) {
   return S.data.cities.find((x) => fold(x.name) === f || x.alt.some((a) => fold(a) === f));
 }
 function buildPicks() {
-  const names = ["Copenhagen", "Moscow", "Stockholm", "Saint Petersburg", "Oslo", "Helsinki", "Anchorage", "Reykjavik", "London", "Libreville"];
+  const names = ["Copenhagen", "Stockholm", "Oslo", "Helsinki", "Anchorage", "London", "Libreville"];
   const P = $("picks");
   for (const n of names) {
     const c = findCity(n);
@@ -647,7 +610,7 @@ $("city").addEventListener("input", (ev) => {
   R.innerHTML = "";
   for (const c of hits) {
     const b = document.createElement("button"); b.type = "button";
-    b.innerHTML = `<span>${c.name}</span><span class="c">${c.country}</span>`;
+    b.innerHTML = `<span>${c.name}</span><span class="dim small">${c.country}</span>`;
     b.onclick = () => selectCity(c); R.appendChild(b);
   }
   R.hidden = hits.length === 0;
@@ -655,16 +618,18 @@ $("city").addEventListener("input", (ev) => {
 $("city").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const b = $("results").querySelector("button"); if (b) b.click(); } });
 
 function renderSentence() {
-  const el = $("sentence"), e = S.mask, where = S.L ? "In the period shown" : "On 4 December";
+  const el = $("sentence"), e = S.mask, when = S.L ? "In the period shown" : "On 4 December";
   if (S.obsCity && S.elev === e) {
     const k = S.obsCity[`e${e}`], zm = k.zero_minutes;
-    const when = zm ? ` They were at ${k.zero_utc.slice(0, 6).join(", ")}${zm > 6 ? " and later" : ""} UTC.` : "";
-    el.innerHTML = `<b>${S.obsCity.name}</b>: ${where.toLowerCase()} there ${zm === 1 ? "was" : "were"} ${zm === 0 ? "no minutes" : plural(zm, "minute", "minutes")} with no satellite at least ${e}° up.${when} On average ${fmt(k.mean, 1)} satellites were that high, and the fewest in any minute was ${fmt(k.min)}.` +
-      `<span class="src">Calculated at the city's exact coordinates for every minute, in double precision.</span>`;
+    const times = zm ? ` (${k.zero_utc.slice(0, 4).join(", ")}${zm > 4 ? " and later" : ""} UTC)` : "";
+    el.innerHTML = zm === 0
+      ? `${when}, <b>${S.obsCity.name}</b> always had at least ${plural(k.min, "satellite", "satellites")} at ${e}° or higher, and ${fmt(k.mean, 1)} on average.`
+      : `${when}, <b>${S.obsCity.name}</b> had <b style="color:var(--zero)">${plural(zm, "minute", "minutes")}</b> with no satellite at ${e}° or higher${times}. On average it had ${fmt(k.mean, 1)}.`;
+    el.insertAdjacentHTML("beforeend", `<span class="src">Calculated at the city's exact coordinates for every minute, in double precision.</span>`);
   } else if (S.strip) {
     const c = S.strip.counts, zm = c.filter((v) => v === 0).length, mean = c.reduce((a, b) => a + b, 0) / c.length;
-    el.innerHTML = `${where}, this place had ${zm === 0 ? "no minutes" : plural(zm, "minute", "minutes")} with no satellite at least ${S.elev}° up. On average ${fmt(mean, 1)} satellites were that high.` +
-      `<span class="src">Calculated in your browser from the published satellite positions. The checks below show how closely this matches the main calculation.</span>`;
+    el.innerHTML = `${when}, this place had ${zm === 0 ? "no minutes" : `<b style="color:var(--zero)">${plural(zm, "minute", "minutes")}</b>`} with no satellite at ${S.elev}° or higher, and ${fmt(mean, 1)} on average.` +
+      `<span class="src">Calculated in your browser from the published satellite positions.</span>`;
   } else el.textContent = "Calculating this place.";
 }
 
@@ -675,20 +640,17 @@ function drawDome() {
   if (!Wd) return;
   if (dome.width !== Math.round(Wd * dpr)) dome.width = dome.height = Math.round(Wd * dpr);
   dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const c = Wd / 2, R = Wd / 2 - 18, rOf = (el) => ((90 - el) / 90) * R;
+  const c = Wd / 2, R = Wd / 2 - 16, rOf = (el) => ((90 - el) / 90) * R;
   dctx.clearRect(0, 0, Wd, Wd);
   dctx.fillStyle = "#0A0D12"; dctx.beginPath(); dctx.arc(c, c, R, 0, 2 * Math.PI); dctx.fill();
   dctx.fillStyle = "rgba(42,49,60,0.55)";
   dctx.beginPath(); dctx.arc(c, c, R, 0, 2 * Math.PI); dctx.arc(c, c, rOf(S.elev), 0, 2 * Math.PI, true); dctx.fill("evenodd");
   dctx.strokeStyle = GRID; dctx.lineWidth = 1;
   for (const el of [0, 25, 40, 60]) { dctx.beginPath(); dctx.arc(c, c, rOf(el), 0, 2 * Math.PI); dctx.stroke(); }
-  dctx.beginPath(); dctx.moveTo(c - R, c); dctx.lineTo(c + R, c); dctx.moveTo(c, c - R); dctx.lineTo(c, c + R); dctx.stroke();
   dctx.strokeStyle = BRIGHT; dctx.lineWidth = 1.2; dctx.beginPath(); dctx.arc(c, c, rOf(S.elev), 0, 2 * Math.PI); dctx.stroke();
-  dctx.fillStyle = DIM; dctx.font = "10px " + css("--mono");
-  for (const el of [25, 40, 60]) dctx.fillText(el + "°", c + 3, c - rOf(el) + 11);
   dctx.fillStyle = FG; dctx.font = "11px " + css("--mono"); dctx.textAlign = "center";
-  dctx.fillText("N", c, c - R - 5); dctx.fillText("S", c, c + R + 13);
-  dctx.fillText("E", c + R + 9, c + 4); dctx.fillText("W", c - R - 9, c + 4); dctx.textAlign = "start";
+  dctx.fillText("N", c, c - R - 4); dctx.fillText("S", c, c + R + 12);
+  dctx.fillText("E", c + R + 8, c + 4); dctx.fillText("W", c - R - 8, c + 4); dctx.textAlign = "start";
   if (!S.sky || !S.obs) return;
   const pos = S.sky.positions(S.tsec), { el, az } = S.sky.look(pos, S.obs.o);
   let n = 0;
@@ -697,13 +659,13 @@ function drawDome() {
     const r = rOf(el[j]), a = (az[j] * Math.PI) / 180, x = c + r * Math.sin(a), y = c - r * Math.cos(a);
     const above = el[j] >= S.elev; if (above) n++;
     const g = S.group[j];
-    dctx.globalAlpha = above ? 1 : 0.35;
+    dctx.globalAlpha = above ? 1 : 0.3;
     if (g === 2) { dctx.strokeStyle = DIM; dctx.lineWidth = 1.2; dctx.beginPath(); dctx.arc(x, y, 2.6, 0, 2 * Math.PI); dctx.stroke(); }
-    else { dctx.fillStyle = g === 0 ? SH53 : SHHI; dctx.beginPath(); dctx.arc(x, y, above ? 3.2 : 2.4, 0, 2 * Math.PI); dctx.fill(); }
+    else { dctx.fillStyle = g === 0 ? SH53 : SHHI; dctx.beginPath(); dctx.arc(x, y, above ? 3.4 : 2.4, 0, 2 * Math.PI); dctx.fill(); }
   }
   dctx.globalAlpha = 1;
   const cn = $("count"); cn.textContent = n; cn.classList.toggle("zero", n === 0);
-  $("count-t").textContent = `${n === 1 ? "satellite" : "satellites"} at least ${S.elev}° above the horizon at ${hhmm(S.tsec / 60)} UTC`;
+  $("count-t").textContent = `${n === 1 ? "satellite" : "satellites"} at ${S.elev}° or higher at ${hhmm(S.tsec / 60)} UTC`;
 }
 
 // ---------------------------------------------------------------- 24-hour strip (computed in the browser, every minute)
@@ -714,7 +676,7 @@ function computeStrip() {
   if (key === S.stripKey && S.strip) { drawStrip(); return; }
   S.stripKey = key; S.strip = null; const job = ++stripJob;
   const counts = new Uint16Array(1441); let m = 0;
-  $("strip-label").textContent = `Satellites at least ${S.elev}° up at this place, minute by minute over the period. Orange marks are minutes with none.`;
+  $("strip-label").textContent = `Satellites at ${S.elev}° or higher, minute by minute. Orange marks are minutes with none.`;
   const step = () => {
     if (job !== stripJob) return;
     const end = Math.min(1441, m + 60);
@@ -733,17 +695,17 @@ function drawStrip(partial, upto) {
   if (!counts) return;
   let mx = 1; for (let i = 0; i < n; i++) mx = Math.max(mx, counts[i]);
   mx = Math.ceil(mx / 5) * 5;
-  const pl = 26, pb = 14, w = W - pl - 4, h = H - pb - 4;
+  const pl = 24, pb = 14, w = W - pl - 4, h = H - pb - 4;
   x.strokeStyle = GRID; x.lineWidth = 1;
-  for (const v of [0, mx / 2, mx]) { const y = 4 + h - (v / mx) * h; x.beginPath(); x.moveTo(pl, y); x.lineTo(pl + w, y); x.stroke(); }
+  for (const v of [0, mx]) { const y = 4 + h - (v / mx) * h; x.beginPath(); x.moveTo(pl, y); x.lineTo(pl + w, y); x.stroke(); }
   x.fillStyle = DIM; x.font = "10px " + css("--mono"); x.textAlign = "right";
-  for (const v of [0, mx / 2, mx]) x.fillText(String(v), pl - 4, 4 + h - (v / mx) * h + 3);
-  x.textAlign = "center"; for (const hr of [0, 6, 12, 18, 24]) x.fillText(hhmm(hr * 60), pl + (hr / 24) * w, H - 2);
-  x.beginPath(); x.strokeStyle = FG; x.lineWidth = 1.5;
+  for (const v of [0, mx]) x.fillText(String(v), pl - 4, 4 + h - (v / mx) * h + 3);
+  x.textAlign = "center"; for (const hr of [0, 12, 24]) x.fillText(hhmm(hr * 60), Math.min(Math.max(pl + (hr / 24) * w, pl + 14), W - 16), H - 2);
+  x.beginPath(); x.strokeStyle = FG; x.lineWidth = 1.2;
   for (let i = 0; i < n; i++) { const px = pl + (i / 1440) * w, py = 4 + h - (counts[i] / mx) * h; i ? x.lineTo(px, py) : x.moveTo(px, py); }
   x.stroke();
   x.fillStyle = ZERO;
-  for (let i = 0; i < n; i++) if (counts[i] === 0) x.fillRect(pl + (i / 1440) * w - 1, 4 + h - 7, 3, 7);
+  for (let i = 0; i < n; i++) if (counts[i] === 0) x.fillRect(pl + (i / 1440) * w - 1, 4 + h - 8, 3, 8);
   const cx = pl + (S.minute / 1440) * w; x.strokeStyle = BRIGHT; x.lineWidth = 1; x.beginPath(); x.moveTo(cx, 4); x.lineTo(cx, 4 + h); x.stroke();
 }
 function setElev(v) { S.elev = v; $("elev").value = v; $("elev-v").textContent = v + "°"; drawDome(); computeStrip(); renderSentence(); }
@@ -755,9 +717,7 @@ function setMinute(m, fromPlay) {
   const prevWin = Math.floor(S.minute / 10);
   S.minute = Math.max(0, Math.min(1440, m));
   $("time").value = Math.floor(S.minute);
-  const s = Math.floor(S.tsec % 60);
-  $("clock").textContent = `${hhmm(S.minute)}:${String(s).padStart(2, "0")}`;
-  $("clock2").textContent = hhmm(S.minute);
+  $("clock").textContent = hhmm(S.minute);
   if (S.layer === "live" && Math.floor(S.minute / 10) !== prevWin) paintLayer();
   drawDome(); drawStrip();
 }
@@ -772,6 +732,7 @@ function tick(ts) {
 }
 $("play").onclick = () => {
   S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; $("play").setAttribute("aria-pressed", String(S.playing));
+  if (S.playing && S.layer === "zero") setLayer("live");
   last = 0; if (S.playing) requestAnimationFrame(tick);
 };
 document.querySelectorAll("[data-speed]").forEach((b) => (b.onclick = () => {
@@ -782,19 +743,18 @@ document.querySelectorAll("[data-speed]").forEach((b) => (b.onclick = () => {
 const COLS = [
   ["name", "Country", (r) => r.name],
   ["pop", "Population", (r) => fmt(r.pop)],
-  ["mean_e25", "Average visible at 25° or higher", (r) => fmt(r.mean_e25, 1)],
+  ["pop_gap_e40", "People with a minute with none at 40° or higher", (r) => (r.pop_gap_e40 > 0.5 ? fmt(r.pop_gap_e40) : "0")],
   ["mean_e40", "Average visible at 40° or higher", (r) => fmt(r.mean_e40, 1)],
-  ["pop_gap_e40", "People with a minute when none was 40° or higher", (r) => (r.pop_gap_e40 > 0.5 ? fmt(r.pop_gap_e40) : "0")],
-  ["worst_share_e40", "Lowest share of people with one 40° or higher, in any minute", (r) => fmt(100 * r.worst_share_e40, r.worst_share_e40 < 1 ? 2 : 0) + "%"],
+  ["mean_e25", "Average visible at 25° or higher", (r) => fmt(r.mean_e25, 1)],
 ];
-let sortKey = "mean_e40", sortDir = -1;
+let sortKey = "pop_gap_e40", sortDir = -1;
 function renderCountries() {
-  $("ct-src").textContent = S.L ? `Figures for the period shown (${periodText()}), weighted by where people live.` : "Figures for 4 December, weighted by where people live.";
+  $("ct-src").textContent = S.L ? "For the period shown, weighted by where people live." : "For 4 December, weighted by where people live.";
   const t = $("ct"), q = fold($("ct-filter").value || "");
-  t.tHead.innerHTML = "<tr>" + COLS.map(([k, h]) => `<th ${k === sortKey ? `aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${h}${k === sortKey ? (sortDir < 0 ? ", highest first" : ", lowest first") : ""}</button></th>`).join("") + "</tr>";
+  t.tHead.innerHTML = "<tr>" + COLS.map(([k, h]) => `<th ${k === sortKey ? `aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${h}</button></th>`).join("") + "</tr>";
   const rows = S.data.countries.filter((r) => r.pop >= 1 && fold(r.name).includes(q))
-    .sort((a, b) => (typeof a[sortKey] === "string" ? a[sortKey].localeCompare(b[sortKey]) : a[sortKey] - b[sortKey]) * sortDir);
-  t.tBodies[0].innerHTML = rows.map((r) => "<tr>" + COLS.map(([k, , f]) => `<td${(k === "pop_gap_e40" && r.pop_gap_e40 > 0.5) || (k === "worst_share_e40" && r.worst_share_e40 < 1) ? ' class="gap"' : ""}>${f(r)}</td>`).join("") + "</tr>").join("");
+    .sort((a, b) => (typeof a[sortKey] === "string" ? a[sortKey].localeCompare(b[sortKey]) : a[sortKey] - b[sortKey]) * sortDir || b.pop - a.pop);
+  t.tBodies[0].innerHTML = rows.map((r) => "<tr>" + COLS.map(([k, , f]) => `<td${k === "pop_gap_e40" && r.pop_gap_e40 > 0.5 ? ' class="gap"' : ""}>${f(r)}</td>`).join("") + "</tr>").join("");
   t.tHead.querySelectorAll("button").forEach((b) => (b.onclick = () => { if (sortKey === b.dataset.k) sortDir = -sortDir; else { sortKey = b.dataset.k; sortDir = b.dataset.k === "name" ? 1 : -1; } renderCountries(); }));
 }
 $("ct-filter").addEventListener("input", renderCountries);
@@ -820,7 +780,7 @@ function renderMethods() {
   const m = S.data.methods, L = S.L;
   if (L) {
     const pc = L.position_check, pr = L.propagation, el = $("m-live"); el.hidden = false;
-    let h = `<p>Every 4 hours a scheduled job downloads CelesTrak's orbits for all Starlink satellites. CelesTrak fits these to SpaceX's published position predictions. The job calculates each satellite's position every minute for the next 24 hours and runs the same calculation as the 4 December study. ${L.engine === "cpu" ? "It runs on a processor rather than a graphics card, so it checks only the grid points each satellite could possibly be visible from, then applies the same exact test; on 4 December data this gave exactly the same counts as the full double-precision calculation." : "This period was calculated with the CUDA program."}</p>`;
+    let h = `<p>A scheduled job downloads CelesTrak's orbits for all Starlink satellites, which CelesTrak fits to SpaceX's published position predictions. It calculates each satellite's position every minute for the next 24 hours and runs the same calculation as the 4 December study. The job runs every hour and rebuilds the data when the published version is more than 3.5 hours old; GitHub sometimes runs it late. ${L.engine === "cpu" ? "It runs on a processor rather than a graphics card, so it checks only the grid points each satellite could possibly be visible from, then applies the same exact test; on 4 December data this gave exactly the same counts as the full double-precision calculation." : "This period was calculated with the CUDA program."}</p>`;
     h += table(["About this period", ""], [
       ["Period", periodText()],
       ["Satellites", `${fmt(pr.n_used)} of ${fmt(pr.n_omm)} (${plural(pr.dropped, "was", "were")} left out as decayed or invalid)`],
@@ -832,12 +792,11 @@ function renderMethods() {
       h += table(["Hours into the period", "Age of the orbit data", "Typical difference", "90% within", "99% within", "Largest difference", "Comparisons"],
         pc.by_check_time.map((r) => [fmt(r.hours_into_window, 0), `${fmt(r.orbit_age_h_median, 1)} h`, km(r.diff_km.median), km(r.diff_km.p90), km(r.diff_km.p99), km(r.diff_km.max), fmt(r.comparisons)]));
       const first = pc.by_check_time[0], lastc = pc.by_check_time[pc.by_check_time.length - 1];
-      if (first && lastc) h += `<p>The positions are closest to SpaceX's predictions at the start of the period (typically ${km(first.diff_km.median)} apart) and drift as the orbit data ages: ${fmt(lastc.hours_into_window, 0)} hours in, they are typically ${km(lastc.diff_km.median)} apart and at most ${km(lastc.diff_km.max)}. Seen from the ground at a distance of about 800 km, 12 km is roughly 1 degree, enough to move a satellite that is close to the height limit to the other side of it. Minute-by-minute results late in the period are therefore less certain than early ones. Because the page is recalculated every 4 hours, the time shown when you open it is always within the first few hours of its period. The 4 December study used SpaceX's own predictions and does not have this limitation.</p>`;
+      if (first && lastc) h += `<p>The positions are closest to SpaceX's predictions at the start of the period (typically ${km(first.diff_km.median)} apart) and drift as the orbit data ages: ${fmt(lastc.hours_into_window, 0)} hours in, they are typically ${km(lastc.diff_km.median)} apart and at most ${km(lastc.diff_km.max)}. Seen from the ground at a distance of about 800 km, 12 km is roughly 1 degree, enough to move a satellite that is close to the height limit to the other side of it. Minute-by-minute results late in the period are therefore less certain than early ones. The 4 December study used SpaceX's own predictions and does not have this limitation.</p>`;
     }
     h += pageChecks(L.checks, L.browser_check, L.positions_encoding, "Checks run on the data for this period, as shown on this page:");
     el.insertAdjacentHTML("beforeend", h);
   }
-  // 4 December study: checks
   const v = m.validation;
   let h = `<p class="source">These checks were run on the 4 December study, which used SpaceX's own published predictions.</p>`;
   h += `<p>Each count was calculated twice, by the CUDA program and by separate double-precision code, and the results compared.</p>`;
@@ -846,14 +805,12 @@ function renderMethods() {
   h += `<p>Where they differ, a satellite is within rounding distance of the height limit, and the counts differ by one.</p>`;
   if (!L) h += pageChecks(m.web_checks, m.browser_vs_kernel, m.positions_encoding, "Checks run on the 4 December data shown on this page:");
   $("m-valid").insertAdjacentHTML("beforeend", h);
-  // kernel
   const b = m.bench_kernel, d25 = m.days["25"][m.day];
   let k = `<p>The CUDA program checks every satellite against every grid point. For comparison the same method was run on the processor, on all ${b ? b.cpu_threads : 16} threads.</p>`;
   if (b) k += table(["Minute of 4 December", "Graphics card (CUDA)", "Processor, same method", "How many times faster"],
     b.runs.map((r) => [hhmm0(r.epoch), fmtS(r.gpu_kernel_s), fmtS(r.cpu_numba_s), fmt(r.speedup_vs_numba, 0)]));
   k += table(["Whole of 4 December", ""], [["Checks of one satellite against one place", fmt(d25.pair_tests)], ["Time on the graphics card", fmtS(d25.kernel_s_total)], ["Checks per second", `${fmt(d25.pair_tests_per_s_kernel / 1e12, 2)} trillion`], ["Graphics card", b ? b.gpu : "RTX 5070 Ti"]]);
   $("m-kernel").insertAdjacentHTML("beforeend", k);
-  // cuGeo
   const C = m.cugeo, rows = [];
   const add = (what, R, geos, parity) => rows.push([what, fmt(R.rows_out ?? R.rows), fmtS(R.cold_s ?? R.times_s[0]), fmtS(R.warm_median_s ?? R.times_s[2]), geos, parity]);
   if (C.cells_populated.cugeo) add("173,251 populated grid squares placed in countries", C.cells_populated.cugeo, `${fmtS(C.cells_populated.geos.cold_s)} on 1 core`, "identical");
@@ -871,11 +828,10 @@ function renderMethods() {
       [fmt(D.unfiltered.cells), "11,178", fmt(D.unfiltered.cells * 11178), fmtS(D.unfiltered.times_s[0]), `${fmt(D.unfiltered.cells * 11178 / D.unfiltered.times_s[0] / 1e6, 1)} million`]]);
     if (D.prefilter_full) {
       const P = D.prefilter_full;
-      g += `<p>Adding a quick first filter in cuGeo's own SQL, which rules out pairs that are too far apart in latitude and longitude, gave exactly the same answer at all ${fmt(P.points)} places in ${fmtS(Math.min(...P.prefiltered_join_s))} instead of ${fmtS(D.unfiltered.times_s[0])}.</p>`;
+      g += `<p>Adding a quick first filter in cuGeo's own SQL, which rules out pairs that are too far apart in latitude and longitude, gave exactly the same answer at all ${fmt(P.points)} places in ${fmtS(Math.min(...P.prefiltered_join_s))} instead of ${fmtS(D.unfiltered.times_s[0])}. This was reported to the cuGeo maintainers as <a href="https://github.com/NVIDIA/cugeo/issues/5">issue 5</a>.</p>`;
     }
   }
   $("m-cugeo").insertAdjacentHTML("beforeend", g);
-  // shells
   if (m.shell_story) {
     const sh = m.web_checks?.shells, tot = sh ? Object.values(sh).reduce((a, b) => a + b, 0) : 0;
     const share = sh ? ` The largest group, ${fmt(sh["53°"])} of ${fmt(tot)} satellites, flies in orbits tilted 53°, which never pass north of latitude 53°.` : "";
@@ -884,13 +840,11 @@ function renderMethods() {
       table(["City", "Latitude", "Satellite-minutes at 40° or higher", "From 53° orbits", "From 70° and polar orbits", "Highest 53° satellite, typical day"],
         m.shell_story.map((r) => [r.city, r.lat.toFixed(2) + "°N", fmt(r.sat_minutes_above_40), fmt(100 * r.share_53, 0) + "%", fmt(100 * r["share_70+polar"], 0) + "%", fmt(r.median_highest_53_deg, 1) + "°"])));
   }
-  // other days
   const dr = [];
   for (const e of ["25", "40"]) for (const [day, s] of Object.entries(m.days[e] || {}))
     dr.push([new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }), `${e}°`, fmt(s.n_sats), fmt(s.pop_mean_day, 2), fmt(100 * s.worst_minute_pop_ge_1, 2) + "%", fmtMil(s.pop_in_cells_ever_zero)]);
   $("m-days").insertAdjacentHTML("beforeend", `<p>The same calculation on the days either side of 4 December, each using SpaceX's predictions published before that day began.</p>` +
     table(["Day", "Height", "Satellites", "Average visible per person", "Lowest share of people with one visible, in any minute", "People with a minute with none"], dr));
-  // where the gaps were
   const g40 = m.gap40_by_latitude, nm = m.near_miss;
   $("m-near").insertAdjacentHTML("beforeend",
     table(["Where the people with a minute with none at 40° lived, 4 December", "People", "Share"], [
@@ -902,5 +856,5 @@ function renderMethods() {
 }
 const hhmm0 = (minute) => `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")} UTC`;
 
-boot().catch((e) => { $("map-status").textContent = "The data could not be loaded: " + e.message; console.error(e); });
+boot().catch((e) => { $("map-status").hidden = false; $("map-status").textContent = "The data could not be loaded: " + e.message; console.error(e); });
 </script>

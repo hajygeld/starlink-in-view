@@ -1,8 +1,11 @@
 name: Refresh live data
 
+# GitHub runs scheduled jobs late and sometimes skips them, so this is scheduled every hour and the
+# first job stops early unless the published data is at least 3.5 hours old. A skipped run downloads
+# nothing, which keeps to CelesTrak's request of one download per update.
 on:
   schedule:
-    - cron: "23 */4 * * *"   # every 4 hours; CelesTrak asks for one download per update
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +18,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.age.outputs.build }}
+    steps:
+      - id: age
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          built=$(curl -fsS "https://hajygeld.github.io/starlink-in-view/latest.json?t=$(date +%s)" \
+                  | python3 -c 'import json,sys,datetime as d; print(int(d.datetime.fromisoformat(json.load(sys.stdin)["built_utc"]).timestamp()))' \
+                  || echo 0)
+          age=$(( $(date -u +%s) - built ))
+          echo "published data is $(( age / 60 )) minutes old"
+          if [ "$age" -ge 12600 ]; then echo "build=true" >> "$GITHUB_OUTPUT"; else echo "build=false" >> "$GITHUB_OUTPUT"; fi
+
   build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
