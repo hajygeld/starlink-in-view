@@ -1,10 +1,16 @@
 # Starlink in view
 
-How many Starlink satellites can be seen from each place on Earth, minute by minute?
-For every point on a 0.25-degree grid (1,036,800 points) and every minute of a 24-hour
-period, this project counts the satellites that are at least 25 or 40 degrees above the
-horizon, weights the result by where people live and shows it on a page with a sky view
-for any place.
+How many Starlink satellites are high above the horizon at each place on Earth, minute by
+minute? For the centre of every square of a 0.25-degree grid (1,036,800 points, about 28 km
+apart at the equator) and once a minute over a 24-hour period, this project counts the
+satellites that are at least 25 or 40 degrees above the horizon, weights the result by the
+estimated population of each square and shows it on a page with a sky view for any place.
+
+The headline result, from the 4 December 2026 study: an estimated 41.1 million people lived
+in grid squares where at least one of the day's minute-by-minute checks found no Starlink
+satellite 40 degrees or more above the horizon. 98% of them lived north of 56°N. A gap here
+means a check at one instant at the centre of a square; for example, Stockholm's sky was
+without such a satellite for about 13 seconds around 03:49 UTC.
 
 Live page: <https://hajygeld.github.io/starlink-in-view/>. It is recalculated about every 4 hours
 by `.github/workflows/refresh.yml`, which runs every hour and rebuilds when the published data
@@ -31,14 +37,15 @@ refresh also measures how far its positions are from SpaceX's own current predic
 |---|---|---|
 | Satellite positions, 4 Dec (SpaceX predictions, 60 s) | `pipeline/extract_day.py` (needs the private ephemcap archive), `pipeline/to_itrf.py` | `evidence/day/*.summary.json` |
 | Elevation test on every grid point, every minute | `pipeline/inview.py`, `pipeline/run_day.py` | `evidence/day/*.summary.json` |
-| CUDA program agrees with double precision (differences of 1, at the height limit) | `pipeline/validate_inview.py` | `evidence/validation.json` |
-| CUDA program 119 to 166 times faster than the same method on 16 processor threads | `pipeline/bench_cpu_gpu.py` | `evidence/bench_cpu_gpu.json` |
-| The processor version used for the live page matches double precision exactly | `pipeline/validate_cpu_grid.py` | `evidence/validate_cpu_grid.json` |
-| Population squares placed in countries with cuGeo; identical to GEOS | `pipeline/make_pixel_points.py`, `pipeline/cugeo_pixel_join.py`, `pipeline/baseline_pixel_join.py` | `evidence/cugeo/pixel_join_*.json` |
-| Grid squares placed in countries; identical to GEOS | `pipeline/make_join_inputs.py`, `pipeline/cugeo_country_join.py`, `pipeline/baseline_country_join.py` | `evidence/cugeo/join_*.json` |
-| Squares just off the coast given the nearest country (cuGeo and GeoPandas agree) | `pipeline/cugeo_nearest_fill.py`, `pipeline/project_for_nearest.py`, `pipeline/merge_assignment.py` | `evidence/cugeo/cugeo_nearest.json`, `nearest_compare.json` |
+| CUDA program agrees with double precision at five times of 4 December at 25° (16 to 27 grid points differ, each by 1, at the height limit) | `pipeline/validate_inview.py` | `evidence/validation.json` |
+| CUDA program 119 to 166 times faster than the same method on 16 processor threads, in the recorded runs (graphics card times average ten runs with the data on the card; processor times are single runs including data preparation; the ratio varies between runs) | `pipeline/bench_cpu_gpu.py` | `evidence/bench_cpu_gpu.json` |
+| A full day at one height limit: 13.8 s of graphics card time for the CUDA program (16.7 trillion satellite and place checks) | `pipeline/run_day.py` | `evidence/day/*.summary.json` (`kernel_s_total`) |
+| The processor version used for the live page gives the same count at every grid point as double precision, at three times of 4 December at both height limits | `pipeline/validate_cpu_grid.py` | `evidence/validate_cpu_grid.json` |
+| cuGeo tested 42,569,168 populated 30 arcsecond squares against the country outlines in 2.17 s (first run) and matched 42,144,457; GEOS with 16 worker processes took 328 s and found the same matches and population totals, to rounding | `pipeline/make_pixel_points.py`, `pipeline/cugeo_pixel_join.py`, `pipeline/baseline_pixel_join.py` | `evidence/cugeo/pixel_join_*.json` |
+| Grid square centres tested against the country outlines; same square and country pairs as GEOS | `pipeline/make_join_inputs.py`, `pipeline/cugeo_country_join.py`, `pipeline/baseline_country_join.py` | `evidence/cugeo/join_*.json` |
+| The other 424,711 squares, outside every outline, given the nearest country outline in Web Mercator (cuGeo's answer is one of GEOS's nearest answers for every square) | `pipeline/project_for_nearest.py`, `pipeline/cugeo_nearest_fill.py`, `pipeline/merge_assignment.py` | `evidence/cugeo/cugeo_nearest.json`, `nearest_compare.json` |
 | Footprint-circle shortcut with cuGeo `ST_DWithin`; time grows with places times satellites; prefilter gives the same answer faster | `pipeline/make_dwithin_inputs.py`, `pipeline/cugeo_dwithin.py`, `pipeline/probe_dwithin_scaling.py`, `pipeline/make_dwithin_prefilter.py`, `pipeline/cugeo_dwithin_prefilter.py` | `evidence/cugeo/cugeo_dwithin_*.json`, `dwithin_scaling.json` |
-| Which orbit groups supply satellites above 40° near 56°N | `pipeline/shell_story.py` | `evidence/shell_story.json` |
+| Which orbit groups supply satellites at 40° or higher near 56°N, on 4 December | `pipeline/web_export.py` (orbit group of each satellite), `pipeline/shell_story.py` | `evidence/shell_story.json` |
 | Page data matches the calculation (positions, compression, browser counts) | `pipeline/web_export.py`, `pipeline/web_pack.py`, `web/test_skycalc.mjs` | `evidence/page_checks_dec4.json`, `evidence/browser_vs_kernel_dec4.json`; live checks in each period's `methods.json` |
 | Live positions against SpaceX's own predictions across the period | `pipeline/live_validate.py` | each period's `methods.json` (`live.position_check`) |
 
@@ -65,14 +72,31 @@ pip install -r requirements.txt
 bash refresh.sh          # builds site/ for the next 24 hours on the processor
 ```
 
+Node.js 18 or later must be on PATH: the build runs `web/test_skycalc.mjs` to compare the
+counts the page calculates in the browser with the main calculation. If that check cannot
+run, the page says so instead of quoting a result. To avoid downloading the orbits again,
+set `SUPGP_FILE` to a file downloaded earlier.
+
+The study scripts also need SciPy and Numba for the validation steps and a build of NVIDIA
+cuGeo at commit `d0a34a0` for the cuGeo steps (see `setup/`).
+
 ## Data and credits
 
-- Orbits: [CelesTrak](https://celestrak.org) supplemental orbits for Starlink, fitted to
-  SpaceX's public predictions. Downloaded once per refresh, per CelesTrak's usage policy.
+- Orbits: [CelesTrak](https://celestrak.org) supplemental orbits (SupGP) for Starlink,
+  fitted to SpaceX's public predictions. Downloaded at most once per rebuild, normally once per
+  CelesTrak update, following CelesTrak's [usage policy](https://celestrak.org/usage-policy.php).
 - SpaceX public Starlink predictions: captured for the 4 December study; byte ranges only for
   the live checks.
 - Population: Schiavina M., Freire S., Carioli A., MacManus K. (2023), *GHS-POP R2023A, GHS
-  population grid multitemporal (1975-2030)*, European Commission, Joint Research Centre.
-  CC BY 4.0.
+  population grid multitemporal (1975-2030)*, European Commission, Joint Research Centre,
+  [doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE](https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE).
+  The GHSL release is described in Pesaresi M., Schiavina M., Politis P., Freire S.,
+  Krasnodębska K., Uhl J. H. et al. (2024), *Advances on the Global Human Settlement Layer by
+  joint assessment of Earth Observation and population survey data*, International Journal of
+  Digital Earth 17(1), [doi:10.1080/17538947.2024.2390454](https://doi.org/10.1080/17538947.2024.2390454).
+  © European Union, 1995-2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  This project uses the 2025 estimate at 30 arcseconds, places each populated square in a
+  country (nearest country outline for squares outside every outline) and adds the squares up
+  into 0.25-degree grid squares.
 - Borders and cities: [Natural Earth](https://www.naturalearthdata.com), public domain.
-- Earth orientation: IERS, through astropy.
+- Earth orientation: IERS Rapid Service/Prediction Centre (finals2000A), through astropy.
