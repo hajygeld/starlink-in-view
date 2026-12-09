@@ -28,16 +28,28 @@ from to_itrf import rotation_matrices  # noqa: E402
 
 
 def load_omm(path):
+    """Parse every OMM record. Records that SGP4 cannot initialise are counted, not hidden, and
+    when a satellite appears more than once only its newest element set is kept."""
     recs = json.loads(Path(path).read_text())
-    sats, keep = [], []
+    parsed, failed = {}, 0
+    duplicates = 0
     for r in recs:
         try:
             s = Satrec()
             omm.initialize(s, {k: str(v) for k, v in r.items()})
-            sats.append(s); keep.append(r)
+            n = int(r["NORAD_CAT_ID"])
+            epoch = dt.datetime.fromisoformat(r["EPOCH"]).timestamp()
         except Exception:
-            pass
-    return sats, keep
+            failed += 1
+            continue
+        if n in parsed:
+            duplicates += 1
+            if epoch <= parsed[n][0]:
+                continue
+        parsed[n] = (epoch, s, r)
+    keep = [parsed[n] for n in sorted(parsed)]
+    counts = {"n_records": len(recs), "n_parse_failed": failed, "n_duplicate_records": duplicates}
+    return [s for _, s, _ in keep], [r for _, _, r in keep], counts
 
 
 def main():
@@ -60,7 +72,9 @@ def main():
     t = t0.timestamp() + np.arange(int(round(a.hours * 60)) + 1) * 60.0
     tag = t0.strftime("%Y-%m-%dT%H%M")
 
-    sats, recs = load_omm(a.omm)
+    sats, recs, counts = load_omm(a.omm)
+    if len(sats) < 1000:
+        sys.exit(f"only {len(sats)} usable orbits in {a.omm}; refusing to build a period from it")
     arr = SatrecArray(sats)
     jd = 2440587.5 + t / 86400.0
     jd_i = np.floor(jd); jd_f = jd - jd_i
@@ -92,7 +106,7 @@ def main():
              lat_deg=np.degrees(lat[ok]), h_km=h[ok].astype(np.float32), dut1_s=dut1, xp_rad=xp, yp_rad=yp,
              as_of=np.float64(t0.timestamp()), alt0_km=h[ok, 0])
     age_h = (t0.timestamp() - epochs[ok]) / 3600
-    info = {"tag": tag, "t0_utc": t0.isoformat(), "hours": a.hours, "n_omm": len(recs), "n_used": int(ok.sum()),
+    info = {"tag": tag, "t0_utc": t0.isoformat(), "hours": a.hours, **counts, "n_omm": len(recs), "n_used": int(ok.sum()),
             "dropped": int((~ok).sum()), "eop": src,
             "epoch_age_h_at_t0": {"min": float(age_h.min()), "median": float(np.median(age_h)), "max": float(age_h.max())},
             "fit_rms_km": {"median": float(np.nanmedian(rms[ok])), "p95": float(np.nanquantile(rms[ok], 0.95))},

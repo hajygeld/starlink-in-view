@@ -4,8 +4,9 @@
   -> web_tables (cities, countries) -> pack into <site>/data/<tag>/
   -> browser-code check on the served files (node) -> methods.json -> <site>/latest.json
 
-Each window lives under its own path, so a browser can never mix files from two windows;
-latest.json is the only file that changes name-for-name and the page fetches it uncached.
+Each build lives under its own path (the window's tag plus the build time), so a browser can
+never mix files from two builds, even when the same window is rebuilt; latest.json is the only
+file that changes name-for-name and the page fetches it uncached.
 
     python pipeline/live_build.py --tag 2026-12-07T0200 --data work/live --validated static/methods_validated.json \
         --pop static/pop_0.25.npy --assign static/cell_country_pop.parquet --places static/places.csv \
@@ -54,7 +55,8 @@ def main():
     a = ap.parse_args()
     d, site = Path(a.data), Path(a.site)
     raw = d / f"build_{a.tag}"; raw.mkdir(parents=True, exist_ok=True)
-    served = site / "data" / a.tag
+    build_id = f"{a.tag}_b{dt.datetime.now(dt.timezone.utc):%H%M%S}"
+    served = site / "data" / build_id
     states, itrf = d / f"states_{a.tag}.npz", d / f"itrf_{a.tag}.npz"
     eng = ["--engine", a.engine]
 
@@ -81,7 +83,8 @@ def main():
         run(ROOT / "web" / "test_skycalc.mjs", served, raw, raw / "browser_check.json", exe=a.node)
         browser = load(raw / "browser_check.json")
     except Exception as e:  # noqa: BLE001
-        print("browser-code check skipped:", e)
+        # the page then reports the check as not run instead of quoting an older result
+        print("WARNING: browser-code check did not run:", e, file=sys.stderr)
 
     prop = load(d / f"propagate_{a.tag}.json")
     prop.pop("epoch_unix_by_norad", None)
@@ -103,7 +106,8 @@ def main():
     m = load(a.validated)
     m["live"] = live
     (served / "methods.json").write_text(json.dumps(m, indent=1))
-    latest = {"tag": a.tag, "t0_utc": live["t0_utc"], "built_utc": live["built_utc"], "data": f"data/{a.tag}/"}
+    latest = {"tag": a.tag, "build": build_id, "t0_utc": live["t0_utc"], "built_utc": live["built_utc"],
+              "data": f"data/{build_id}/"}
     (site / "latest.json").write_text(json.dumps(latest))
     print(json.dumps(latest | {"summary": live["summary"]}, indent=1))
 
