@@ -12,17 +12,21 @@ mkdir -p work/raw work/live site cache
 REUSED=""
 if [ -n "${SUPGP_FILE:-}" ]; then
   cp "$SUPGP_FILE" work/raw/supgp.json
-elif curl -fsS --connect-timeout 30 --max-time 180 --retry 4 --retry-delay 45 --retry-all-errors \
-      -A "starlink-in-view/0.1" -o work/raw/supgp.json \
-      "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink&FORMAT=json"; then
+elif curl -fsS --compressed --connect-timeout 30 --max-time 180 --retry 4 --retry-delay 45 --retry-all-errors \
+      -A "starlink-in-view/0.1" -o work/raw/supgp.new.json \
+      "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink&FORMAT=json" \
+    && python pipeline/check_supgp.py work/raw/supgp.new.json; then
+  # only a reply that is a usable orbit list replaces the cached copy
+  mv work/raw/supgp.new.json work/raw/supgp.json
   cp work/raw/supgp.json cache/supgp.json
   date -u +%s > cache/supgp.downloaded
-elif [ -f cache/supgp.json ] && [ $(( $(date -u +%s) - $(cat cache/supgp.downloaded) )) -lt 72000 ]; then
-  echo "CelesTrak unreachable; reusing the download from $(date -u -d @"$(cat cache/supgp.downloaded)" +%H:%M) UTC"
+elif [ -f cache/supgp.json ] && [ -f cache/supgp.downloaded ] \
+     && age=$(( $(date -u +%s) - $(cat cache/supgp.downloaded) )) && [ "$age" -ge 0 ] && [ "$age" -lt 72000 ]; then
+  echo "CelesTrak download failed or was unusable; reusing the download from $(date -u -d @"$(cat cache/supgp.downloaded)" +%H:%M) UTC"
   cp cache/supgp.json work/raw/supgp.json
   REUSED=$(cat cache/supgp.downloaded)
 else
-  echo "CelesTrak unreachable and no recent download to reuse; keeping the previous period online" >&2
+  echo "CelesTrak download failed or was unusable, and there is no recent download to reuse; keeping the previous period online" >&2
   exit 1
 fi
 python pipeline/live_propagate.py work/raw/supgp.json --t0 auto --hours 24 --out-dir work/live ${REUSED:+--reused-download "$REUSED"}

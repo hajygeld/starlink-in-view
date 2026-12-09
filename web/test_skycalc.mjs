@@ -33,14 +33,14 @@ const sky = new Sky(meta, sats, new Float32Array(unpack(files.rot)));
 const obs = sample.lon.map((lo, i) => observer(lo, sample.lat[i]));
 const kernel = Object.fromEntries(sample.eps.map((e) => [e, new Uint8Array(readFileSync(join(raw, `sample_counts_e${e}.bin`)))]));
 const res = {};
-for (const e of sample.eps) res[e] = { compared: 0, mismatched: 0, maxAbs: 0, zeroKernel: 0, zeroBoth: 0 };
+for (const e of sample.eps) res[e] = { compared: 0, mismatched: 0, maxAbs: 0, zeroKernel: 0, zeroBoth: 0, zeroBrowserOnly: 0 };
 for (let m = 0; m < meta.n_minutes; m++) {
   const pos = sky.positions(m * 60);
   for (let i = 0; i < obs.length; i++) for (const e of sample.eps) {
     const b = sky.count(pos, obs[i], e), k = kernel[e][m * obs.length + i], r = res[e];
     r.compared++;
     if (b !== k) { r.mismatched++; r.maxAbs = Math.max(r.maxAbs, Math.abs(b - k)); }
-    if (k === 0) { r.zeroKernel++; if (b === 0) r.zeroBoth++; }
+    if (k === 0) { r.zeroKernel++; if (b === 0) r.zeroBoth++; } else if (b === 0) r.zeroBrowserOnly++;
   }
 }
 for (const e of sample.eps) res[e].mismatch_rate = res[e].mismatched / res[e].compared;
