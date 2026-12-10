@@ -752,7 +752,7 @@ function renderCountries() {
   $("ct-src").textContent = S.L ? "For the period shown, weighted by where people live." : "For 4 December, weighted by where people live.";
   const t = $("ct"), q = fold($("ct-filter").value || "");
   t.tHead.innerHTML = "<tr>" + COLS.map(([k, h]) => `<th ${k === sortKey ? `aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${h}</button></th>`).join("") + "</tr>";
-  const rows = S.data.countries.filter((r) => r.pop >= 1 && fold(r.name).includes(q))
+  const rows = S.data.countries.filter((r) => r.pop >= 1 && (fold(r.name).includes(q) || (r.alt && fold(r.alt).includes(q))))
     .sort((a, b) => (typeof a[sortKey] === "string" ? a[sortKey].localeCompare(b[sortKey]) : a[sortKey] - b[sortKey]) * sortDir || b.pop - a.pop);
   t.tBodies[0].innerHTML = rows.map((r) => "<tr>" + COLS.map(([k, , f]) => `<td${k === "pop_gap_e40" && r.pop_gap_e40 > 0.5 ? ' class="gap"' : ""}>${f(r)}</td>`).join("") + "</tr>").join("");
   t.tHead.querySelectorAll("button").forEach((b) => (b.onclick = () => { if (sortKey === b.dataset.k) sortDir = -sortDir; else { sortKey = b.dataset.k; sortDir = b.dataset.k === "name" ? 1 : -1; } renderCountries(); }));

@@ -62,6 +62,13 @@ def main():
     runs = {int(json.loads((Path(r) / "summary.json").read_text())["eps_deg"]): Path(r) for r in a.runs}
     eps_list = sorted(runs)
 
+    # official country names (pipeline/country_names.py), used for the cities and the country table
+    ne = read_table(a.ne)
+    names = ne[["ADM0_A3", "NAME"]].rename(columns={"ADM0_A3": "adm0", "NAME": "name"})
+    if "NAME_SHORT" in ne:                       # the common short name, for the page's country filter
+        names["alt"] = ne["NAME_SHORT"].where(ne["NAME_SHORT"] != ne["NAME"])
+    name_of = dict(zip(names.adm0, names.name))
+
     # ---- cities (float64, exact coordinates)
     pl = read_table(a.places)
     pl = pl[["name", "nameascii", "namealt", "namepar", "adm0name", "adm0_a3", "latitude", "longitude", "pop_max"]].copy()
@@ -84,7 +91,7 @@ def main():
             counts[e][k] = np.minimum(c[e], 255)
     cities = []
     for j, row in enumerate(pl.itertuples(index=False)):
-        rec = {"name": row.name, "alt": alts(row), "country": row.adm0name, "adm0": row.adm0_a3,
+        rec = {"name": row.name, "alt": alts(row), "country": name_of.get(row.adm0_a3, row.adm0name), "adm0": row.adm0_a3,
                "lat": round(float(row.latitude), 4), "lon": round(float(row.longitude), 4), "pop": int(row.pop_max)}
         for e in eps_list:
             col = counts[e][:, j]
@@ -97,7 +104,6 @@ def main():
 
     # ---- countries: worst-minute share covered needs per-minute grid counts
     asg = pd.read_parquet(a.assign)
-    names = read_table(a.ne)[["ADM0_A3", "NAME"]].rename(columns={"ADM0_A3": "adm0", "NAME": "name"})
     codes, cidx = np.unique(asg["adm0"].to_numpy(), return_inverse=True)
     cell_d = cp.asarray(asg["cell"].to_numpy()); cidx_d = cp.asarray(cidx); pop_d = cp.asarray(asg["pop"].to_numpy())
     cpop = cp.bincount(cidx_d, weights=pop_d, minlength=len(codes))
@@ -123,7 +129,9 @@ def main():
         tab[f"worst_share_e{e}"] = to_np(worst[e])
     tab = names.merge(tab, on="adm0", how="right")
     tab["name"] = tab["name"].fillna(tab["adm0"])
-    rows = [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()} for r in tab.to_dict("records")]
+    # missing values (a country with no separate short name) are written as null, never as NaN
+    rows = [{k: (None if isinstance(v, float) and v != v else round(v, 4) if isinstance(v, float) else v)
+             for k, v in r.items()} for r in tab.to_dict("records")]
     (out / "countries.json").write_text(json.dumps(rows, separators=(",", ":"), ensure_ascii=False))
     print(f"cities {len(cities)}; countries {len(rows)}; population {tab['pop'].sum():,.0f}")
     show = tab.sort_values("pop", ascending=False).head(8)
