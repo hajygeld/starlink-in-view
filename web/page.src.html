@@ -120,6 +120,10 @@ table { border-collapse: collapse; width: 100%; font-size: 13px; }
 th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; }
 td { white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 th:first-child, td:first-child { text-align: left; white-space: normal; font-family: var(--sans); }
+/* tables whose cells are sentences: wrap like text, label column about half the width */
+.tablewrap.text td { white-space: normal; text-align: left; font-family: var(--sans); }
+.tablewrap.text th { text-align: left; }
+.tablewrap.text td:first-child { width: 55%; }
 th { font-weight: 500; color: var(--fg-dim); font-size: 12px; background: var(--panel); position: sticky; top: 0; vertical-align: bottom; }
 th button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0; font: inherit; text-align: inherit; }
 th[aria-sort] button { color: var(--fg-bright); }
@@ -760,19 +764,10 @@ function renderCountries() {
 $("ct-filter").addEventListener("input", renderCountries);
 
 // ---------------------------------------------------------------- methods
-function table(head, rows) {
-  return `<div class="tablewrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function table(head, rows, cls = "") {
+  return `<div class="tablewrap${cls ? " " + cls : ""}"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 const km = (v) => (v < 1 ? `${fmt(v * 1000, 0)} m` : `${fmt(v, 1)} km`);
-// minutes with no satellite: report both directions from the comparison itself
-function zeroText(r) {
-  if (!r.zeroKernel && !r.zeroBrowserOnly) return "";
-  const both = r.zeroBoth ?? 0, only = r.zeroBrowserOnly;
-  let t = both === r.zeroKernel ? `. All ${fmt(r.zeroKernel)} minutes with none in the main calculation also have none in the browser`
-                                : `. Of ${fmt(r.zeroKernel)} minutes with none in the main calculation, ${fmt(both)} also have none in the browser`;
-  if (only !== undefined) t += only ? `; the browser finds none in ${fmt(only)} further minutes` : ", and the browser finds no others";
-  return t + ".";
-}
 function pageChecks(wc, bk, enc, when) {
   const rows = [];
   if (wc?.interpolation) {
@@ -783,8 +778,12 @@ function pageChecks(wc, bk, enc, when) {
   if (bk?.decode) rows.push([`Your browser's unpacking of the position file, against the original (${fmt(bk.decode.checked_values)} values)`, bk.decode.mismatches === 0 ? "identical" : `${fmt(bk.decode.mismatches)} differ`]);
   for (const e of ["25", "40"]) if (wc?.[`grid_e${e}`]) rows.push([`Every grid point with a minute with none visible at ${e}° also shows orange in the animated map (${fmt(wc[`grid_e${e}`].cells_025_with_gap)} points)`, wc[`grid_e${e}`].all_gap_cells_flagged_in_animation ? "yes, all of them" : "no"]);
   if (!bk && when.startsWith("Checks run on the data for this period")) rows.push(["Satellite counts calculated in your browser, against the main calculation", "not run for this period"]);
-  if (bk) for (const [e, r] of Object.entries(bk.by_eps)) rows.push([`Satellite counts calculated in your browser, against the ${bk.reference ?? "main calculation"}, at ${fmt(bk.cells)} random populated places for every minute, at ${e}°`, `${fmt(100 * r.mismatch_rate, 3)}% of ${fmt(r.compared)} differ, never by more than ${r.maxAbs}${zeroText(r)}`]);
-  return rows.length ? `<p class="source">${when}</p>` + table(["Check", "Result"], rows) : "";
+  if (bk) for (const [e, r] of Object.entries(bk.by_eps)) {
+    rows.push([`Satellite counts calculated in your browser, against the ${bk.reference ?? "main calculation"}, at ${fmt(bk.cells)} random populated places for every minute, at ${e}°`, `${fmt(100 * r.mismatch_rate, 3)}% of ${fmt(r.compared)} differ, never by more than ${r.maxAbs}`]);
+    if (r.zeroKernel || r.zeroBrowserOnly) rows.push([`Of those, minutes with no satellite at ${e}° or higher: in the main calculation, also in the browser${r.zeroBrowserOnly !== undefined ? ", only in the browser" : ""}`,
+      [r.zeroKernel, r.zeroBoth, r.zeroBrowserOnly].filter((v) => v !== undefined).map((v) => fmt(v)).join(", ")]);
+  }
+  return rows.length ? `<p class="source">${when}</p>` + table(["Check", "Result"], rows, "text") : "";
 }
 function renderMethods() {
   const m = S.data.methods, L = S.L;
@@ -796,7 +795,7 @@ function renderMethods() {
       ["Satellites", `${fmt(pr.n_used)} of ${fmt(pr.n_omm)} (${plural(pr.dropped, "was", "were")} left out as decayed or invalid)${pr.n_records !== undefined && (pr.n_parse_failed || pr.n_duplicate_records) ? `; ${fmt(pr.n_records)} records downloaded, ${fmt(pr.n_parse_failed)} unreadable and ${fmt(pr.n_duplicate_records)} repeated` : ""}`],
       ["How closely CelesTrak's orbits fit SpaceX's predictions (CelesTrak's figure)", `typically ${fmt(pr.fit_rms_km.median * 1000, 0)} m, 95% within ${fmt(pr.fit_rms_km.p95 * 1000, 0)} m`],
       ["Age of the orbit data at the start of the period", `typically ${fmt(pr.epoch_age_h_at_t0.median, 1)} hours, at most ${fmt(pr.epoch_age_h_at_t0.max, 1)} hours`],
-      ...(pr.reused_download_utc ? [["CelesTrak download", `CelesTrak could not be reached for this update, so the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${new Date(pr.reused_download_utc).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })} were used again`]] : [])]);
+      ...(pr.reused_download_utc ? [["CelesTrak download", `CelesTrak could not be reached for this update, so the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${new Date(pr.reused_download_utc).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })} were used again`]] : [])], "text");
     if (pc && pc.by_check_time) {
       h += `<p>To measure how far these positions drift from SpaceX's own predictions across the period, the job downloads small pieces of SpaceX's current prediction files for ${fmt(pc.satellites_attempted)} random satellites at five points in the period and compares positions minute by minute. ${fmt(pc.satellites_compared)} satellites were compared; ${fmt(pc.failed_or_unusable)} could not be downloaded or read, and ${fmt(pc.not_in_spacex_manifest)} had no SpaceX file.</p>`;
       h += table(["Hours into the period", "Age of the orbit data", "Typical difference", "90% within", "99% within", "Largest difference", "Comparisons"],
