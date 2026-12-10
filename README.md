@@ -99,4 +99,8 @@ cuGeo at commit `d0a34a0` for the cuGeo steps (see `setup/`).
   country (nearest country outline for squares outside every outline) and adds the squares up
   into 0.25-degree grid squares.
 - Borders and cities: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Country names: the United Nations Statistics Division's
+  [M49 list of countries and areas](https://unstats.un.org/unsd/methodology/m49/overview/)
+  (`static/un_m49_names.csv`, matched by ISO code in `pipeline/country_names.py`). Areas the list
+  does not include keep Natural Earth's long name.
 - Earth orientation: IERS Rapid Service/Prediction Centre (finals2000A), through astropy.

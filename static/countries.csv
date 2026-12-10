@@ -1,259 +1,259 @@
-ADM0_A3,NAME
-IDN,Indonesia
-MYS,Malaysia
-CHL,Chile
-BOL,Bolivia
-PER,Peru
-ARG,Argentina
-ESB,Dhekelia
-CYP,Cyprus
-IND,India
-CHN,China
-ISR,Israel
-PSX,Palestine
-LBN,Lebanon
-ETH,Ethiopia
-SDS,S. Sudan
-SOM,Somalia
-KEN,Kenya
-MWI,Malawi
-TZA,Tanzania
-SYR,Syria
-SOL,Somaliland
-FRA,France
-SUR,Suriname
-GUY,Guyana
-KOR,South Korea
-PRK,North Korea
-MAR,Morocco
-SAH,W. Sahara
-CRI,Costa Rica
-NIC,Nicaragua
-COG,Congo
-COD,Dem. Rep. Congo
-BTN,Bhutan
-UKR,Ukraine
-BLR,Belarus
-NAM,Namibia
-ZAF,South Africa
-MAF,St-Martin
-SXM,Sint Maarten
-OMN,Oman
-UZB,Uzbekistan
-KAZ,Kazakhstan
-TJK,Tajikistan
-LTU,Lithuania
-BRA,Brazil
-URY,Uruguay
-MNG,Mongolia
-RUS,Russia
-CZE,Czechia
-DEU,Germany
-EST,Estonia
-LVA,Latvia
-NOR,Norway
-SWE,Sweden
-FIN,Finland
-VNM,Vietnam
-KHM,Cambodia
-LUX,Luxembourg
-ARE,United Arab Emirates
-BEL,Belgium
-GEO,Georgia
-MKD,North Macedonia
-ALB,Albania
-AZE,Azerbaijan
-KOS,Kosovo
-TUR,Turkey
-ESP,Spain
-LAO,Laos
-KGZ,Kyrgyzstan
-ARM,Armenia
-DNK,Denmark
-LBY,Libya
-TUN,Tunisia
-ROU,Romania
-HUN,Hungary
-SVK,Slovakia
-POL,Poland
-IRL,Ireland
-GBR,United Kingdom
-GRC,Greece
-ZMB,Zambia
-SLE,Sierra Leone
-GIN,Guinea
-LBR,Liberia
-CAF,Central African Rep.
-SDN,Sudan
-DJI,Djibouti
-ERI,Eritrea
-AUT,Austria
-IRQ,Iraq
-ITA,Italy
-CHE,Switzerland
-IRN,Iran
-NLD,Netherlands
-LIE,Liechtenstein
-CIV,Côte d'Ivoire
-SRB,Serbia
-MLI,Mali
-SEN,Senegal
-NGA,Nigeria
-BEN,Benin
-AGO,Angola
-HRV,Croatia
-SVN,Slovenia
-QAT,Qatar
-SAU,Saudi Arabia
-BWA,Botswana
-ZWE,Zimbabwe
-PAK,Pakistan
-BGR,Bulgaria
-THA,Thailand
-SMR,San Marino
-HTI,Haiti
-DOM,Dominican Rep.
-TCD,Chad
-KWT,Kuwait
-SLV,El Salvador
-GTM,Guatemala
-TLS,Timor-Leste
-BRN,Brunei
-MCO,Monaco
-DZA,Algeria
-MOZ,Mozambique
-SWZ,eSwatini
-BDI,Burundi
-RWA,Rwanda
-MMR,Myanmar
-BGD,Bangladesh
-AND,Andorra
-AFG,Afghanistan
-MNE,Montenegro
-BIH,Bosnia and Herz.
-UGA,Uganda
-USG,USNB Guantanamo Bay
-CUB,Cuba
-HND,Honduras
-ECU,Ecuador
-COL,Colombia
-PRY,Paraguay
-BRI,Brazilian I.
-PRT,Portugal
-MDA,Moldova
-TKM,Turkmenistan
-JOR,Jordan
-NPL,Nepal
-LSO,Lesotho
-CMR,Cameroon
-GAB,Gabon
-NER,Niger
-BFA,Burkina Faso
-TGO,Togo
-GHA,Ghana
-GNB,Guinea-Bissau
-GIB,Gibraltar
-USA,United States of America
-CAN,Canada
-MEX,Mexico
-BLZ,Belize
-PAN,Panama
-VEN,Venezuela
-PNG,Papua New Guinea
-EGY,Egypt
-YEM,Yemen
-MRT,Mauritania
-GNQ,Eq. Guinea
-GMB,Gambia
-HKG,Hong Kong
-VAT,Vatican
-CYN,N. Cyprus
-CNM,Cyprus U.N. Buffer Zone
-KAS,Siachen Glacier
-KAB,Baikonur
-WSB,Akrotiri
-SPI,Southern Patagonian Ice Field
-BRT,Bir Tawil
-ATA,Antarctica
-AUS,Australia
-GRL,Greenland
-FJI,Fiji
-NZL,New Zealand
-NCL,New Caledonia
-MDG,Madagascar
-PHL,Philippines
-LKA,Sri Lanka
-CUW,Curaçao
-ABW,Aruba
-BHS,Bahamas
-TCA,Turks and Caicos Is.
-TWN,Taiwan
-JPN,Japan
-SPM,St. Pierre and Miquelon
-ISL,Iceland
-PCN,Pitcairn Is.
-PYF,Fr. Polynesia
-ATF,Fr. S. Antarctic Lands
-SYC,Seychelles
-KIR,Kiribati
-MHL,Marshall Is.
-TTO,Trinidad and Tobago
-GRD,Grenada
-VCT,St. Vin. and Gren.
-BRB,Barbados
-LCA,Saint Lucia
-DMA,Dominica
-UMI,U.S. Minor Outlying Is.
-MSR,Montserrat
-ATG,Antigua and Barb.
-KNA,St. Kitts and Nevis
-VIR,U.S. Virgin Is.
-BLM,St-Barthélemy
-PRI,Puerto Rico
-AIA,Anguilla
-VGB,British Virgin Is.
-JAM,Jamaica
-CYM,Cayman Is.
-BMU,Bermuda
-HMD,Heard I. and McDonald Is.
-SHN,Saint Helena
-MUS,Mauritius
-COM,Comoros
-STP,São Tomé and Principe
-CPV,Cabo Verde
-MLT,Malta
-JEY,Jersey
-GGY,Guernsey
-IMN,Isle of Man
-ALD,Åland
-FRO,Faeroe Is.
-IOA,Indian Ocean Ter.
-IOT,Br. Indian Ocean Ter.
-SGP,Singapore
-NFK,Norfolk Island
-COK,Cook Is.
-TON,Tonga
-WLF,Wallis and Futuna Is.
-WSM,Samoa
-SLB,Solomon Is.
-TUV,Tuvalu
-MDV,Maldives
-NRU,Nauru
-FSM,Micronesia
-SGS,S. Geo. and the Is.
-FLK,Falkland Is.
-VUT,Vanuatu
-NIU,Niue
-ASM,American Samoa
-PLW,Palau
-GUM,Guam
-MNP,N. Mariana Is.
-BHR,Bahrain
-CSI,Coral Sea Is.
-PGA,Spratly Is.
-CLP,Clipperton I.
-MAC,Macao
-ATC,Ashmore and Cartier Is.
-BJN,Bajo Nuevo Bank
-SER,Serranilla Bank
-SCR,Scarborough Reef
+ADM0_A3,NAME,NAME_SHORT,NAME_SOURCE
+ABW,Aruba,Aruba,UN M49
+AFG,Afghanistan,Afghanistan,UN M49
+AGO,Angola,Angola,UN M49
+AIA,Anguilla,Anguilla,UN M49
+ALB,Albania,Albania,UN M49
+ALD,Åland Islands,Åland,UN M49
+AND,Andorra,Andorra,UN M49
+ARE,United Arab Emirates,United Arab Emirates,UN M49
+ARG,Argentina,Argentina,UN M49
+ARM,Armenia,Armenia,UN M49
+ASM,American Samoa,American Samoa,UN M49
+ATA,Antarctica,Antarctica,UN M49
+ATC,Ashmore and Cartier Islands,Ashmore and Cartier Is.,Natural Earth
+ATF,French Southern Territories,Fr. S. Antarctic Lands,UN M49
+ATG,Antigua and Barbuda,Antigua and Barb.,UN M49
+AUS,Australia,Australia,UN M49
+AUT,Austria,Austria,UN M49
+AZE,Azerbaijan,Azerbaijan,UN M49
+BDI,Burundi,Burundi,UN M49
+BEL,Belgium,Belgium,UN M49
+BEN,Benin,Benin,UN M49
+BFA,Burkina Faso,Burkina Faso,UN M49
+BGD,Bangladesh,Bangladesh,UN M49
+BGR,Bulgaria,Bulgaria,UN M49
+BHR,Bahrain,Bahrain,UN M49
+BHS,Bahamas,Bahamas,UN M49
+BIH,Bosnia and Herzegovina,Bosnia and Herz.,UN M49
+BJN,Bajo Nuevo Bank (Petrel Islands),Bajo Nuevo Bank,Natural Earth
+BLM,Saint Barthélemy,St-Barthélemy,UN M49
+BLR,Belarus,Belarus,UN M49
+BLZ,Belize,Belize,UN M49
+BMU,Bermuda,Bermuda,UN M49
+BOL,Bolivia (Plurinational State of),Bolivia,UN M49
+BRA,Brazil,Brazil,UN M49
+BRB,Barbados,Barbados,UN M49
+BRI,Brazilian Island,Brazilian I.,Natural Earth
+BRN,Brunei Darussalam,Brunei,UN M49
+BRT,Bir Tawil,Bir Tawil,Natural Earth
+BTN,Bhutan,Bhutan,UN M49
+BWA,Botswana,Botswana,UN M49
+CAF,Central African Republic,Central African Rep.,UN M49
+CAN,Canada,Canada,UN M49
+CHE,Switzerland,Switzerland,UN M49
+CHL,Chile,Chile,UN M49
+CHN,China,China,UN M49
+CIV,Côte d’Ivoire,Côte d'Ivoire,UN M49
+CLP,Clipperton Island,Clipperton I.,Natural Earth
+CMR,Cameroon,Cameroon,UN M49
+CNM,United Nations Buffer Zone in Cyprus,Cyprus U.N. Buffer Zone,Natural Earth
+COD,Democratic Republic of the Congo,Dem. Rep. Congo,UN M49
+COG,Congo,Congo,UN M49
+COK,Cook Islands,Cook Is.,UN M49
+COL,Colombia,Colombia,UN M49
+COM,Comoros,Comoros,UN M49
+CPV,Cabo Verde,Cabo Verde,UN M49
+CRI,Costa Rica,Costa Rica,UN M49
+CSI,Coral Sea Islands,Coral Sea Is.,Natural Earth
+CUB,Cuba,Cuba,UN M49
+CUW,Curaçao,Curaçao,UN M49
+CYM,Cayman Islands,Cayman Is.,UN M49
+CYN,Northern Cyprus,N. Cyprus,Natural Earth
+CYP,Cyprus,Cyprus,UN M49
+CZE,Czechia,Czechia,UN M49
+DEU,Germany,Germany,UN M49
+DJI,Djibouti,Djibouti,UN M49
+DMA,Dominica,Dominica,UN M49
+DNK,Denmark,Denmark,UN M49
+DOM,Dominican Republic,Dominican Rep.,UN M49
+DZA,Algeria,Algeria,UN M49
+ECU,Ecuador,Ecuador,UN M49
+EGY,Egypt,Egypt,UN M49
+ERI,Eritrea,Eritrea,UN M49
+ESB,Dhekelia,Dhekelia,Natural Earth
+ESP,Spain,Spain,UN M49
+EST,Estonia,Estonia,UN M49
+ETH,Ethiopia,Ethiopia,UN M49
+FIN,Finland,Finland,UN M49
+FJI,Fiji,Fiji,UN M49
+FLK,Falkland Islands (Malvinas),Falkland Is.,UN M49
+FRA,France,France,UN M49
+FRO,Faroe Islands,Faeroe Is.,UN M49
+FSM,Micronesia (Federated States of),Micronesia,UN M49
+GAB,Gabon,Gabon,UN M49
+GBR,United Kingdom of Great Britain and Northern Ireland,United Kingdom,UN M49
+GEO,Georgia,Georgia,UN M49
+GGY,Guernsey,Guernsey,UN M49
+GHA,Ghana,Ghana,UN M49
+GIB,Gibraltar,Gibraltar,UN M49
+GIN,Guinea,Guinea,UN M49
+GMB,Gambia,Gambia,UN M49
+GNB,Guinea-Bissau,Guinea-Bissau,UN M49
+GNQ,Equatorial Guinea,Eq. Guinea,UN M49
+GRC,Greece,Greece,UN M49
+GRD,Grenada,Grenada,UN M49
+GRL,Greenland,Greenland,UN M49
+GTM,Guatemala,Guatemala,UN M49
+GUM,Guam,Guam,UN M49
+GUY,Guyana,Guyana,UN M49
+HKG,"China, Hong Kong Special Administrative Region",Hong Kong,UN M49
+HMD,Heard Island and McDonald Islands,Heard I. and McDonald Is.,UN M49
+HND,Honduras,Honduras,UN M49
+HRV,Croatia,Croatia,UN M49
+HTI,Haiti,Haiti,UN M49
+HUN,Hungary,Hungary,UN M49
+IDN,Indonesia,Indonesia,UN M49
+IMN,Isle of Man,Isle of Man,UN M49
+IND,India,India,UN M49
+IOA,Indian Ocean Territories,Indian Ocean Ter.,Natural Earth
+IOT,British Indian Ocean Territory,Br. Indian Ocean Ter.,UN M49
+IRL,Ireland,Ireland,UN M49
+IRN,Iran (Islamic Republic of),Iran,UN M49
+IRQ,Iraq,Iraq,UN M49
+ISL,Iceland,Iceland,UN M49
+ISR,Israel,Israel,UN M49
+ITA,Italy,Italy,UN M49
+JAM,Jamaica,Jamaica,UN M49
+JEY,Jersey,Jersey,UN M49
+JOR,Jordan,Jordan,UN M49
+JPN,Japan,Japan,UN M49
+KAB,Baikonur Cosmodrome,Baikonur,Natural Earth
+KAS,Siachen Glacier,Siachen Glacier,Natural Earth
+KAZ,Kazakhstan,Kazakhstan,UN M49
+KEN,Kenya,Kenya,UN M49
+KGZ,Kyrgyzstan,Kyrgyzstan,UN M49
+KHM,Cambodia,Cambodia,UN M49
+KIR,Kiribati,Kiribati,UN M49
+KNA,Saint Kitts and Nevis,St. Kitts and Nevis,UN M49
+KOR,Republic of Korea,South Korea,UN M49
+KOS,Kosovo,Kosovo,Natural Earth
+KWT,Kuwait,Kuwait,UN M49
+LAO,Lao People's Democratic Republic,Laos,UN M49
+LBN,Lebanon,Lebanon,UN M49
+LBR,Liberia,Liberia,UN M49
+LBY,Libya,Libya,UN M49
+LCA,Saint Lucia,Saint Lucia,UN M49
+LIE,Liechtenstein,Liechtenstein,UN M49
+LKA,Sri Lanka,Sri Lanka,UN M49
+LSO,Lesotho,Lesotho,UN M49
+LTU,Lithuania,Lithuania,UN M49
+LUX,Luxembourg,Luxembourg,UN M49
+LVA,Latvia,Latvia,UN M49
+MAC,"China, Macao Special Administrative Region",Macao,UN M49
+MAF,Saint Martin (French Part),St-Martin,UN M49
+MAR,Morocco,Morocco,UN M49
+MCO,Monaco,Monaco,UN M49
+MDA,Republic of Moldova,Moldova,UN M49
+MDG,Madagascar,Madagascar,UN M49
+MDV,Maldives,Maldives,UN M49
+MEX,Mexico,Mexico,UN M49
+MHL,Marshall Islands,Marshall Is.,UN M49
+MKD,North Macedonia,North Macedonia,UN M49
+MLI,Mali,Mali,UN M49
+MLT,Malta,Malta,UN M49
+MMR,Myanmar,Myanmar,UN M49
+MNE,Montenegro,Montenegro,UN M49
+MNG,Mongolia,Mongolia,UN M49
+MNP,Northern Mariana Islands,N. Mariana Is.,UN M49
+MOZ,Mozambique,Mozambique,UN M49
+MRT,Mauritania,Mauritania,UN M49
+MSR,Montserrat,Montserrat,UN M49
+MUS,Mauritius,Mauritius,UN M49
+MWI,Malawi,Malawi,UN M49
+MYS,Malaysia,Malaysia,UN M49
+NAM,Namibia,Namibia,UN M49
+NCL,New Caledonia,New Caledonia,UN M49
+NER,Niger,Niger,UN M49
+NFK,Norfolk Island,Norfolk Island,UN M49
+NGA,Nigeria,Nigeria,UN M49
+NIC,Nicaragua,Nicaragua,UN M49
+NIU,Niue,Niue,UN M49
+NLD,Netherlands (Kingdom of the),Netherlands,UN M49
+NOR,Norway,Norway,UN M49
+NPL,Nepal,Nepal,UN M49
+NRU,Naoero,Nauru,UN M49
+NZL,New Zealand,New Zealand,UN M49
+OMN,Oman,Oman,UN M49
+PAK,Pakistan,Pakistan,UN M49
+PAN,Panama,Panama,UN M49
+PCN,Pitcairn,Pitcairn Is.,UN M49
+PER,Peru,Peru,UN M49
+PGA,Spratly Islands,Spratly Is.,Natural Earth
+PHL,Philippines,Philippines,UN M49
+PLW,Palau,Palau,UN M49
+PNG,Papua New Guinea,Papua New Guinea,UN M49
+POL,Poland,Poland,UN M49
+PRI,Puerto Rico,Puerto Rico,UN M49
+PRK,Democratic People's Republic of Korea,North Korea,UN M49
+PRT,Portugal,Portugal,UN M49
+PRY,Paraguay,Paraguay,UN M49
+PSX,State of Palestine,Palestine,UN M49
+PYF,French Polynesia,Fr. Polynesia,UN M49
+QAT,Qatar,Qatar,UN M49
+ROU,Romania,Romania,UN M49
+RUS,Russian Federation,Russia,UN M49
+RWA,Rwanda,Rwanda,UN M49
+SAH,Western Sahara,W. Sahara,UN M49
+SAU,Saudi Arabia,Saudi Arabia,UN M49
+SCR,Scarborough Reef,Scarborough Reef,Natural Earth
+SDN,Sudan,Sudan,UN M49
+SDS,South Sudan,S. Sudan,UN M49
+SEN,Senegal,Senegal,UN M49
+SER,Serranilla Bank,Serranilla Bank,Natural Earth
+SGP,Singapore,Singapore,UN M49
+SGS,South Georgia and the South Sandwich Islands,S. Geo. and the Is.,UN M49
+SHN,Saint Helena,Saint Helena,UN M49
+SLB,Solomon Islands,Solomon Is.,UN M49
+SLE,Sierra Leone,Sierra Leone,UN M49
+SLV,El Salvador,El Salvador,UN M49
+SMR,San Marino,San Marino,UN M49
+SOL,Somaliland,Somaliland,Natural Earth
+SOM,Somalia,Somalia,UN M49
+SPI,Southern Patagonian Ice Field,Southern Patagonian Ice Field,Natural Earth
+SPM,Saint Pierre and Miquelon,St. Pierre and Miquelon,UN M49
+SRB,Serbia,Serbia,UN M49
+STP,Sao Tome and Principe,São Tomé and Principe,UN M49
+SUR,Suriname,Suriname,UN M49
+SVK,Slovakia,Slovakia,UN M49
+SVN,Slovenia,Slovenia,UN M49
+SWE,Sweden,Sweden,UN M49
+SWZ,Eswatini,eSwatini,UN M49
+SXM,Sint Maarten (Dutch part),Sint Maarten,UN M49
+SYC,Seychelles,Seychelles,UN M49
+SYR,Syrian Arab Republic,Syria,UN M49
+TCA,Turks and Caicos Islands,Turks and Caicos Is.,UN M49
+TCD,Chad,Chad,UN M49
+TGO,Togo,Togo,UN M49
+THA,Thailand,Thailand,UN M49
+TJK,Tajikistan,Tajikistan,UN M49
+TKM,Turkmenistan,Turkmenistan,UN M49
+TLS,Timor-Leste,Timor-Leste,UN M49
+TON,Tonga,Tonga,UN M49
+TTO,Trinidad and Tobago,Trinidad and Tobago,UN M49
+TUN,Tunisia,Tunisia,UN M49
+TUR,Türkiye,Turkey,UN M49
+TUV,Tuvalu,Tuvalu,UN M49
+TWN,Taiwan,Taiwan,Natural Earth
+TZA,United Republic of Tanzania,Tanzania,UN M49
+UGA,Uganda,Uganda,UN M49
+UKR,Ukraine,Ukraine,UN M49
+UMI,United States Minor Outlying Islands,U.S. Minor Outlying Is.,UN M49
+URY,Uruguay,Uruguay,UN M49
+USA,United States of America,United States of America,UN M49
+USG,United States Naval Base Guantanamo Bay,USNB Guantanamo Bay,Natural Earth
+UZB,Uzbekistan,Uzbekistan,UN M49
+VAT,Holy See,Vatican,UN M49
+VCT,Saint Vincent and the Grenadines,St. Vin. and Gren.,UN M49
+VEN,Venezuela (Bolivarian Republic of),Venezuela,UN M49
+VGB,British Virgin Islands,British Virgin Is.,UN M49
+VIR,United States Virgin Islands,U.S. Virgin Is.,UN M49
+VNM,Viet Nam,Vietnam,UN M49
+VUT,Vanuatu,Vanuatu,UN M49
+WLF,Wallis and Futuna Islands,Wallis and Futuna Is.,UN M49
+WSB,Akrotiri,Akrotiri,Natural Earth
+WSM,Samoa,Samoa,UN M49
+YEM,Yemen,Yemen,UN M49
+ZAF,South Africa,South Africa,UN M49
+ZMB,Zambia,Zambia,UN M49
+ZWE,Zimbabwe,Zimbabwe,UN M49
