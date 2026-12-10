@@ -1,13 +1,20 @@
 name: Refresh live data
 
-# GitHub runs scheduled jobs late and sometimes skips them, so this is scheduled every hour and the
-# first job stops early unless the published data is at least 3.5 hours old. A skipped run downloads
-# nothing, so CelesTrak is normally asked once per update. A manual run always rebuilds.
+# The job is started every hour by an outside scheduler, which calls GitHub's workflow dispatch
+# address with force=false, because GitHub's own schedule runs only every 9 to 14 hours for this
+# repository. GitHub's schedule stays as a backup. Either way the first job stops early unless the
+# published data is at least 3.5 hours old, so a skipped run downloads nothing and CelesTrak is
+# asked once per rebuild. A manual run from GitHub's page (force=true) always rebuilds.
 # Actions are pinned to commits; the version each commit belongs to is noted beside it.
 on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if the published data is less than 3.5 hours old"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -24,7 +31,9 @@ jobs:
     steps:
       - id: age
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" != "false" ]; then
+            echo "manual run: rebuilding"; echo "build=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           built=$(curl -fsS "https://hajygeld.github.io/starlink-in-view/latest.json?t=$(date +%s)" \
                   | python3 -c 'import json,sys,datetime as d; print(int(d.datetime.fromisoformat(json.load(sys.stdin)["built_utc"]).timestamp()))' \
                   || echo 0)
