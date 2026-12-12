@@ -219,7 +219,7 @@ td.gap { color: var(--zero); }
         </div>
       </div>
       <div class="domecol">
-        <div class="domebox"><canvas id="dome" aria-label="The sky seen from this place: the edge is the horizon, the centre is straight up"></canvas></div>
+        <div class="domebox"><canvas id="dome" aria-label="The sky seen from this place: the edge is the horizon, the center is straight up"></canvas></div>
         <div class="count"><span class="n" id="count">–</span><span class="t" id="count-t"></span></div>
         <div class="slider"><label for="elev">Height limit</label><input id="elev" type="range" min="0" max="60" step="1" value="40"><span class="num" id="elev-v">40°</span></div>
         <div class="shells">
@@ -227,14 +227,14 @@ td.gap { color: var(--zero); }
           <span><span class="dot" style="background:var(--shell-hi)"></span>70° and polar orbits</span>
           <span><span class="dot" style="border:1.5px solid var(--fg-dim)"></span>other orbits</span>
         </div>
-        <p class="small dim" style="text-align:center">The circle is the sky seen looking up: horizon at the edge, straight overhead at the centre.</p>
+        <p class="small dim" style="text-align:center">The circle is the sky seen looking up: horizon at the edge, straight overhead at the center.</p>
       </div>
     </div>
   </section>
 
   <section class="proof" aria-label="How the numbers were made">
-    <div><div class="big" id="pf-cugeo">–</div><p id="pf-cugeo-t"></p><a href="#m-cugeo" data-open="methods">cuGeo results, 4 December study</a></div>
-    <div><div class="big" id="pf-kernel">–</div><p id="pf-kernel-t"></p><a href="#m-kernel" data-open="methods">CUDA program, 4 December study</a></div>
+    <div><div class="big" id="pf-cugeo">–</div><p id="pf-cugeo-t"></p><a href="#m-cugeo" data-open="methods">cuGeo results, December 4th study</a></div>
+    <div><div class="big" id="pf-kernel">–</div><p id="pf-kernel-t"></p><a href="#m-kernel" data-open="methods">CUDA program, December 4th study</a></div>
     <div><div class="big" id="pf-check">–</div><p id="pf-check-t"></p><a href="#m-live" data-open="methods">Checks for the period shown</a></div>
   </section>
 
@@ -250,18 +250,18 @@ td.gap { color: var(--zero); }
     <div class="methods">
       <div class="full">
         <p class="caveat" id="caveat"></p>
-        <p>A place counts a satellite as visible when the satellite is at least the chosen height above that place's horizon, measured on the WGS 84 shape of the Earth. The places are the centres of a 0.25-degree grid (1,036,800 points, about 28 km apart at the equator), and the satellites' positions are checked once a minute, so a gap means that at least one of those checks found no satellite high enough at the centre of a grid square. The CUDA program checks every satellite against every point; the processor version used for the live page checks only the points a satellite could be visible from, then applies the same test. Population figures are estimates of the people living in each grid square.</p>
+        <p>A place counts a satellite as visible when the satellite is at least the chosen height above that place's horizon, measured on the WGS 84 shape of the Earth. The places are the centers of a 0.25-degree grid (1,036,800 points, about 28 km apart at the equator), and the satellites' positions are checked once a minute, so a gap means that at least one of those checks found no satellite high enough at the center of a grid square. The CUDA program checks every satellite against every point; the processor version used for the live page checks only the points a satellite could be visible from, then applies the same test. Population figures are estimates of the people living in each grid square.</p>
       </div>
       <div class="full" id="m-live" hidden><h3>This period's data and checks</h3></div>
-      <div id="m-valid"><h3>4 December study: checks</h3></div>
-      <div id="m-kernel"><h3>4 December study: custom CUDA program</h3></div>
-      <div class="full" id="m-cugeo"><h3>4 December study: NVIDIA cuGeo</h3></div>
-      <div class="full" id="m-shell"><h3>4 December study: why the change happens at 56°N</h3></div>
-      <div id="m-days"><h3>3, 4 and 5 December compared</h3></div>
-      <div id="m-near"><h3>4 December study: where the gaps were and the near misses</h3></div>
+      <div id="m-valid"><h3>December 4th study: checks</h3></div>
+      <div id="m-kernel"><h3>December 4th study: custom CUDA program</h3></div>
+      <div class="full" id="m-cugeo"><h3>December 4th study: NVIDIA cuGeo</h3></div>
+      <div class="full" id="m-shell"><h3>December 4th study: why the change happens at 56°N</h3></div>
+      <div id="m-days"><h3>December 3rd, 4th and 5th compared</h3></div>
+      <div id="m-near"><h3>December 4th study: where the gaps were and the near misses</h3></div>
       <div class="full" id="m-links"><h3>Code and data</h3>
         <div class="links">
-          <a href="https://github.com/hajygeld/starlink-in-view">Code for this page and the 4 December study (GitHub)</a>
+          <a href="https://github.com/hajygeld/starlink-in-view">Code for this page and the December 4th study (GitHub)</a>
           <a href="https://celestrak.org/NORAD/elements/supplemental/">CelesTrak supplemental orbits for Starlink</a>
           <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A population grid, European Commission, Joint Research Centre (CC BY 4.0)</a>
           <a href="https://www.naturalearthdata.com">Natural Earth country borders and cities</a>
@@ -289,7 +289,11 @@ const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 let T0 = Date.UTC(2026, 11, 4) / 1000;
 const utcAt = (min) => new Date((T0 + min * 60) * 1000);
 const hhmm = (min) => utcAt(min).toISOString().slice(11, 16);
-const dayLbl = (min) => utcAt(min).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+// dates are written "December 4th"
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] ?? "th");
+const dateLbl = (d) => `${MONTHS[d.getUTCMonth()]} ${ordinal(d.getUTCDate())}`;
+const dayLbl = (min) => dateLbl(utcAt(min));
 const getJSON = (p, opt) => fetch(p, opt).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); });
 // packed binaries: plain gzip (.gz) where the host serves binary files, gzip + base64 text (.txt) otherwise
 async function getBin(p) {
@@ -393,17 +397,17 @@ function renderHero() {
   $("hero-num").textContent = fmtMil(g.total);
   $("hero-text").textContent = L
     ? "people live where, at some moment in these 24 hours, no Starlink satellite was 40 degrees or more above the horizon."
-    : "people live where, at some moment on 4 December, no Starlink satellite was 40 degrees or more above the horizon.";
+    : "people live where, at some moment on December 4th, no Starlink satellite was 40 degrees or more above the horizon.";
   $("hero-sub").textContent = `${fmt(100 * g.north_of_56 / g.total, 0)}% of them live north of latitude 56°N. Averaged over everyone and every minute, ${fmt(s25.pop_mean_day, 1)} satellites are 25° or higher and ${fmt(s40.pop_mean_day, 1)} are 40° or higher.`;
   if (L) {
     const built = L.built_utc ? new Date(L.built_utc) : null;
-    $("period").textContent = `Every 0.25-degree grid square on Earth, checked at its centre every minute from ${periodText()}. Population is the 2025 GHS-POP estimate.` +
-      `${built ? ` Updated at ${built.toISOString().slice(11, 16)} UTC on ${built.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}.` : ""}` +
+    $("period").textContent = `Every 0.25-degree grid square on Earth, checked at its center every minute from ${periodText()}. Population is the 2025 GHS-POP estimate.` +
+      `${built ? ` Updated at ${built.toISOString().slice(11, 16)} UTC on ${dateLbl(built)}.` : ""}` +
       " Geometry only: a satellite overhead does not guarantee a connection.";
-    $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection but not sufficient: beams, ground stations, capacity, licensing and the user's dish all matter, so these figures describe geometry, not service. Satellite positions for the period shown are calculated from CelesTrak's orbits, which are fitted to SpaceX's published predictions; how far they differ from SpaceX's own predictions is measured below. The 4 December study used SpaceX's own published predictions directly.";
+    $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection but not sufficient: beams, ground stations, capacity, licensing and the user's dish all matter, so these figures describe geometry, not service. Satellite positions for the period shown are calculated from CelesTrak's orbits, which are fitted to SpaceX's published predictions; how far they differ from SpaceX's own predictions is measured below. The December 4th study used SpaceX's own published predictions directly.";
     $("now").hidden = false; $("now").onclick = () => { if (S.playing) $("play").click(); setMinute(nowMinute()); };
   } else {
-    $("period").textContent = `Every 0.25-degree grid square on Earth, checked at its centre every minute from ${periodText()}, using SpaceX's own published predictions. Population is the 2025 GHS-POP estimate. Geometry only: a satellite overhead does not guarantee a connection.`;
+    $("period").textContent = `Every 0.25-degree grid square on Earth, checked at its center every minute from ${periodText()}, using SpaceX's own published predictions. Population is the 2025 GHS-POP estimate. Geometry only: a satellite overhead does not guarantee a connection.`;
     $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection but not sufficient: beams, ground stations, capacity, licensing and the user's dish all matter, so these figures describe geometry, not service. Positions are SpaceX's own published predictions, as published before 00:00 UTC on the day.";
   }
 }
@@ -422,9 +426,9 @@ function renderTicks() {
 function renderProof() {
   const m = S.data.methods, L = S.L, px = m.cugeo.pixels, d25 = m.days["25"][m.day];
   $("pf-cugeo").textContent = fmtS(px.cugeo.cold_s);
-  $("pf-cugeo-t").textContent = `for NVIDIA cuGeo, in its first run on the graphics card, to test ${fmtMil(px.geos_16p.points)} populated 1 km squares against the country outlines and match ${fmtMil(px.cugeo.matched_pixels)} of them to a country. The standard library, GEOS, took ${fmtS(px.geos_16p.elapsed_s)} with 16 worker processes and found the same matches. 4 December study.`;
+  $("pf-cugeo-t").textContent = `for NVIDIA cuGeo, in its first run on the graphics card, to test ${fmtMil(px.geos_16p.points)} populated 1 km squares against the country outlines and match ${fmtMil(px.cugeo.matched_pixels)} of them to a country. The standard library, GEOS, took ${fmtS(px.geos_16p.elapsed_s)} with 16 worker processes and found the same matches. December 4th study.`;
   $("pf-kernel").textContent = fmtS(d25.kernel_s_total);
-  $("pf-kernel-t").textContent = `of graphics card time for ${fmt(d25.pair_tests / 1e12, 1)} trillion checks of one satellite against one place: every satellite, grid point and minute of 4 December at the 25° limit, on one RTX 5070 Ti with a CUDA program written for this study.`;
+  $("pf-kernel-t").textContent = `of graphics card time for ${fmt(d25.pair_tests / 1e12, 1)} trillion checks of one satellite against one place: every satellite, grid point and minute of December 4th at the 25° limit, on one RTX 5070 Ti with a CUDA program written for this study.`;
   const bk = L ? L.browser_check : m.browser_vs_kernel;
   const pc = L?.position_check?.by_check_time?.[0];
   if (!bk && pc) {
@@ -433,7 +437,7 @@ function renderProof() {
   } else if (bk) {
     const worst = Math.max(...Object.values(bk.by_eps).map((r) => r.mismatch_rate));
     $("pf-check").textContent = fmt(100 * (1 - worst), 2) + "%";
-    $("pf-check-t").textContent = `of the satellite counts your browser works out ${L ? "for the period shown" : "for 4 December"} match the main calculation, at ${fmt(bk.cells)} sampled populated places every minute${L && L.position_check ? ". Each period's positions are also compared with SpaceX's own predictions" : ""}.`;
+    $("pf-check-t").textContent = `of the satellite counts your browser works out ${L ? "for the period shown" : "for December 4th"} match the main calculation, at ${fmt(bk.cells)} sampled populated places every minute${L && L.position_check ? ". Each period's positions are also compared with SpaceX's own predictions" : ""}.`;
   }
   document.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", () => { $(a.dataset.open).open = true; }));
 }
@@ -620,7 +624,7 @@ $("city").addEventListener("input", (ev) => {
 $("city").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const b = $("results").querySelector("button"); if (b) b.click(); } });
 
 function renderSentence() {
-  const el = $("sentence"), e = S.mask, when = S.L ? "In the period shown" : "On 4 December";
+  const el = $("sentence"), e = S.mask, when = S.L ? "In the period shown" : "On December 4th";
   if (S.obsCity && S.elev === e) {
     const k = S.obsCity[`e${e}`], zm = k.zero_minutes;
     const times = zm ? ` (${k.zero_utc.slice(0, 4).join(", ")}${zm > 4 ? " and later" : ""} UTC)` : "";
@@ -751,7 +755,7 @@ const COLS = [
 ];
 let sortKey = "pop_gap_e40", sortDir = -1;
 function renderCountries() {
-  $("ct-src").textContent = S.L ? "For the period shown, weighted by where people live." : "For 4 December, weighted by where people live.";
+  $("ct-src").textContent = S.L ? "For the period shown, weighted by where people live." : "For December 4th, weighted by where people live.";
   const t = $("ct"), q = fold($("ct-filter").value || "");
   t.tHead.innerHTML = "<tr>" + COLS.map(([k, h]) => `<th ${k === sortKey ? `aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${h}</button></th>`).join("") + "</tr>";
   const rows = S.data.countries.filter((r) => r.pop >= 1 && (fold(r.name).includes(q) || (r.alt && fold(r.alt).includes(q))))
@@ -787,41 +791,41 @@ function renderMethods() {
   const m = S.data.methods, L = S.L;
   if (L) {
     const pc = L.position_check, pr = L.propagation, el = $("m-live"); el.hidden = false;
-    let h = `<p>A scheduled job downloads CelesTrak's orbits for all Starlink satellites, which CelesTrak fits to SpaceX's published position predictions. It calculates each satellite's position every minute for the next 24 hours and runs the same calculation as the 4 December study. The job is scheduled every hour and rebuilds the data once the published version is at least 3.5 hours old; GitHub sometimes starts scheduled jobs late. ${L.engine === "cpu" ? "It runs on a processor rather than a graphics card, so it checks only the grid points each satellite could possibly be visible from, then applies the same elevation test. Tested at three times of 4 December at both height limits, it gave the same count at every grid point as the full double-precision calculation." : "This period was calculated with the CUDA program."}</p>`;
+    let h = `<p>A scheduled job downloads CelesTrak's orbits for all Starlink satellites, which CelesTrak fits to SpaceX's published position predictions. It calculates each satellite's position every minute for the next 24 hours and runs the same calculation as the December 4th study. The job is scheduled every hour and rebuilds the data once the published version is at least 3.5 hours old; GitHub sometimes starts scheduled jobs late. ${L.engine === "cpu" ? "It runs on a processor rather than a graphics card, so it checks only the grid points each satellite could possibly be visible from, then applies the same elevation test. Tested at three times of December 4th at both height limits, it gave the same count at every grid point as the full double-precision calculation." : "This period was calculated with the CUDA program."}</p>`;
     h += table(["About this period", ""], [
       ["Period", periodText()],
       ["Satellites", `${fmt(pr.n_used)} of ${fmt(pr.n_omm)} (${plural(pr.dropped, "was", "were")} left out as decayed or invalid)${pr.n_records !== undefined && (pr.n_parse_failed || pr.n_duplicate_records) ? `; ${fmt(pr.n_records)} records downloaded, ${fmt(pr.n_parse_failed)} unreadable and ${fmt(pr.n_duplicate_records)} repeated` : ""}`],
       ["How closely CelesTrak's orbits fit SpaceX's predictions (CelesTrak's figure)", `typically ${fmt(pr.fit_rms_km.median * 1000, 0)} m, 95% within ${fmt(pr.fit_rms_km.p95 * 1000, 0)} m`],
       ["Age of the orbit data at the start of the period", `typically ${fmt(pr.epoch_age_h_at_t0.median, 1)} hours, at most ${fmt(pr.epoch_age_h_at_t0.max, 1)} hours`],
-      ...(pr.reused_download_utc ? [["CelesTrak download", `CelesTrak could not be reached for this update, so the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${new Date(pr.reused_download_utc).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })} were used again`]] : [])], "text");
+      ...(pr.reused_download_utc ? [["CelesTrak download", `CelesTrak could not be reached for this update, so the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${dateLbl(new Date(pr.reused_download_utc))} were used again`]] : [])], "text");
     if (pc && pc.by_check_time) {
       h += `<p>To measure how far these positions drift from SpaceX's own predictions across the period, the job downloads small pieces of SpaceX's current prediction files for ${fmt(pc.satellites_attempted)} random satellites at five points in the period and compares positions minute by minute. ${fmt(pc.satellites_compared)} satellites were compared; ${fmt(pc.failed_or_unusable)} could not be downloaded or read, and ${fmt(pc.not_in_spacex_manifest)} had no SpaceX file.</p>`;
       h += table(["Hours into the period", "Age of the orbit data", "Typical difference", "90% within", "99% within", "Largest difference", "Comparisons"],
         pc.by_check_time.map((r) => [fmt(r.hours_into_window, 0), `${fmt(r.orbit_age_h_median, 1)} h`, km(r.diff_km.median), km(r.diff_km.p90), km(r.diff_km.p99), km(r.diff_km.max), fmt(r.comparisons)]));
       const first = pc.by_check_time[0], lastc = pc.by_check_time[pc.by_check_time.length - 1];
-      if (first && lastc) h += `<p>The positions are closest to SpaceX's predictions at the start of the period (typically ${km(first.diff_km.median)} apart) and drift as the orbit data ages: ${fmt(lastc.hours_into_window, 0)} hours in, they are typically ${km(lastc.diff_km.median)} apart and at most ${km(lastc.diff_km.max)}. Seen from the ground at a distance of about 800 km, 12 km is roughly 1 degree, enough to move a satellite that is close to the height limit to the other side of it. Minute-by-minute results late in the period are therefore less certain than early ones. The 4 December study used SpaceX's own predictions and does not have this limitation.</p>`;
+      if (first && lastc) h += `<p>The positions are closest to SpaceX's predictions at the start of the period (typically ${km(first.diff_km.median)} apart) and drift as the orbit data ages: ${fmt(lastc.hours_into_window, 0)} hours in, they are typically ${km(lastc.diff_km.median)} apart and at most ${km(lastc.diff_km.max)}. Seen from the ground at a distance of about 800 km, 12 km is roughly 1 degree, enough to move a satellite that is close to the height limit to the other side of it. Minute-by-minute results late in the period are therefore less certain than early ones. The December 4th study used SpaceX's own predictions and does not have this limitation.</p>`;
     }
     h += pageChecks(L.checks, L.browser_check, L.positions_encoding, "Checks run on the data for this period, as shown on this page:");
     el.insertAdjacentHTML("beforeend", h);
   }
   const v = m.validation;
-  let h = `<p class="source">These checks were run on the 4 December study, which used SpaceX's own published predictions.</p>`;
-  h += `<p>At five times of 4 December, at the 25° limit, the CUDA program's count at every grid point was compared with separate double-precision code, and that code was checked against a brute-force recount at 20,000 points.</p>`;
+  let h = `<p class="source">These checks were run on the December 4th study, which used SpaceX's own published predictions.</p>`;
+  h += `<p>At five times of December 4th, at the 25° limit, the CUDA program's count at every grid point was compared with separate double-precision code, and that code was checked against a brute-force recount at 20,000 points.</p>`;
   if (v) h += table(["Time (UTC)", "Grid points where the CUDA program differs from double precision", "Largest difference", "Double-precision code against a brute-force recount of 20,000 points"],
-    v.epochs.map((e) => [`${e.utc.slice(11, 16)} on ${new Date(e.utc + "Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}`, `${fmt(e.gpu_vs_cpu_mismatch_points)} of ${fmt(v.n_points)}`, e.gpu_vs_cpu_max_abs_diff, e.cpu_vs_brute_mismatch_points === 0 ? "identical" : `${e.cpu_vs_brute_mismatch_points} differ`]));
+    v.epochs.map((e) => [`${e.utc.slice(11, 16)} on ${dateLbl(new Date(e.utc + "Z"))}`, `${fmt(e.gpu_vs_cpu_mismatch_points)} of ${fmt(v.n_points)}`, e.gpu_vs_cpu_max_abs_diff, e.cpu_vs_brute_mismatch_points === 0 ? "identical" : `${e.cpu_vs_brute_mismatch_points} differ`]));
   h += `<p>Where they differ, a satellite is within rounding distance of the height limit, and the counts differ by one.</p>`;
-  if (!L) h += pageChecks(m.web_checks, m.browser_vs_kernel, m.positions_encoding, "Checks run on the 4 December data shown on this page:");
+  if (!L) h += pageChecks(m.web_checks, m.browser_vs_kernel, m.positions_encoding, "Checks run on the December 4th data shown on this page:");
   $("m-valid").insertAdjacentHTML("beforeend", h);
   const b = m.bench_kernel, d25 = m.days["25"][m.day];
   let k = `<p>The CUDA program checks every satellite against every grid point. For comparison the same method was run on the processor, on all ${b ? b.cpu_threads : 16} threads of ${b ? b.cpu.replace(/ Processor$/, "") : "the processor"}. The graphics card times average ten runs with the data already on the card; the processor times are single runs that include preparing the data. These are the recorded runs; processor timings vary from run to run, so the ratio is a guide rather than a constant.</p>`;
-  if (b) k += table(["Minute of 4 December", "Graphics card (CUDA)", "Processor, same method", "How many times faster"],
+  if (b) k += table(["Minute of December 4th", "Graphics card (CUDA)", "Processor, same method", "How many times faster"],
     b.runs.map((r) => [hhmm0(r.epoch), fmtS(r.gpu_kernel_s), fmtS(r.cpu_numba_s), fmt(r.speedup_vs_numba, 0)]));
-  k += table(["Whole of 4 December", ""], [["Checks of one satellite against one place", fmt(d25.pair_tests)], ["Graphics card time for the CUDA program, one pass at the 25° limit", fmtS(d25.kernel_s_total)], ["Checks per second", `${fmt(d25.pair_tests_per_s_kernel / 1e12, 2)} trillion`], ["Graphics card", b ? b.gpu : "RTX 5070 Ti"]]);
+  k += table(["Whole of December 4th", ""], [["Checks of one satellite against one place", fmt(d25.pair_tests)], ["Graphics card time for the CUDA program, one pass at the 25° limit", fmtS(d25.kernel_s_total)], ["Checks per second", `${fmt(d25.pair_tests_per_s_kernel / 1e12, 2)} trillion`], ["Graphics card", b ? b.gpu : "RTX 5070 Ti"]]);
   $("m-kernel").insertAdjacentHTML("beforeend", k);
   const C = m.cugeo, rows = [];
   const add = (what, matched, R, geos, parity) => rows.push([what, matched, fmtS(R.cold_s ?? R.times_s[0]), fmtS(R.warm_median_s ?? R.times_s[2]), geos, parity]);
-  if (C.cells_populated.cugeo) add("Centres of the 173,251 populated grid squares, tested against the country outlines", `${fmt(C.cells_populated.cugeo.rows_out)} square and country pairs`, C.cells_populated.cugeo, `${fmtS(C.cells_populated.geos.cold_s)}, 1 process`, "same pairs");
-  if (C.cells_all.cugeo) add("Centres of all 1,036,800 grid squares, tested against the country outlines", `${fmt(C.cells_all.cugeo.rows_out)} square and country pairs`, C.cells_all.cugeo, `${fmtS(C.cells_all.geos.cold_s)}, 1 process`, "same pairs");
+  if (C.cells_populated.cugeo) add("Centers of the 173,251 populated grid squares, tested against the country outlines", `${fmt(C.cells_populated.cugeo.rows_out)} square and country pairs`, C.cells_populated.cugeo, `${fmtS(C.cells_populated.geos.cold_s)}, 1 process`, "same pairs");
+  if (C.cells_all.cugeo) add("Centers of all 1,036,800 grid squares, tested against the country outlines", `${fmt(C.cells_all.cugeo.rows_out)} square and country pairs`, C.cells_all.cugeo, `${fmtS(C.cells_all.geos.cold_s)}, 1 process`, "same pairs");
   if (C.pixels.cugeo) add(`${fmt(C.pixels.geos_16p.points)} populated 1 km squares, tested against the country outlines`, `${fmt(C.pixels.cugeo.matched_pixels)} squares inside a country`, C.pixels.cugeo, `${fmtS(C.pixels.geos_16p.elapsed_s)} with 16 worker processes, ${fmtS(C.pixels.geos_1t.elapsed_s)} with 1`, "same matches and population totals, to rounding");
   if (C.nearest.cugeo) add(`The other ${fmt(C.nearest.compare.points)} squares, outside every outline, given the nearest country`, `${fmt(C.nearest.compare.points)} squares`, C.nearest.cugeo, `${fmtS(C.nearest.compare.geos_s)}, 1 process, data already loaded`, `one of GEOS's nearest answers for all ${fmt(C.nearest.compare.ids_agree)}`);
   let g = `<p>NVIDIA cuGeo placed the world's population in countries on the graphics card, using its spatial SQL against Natural Earth's 258 country outlines (548,000 corner points). The comparison is GEOS, the standard open-source geometry library, run through GeoPandas and Shapely on the same files. The timings run from the files on disk to the answer in memory, except the GEOS nearest-country timing, which starts with the data already loaded. The nearest country is the nearest country outline in the Web Mercator projection: half of these squares lie within 1.1 km of it and 99% within 62 km. Most are just off a coastline that the outlines simplify. Where two countries are equally near, GEOS returns both, which is why the two engines are compared by whether cuGeo's answer is among GEOS's.</p>`;
@@ -843,18 +847,18 @@ function renderMethods() {
     const sh = m.web_checks?.shells, tot = sh ? Object.values(sh).reduce((a, b) => a + b, 0) : 0;
     const share = sh ? ` The largest group, ${fmt(sh["53°"])} of ${fmt(tot)} satellites, flies in orbits tilted about 53°, so the points beneath them reach only about 53° north and south.` : "";
     $("m-shell").insertAdjacentHTML("beforeend",
-      `<p>Starlink satellites fly in groups of orbits tilted at different angles to the equator.${share} From Stockholm and Saint Petersburg, about 4 degrees further north than Copenhagen and Moscow, these satellites stay low in the southern sky: on 4 December none of them reached 40° there, so every satellite at 40° or higher came from the smaller groups in 70° and polar orbits. The table counts, over the whole of 4 December, each minute in which a satellite was 40° or higher at each city's coordinates:</p>` +
+      `<p>Starlink satellites fly in groups of orbits tilted at different angles to the equator.${share} From Stockholm and Saint Petersburg, about 4 degrees further north than Copenhagen and Moscow, these satellites stay low in the southern sky: on December 4th none of them reached 40° there, so every satellite at 40° or higher came from the smaller groups in 70° and polar orbits. The table counts, over the whole of December 4th, each minute in which a satellite was 40° or higher at each city's coordinates:</p>` +
       table(["City", "Latitude", "Satellite-minutes at 40° or higher", "From 53° orbits", "From 70° and polar orbits", "Highest 53° satellite, median over the day's minutes"],
         m.shell_story.map((r) => [r.city, r.lat.toFixed(2) + "°N", fmt(r.sat_minutes_above_40), fmt(100 * r.share_53, 0) + "%", fmt(100 * r["share_70+polar"], 0) + "%", fmt(r.median_highest_53_deg, 1) + "°"])));
   }
   const dr = [];
   for (const e of ["25", "40"]) for (const [day, s] of Object.entries(m.days[e] || {}))
-    dr.push([new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }), `${e}°`, fmt(s.n_sats), fmt(s.pop_mean_day, 2), fmt(100 * s.worst_minute_pop_ge_1, 2) + "%", fmtMil(s.pop_in_cells_ever_zero)]);
-  $("m-days").insertAdjacentHTML("beforeend", `<p>The same calculation on the days either side of 4 December, each using SpaceX's predictions published before that day began.</p>` +
+    dr.push([dateLbl(new Date(day + "T00:00:00Z")), `${e}°`, fmt(s.n_sats), fmt(s.pop_mean_day, 2), fmt(100 * s.worst_minute_pop_ge_1, 2) + "%", fmtMil(s.pop_in_cells_ever_zero)]);
+  $("m-days").insertAdjacentHTML("beforeend", `<p>The same calculation on the days either side of December 4th, each using SpaceX's predictions published before that day began.</p>` +
     table(["Day", "Height", "Satellites", "Average visible per person", "Lowest share of people with one visible, in any minute", "People in places where a check found none"], dr));
   const g40 = m.gap40_by_latitude, nm = m.near_miss;
   $("m-near").insertAdjacentHTML("beforeend",
-    table(["Where the people in places with a gap at 40° lived, 4 December", "People", "Share"], [
+    table(["Where the people in places with a gap at 40° lived, December 4th", "People", "Share"], [
       ["North of 56°N", fmtMil(g40.north_of_56), fmt(100 * g40.north_of_56 / g40.total, 1) + "%"],
       ["Between 56°N and 62°N", fmtMil(g40["56_to_62"]), fmt(100 * g40["56_to_62"] / g40.total, 1) + "%"],
       ["Within 5 degrees of the equator", fmtMil(g40.equatorial_pm5), fmt(100 * g40.equatorial_pm5 / g40.total, 1) + "%"],

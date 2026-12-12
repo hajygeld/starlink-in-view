@@ -1,4 +1,4 @@
-"""Link-preview image (1200x630) in the page's console style, from validated Dec 4 results.
+"""Link-preview image (1200x630) in the page's console style, from validated December 4th results.
 
     python pipeline/make_thumbnail.py results/day_2026-12-04_e40 --methods web/data/methods.json \
         --borders web/data/borders.json --out web/thumb.png
@@ -19,6 +19,20 @@ from matplotlib.colors import ListedColormap  # noqa: E402
 BG, FG, DIM, ZERO = "#0E1116", "#C9D1D9", "#8B949E", "#FF5A36"
 
 
+def fonts(folder):
+    """The page's typefaces if they are available, otherwise matplotlib's defaults."""
+    from matplotlib import font_manager
+    names = []
+    for f, fallback in (("IBMPlexSans-VF.ttf", "sans-serif"), ("IBMPlexMono-Regular.ttf", "monospace")):
+        path = Path(folder) / f if folder else None
+        if path and path.exists():
+            font_manager.fontManager.addfont(str(path))
+            names.append(font_manager.FontProperties(fname=str(path)).get_name())
+        else:
+            names.append(fallback)
+    return names
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
@@ -26,6 +40,7 @@ def main():
     ap.add_argument("--borders", required=True)
     ap.add_argument("--pop", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--fonts", default="", help="folder with IBM Plex Sans and Mono, as on the page (optional)")
     a = ap.parse_args()
     m = json.loads(Path(a.methods).read_text())
     g = m["gap40_by_latitude"]
@@ -52,14 +67,18 @@ def main():
     ax.set_xlim(-170, 180); ax.set_ylim(-15, 80); ax.set_aspect(1.35); ax.axis("off")
 
     tx = fig.add_axes([0.62, 0, 0.38, 1]); tx.axis("off"); tx.set_facecolor(BG)
-    y = 0.86
-    tx.text(0.06, y, "STARLINK IN VIEW", color="#E6EDF3", fontsize=20, weight="bold", family="sans-serif")
-    tx.text(0.06, y - 0.15, f"{g['total'] / 1e6:.1f} M", color=ZERO, fontsize=46, family="monospace")
-    tx.text(0.06, y - 0.27, "people had at least one minute\nwith no Starlink satellite above 40°", color=FG, fontsize=14, va="top")
-    tx.text(0.06, y - 0.45, f"{100 * g['north_of_56'] / g['total']:.0f}% of them north of 56°N", color=FG, fontsize=14)
-    tx.text(0.06, y - 0.53, "bright: where people live · dim: nobody", color=DIM, fontsize=10.5, family="monospace")
-    tx.text(0.06, 0.20, "11,178 satellites · SpaceX ephemerides\nevery minute of 2026-12-04 UTC\nexact WGS 84 elevation · NVIDIA cuGeo",
-            color=DIM, fontsize=11.5, family="monospace", va="top", linespacing=1.5)
+    sans, mono = fonts(a.fonts)
+    tx.text(0.06, 0.88, "STARLINK IN VIEW", color=DIM, fontsize=12, family=mono)
+    tx.text(0.06, 0.70, f"{g['total'] / 1e6:.1f} million", color=ZERO, fontsize=38, family=mono)
+    tx.text(0.06, 0.64, "people live where, at some moment\non December 4th, 2026, no Starlink\n"
+            "satellite was 40 degrees or more\nabove the horizon.", color="#E6EDF3", fontsize=15, family=sans,
+            va="top", linespacing=1.35)
+    tx.text(0.06, 0.33, f"{100 * g['north_of_56'] / g['total']:.0f}% of them live north of 56°N.", color=FG,
+            fontsize=13, family=sans)
+    tx.text(0.06, 0.25, "Bright orange: where people live.\nDim orange: where nobody lives.", color=DIM,
+            fontsize=11, family=sans, va="top", linespacing=1.4)
+    tx.text(0.06, 0.11, "SpaceX's own predictions for 11,178 satellites, checked\nevery minute at every 0.25-degree "
+            "grid square.", color=DIM, fontsize=9.5, family=sans, va="top", linespacing=1.4)
     fig.savefig(a.out, facecolor=BG, dpi=100)
     print("wrote", a.out)
 

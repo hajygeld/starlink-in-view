@@ -1,8 +1,8 @@
 """Aggregate GHS-POP 2025 (30 arcsec, EPSG:4326) to the analysis grid.
 
-Each source pixel is assigned by its centre to one grid cell, so the global
+Each source pixel is assigned by its center to one grid cell, so the global
 total is preserved exactly. Output rows run south->north, columns west->east,
-matching inview.ground_grid (cell centres at -180+s/2 ... and -90+s/2 ...).
+matching inview.ground_grid (cell centers at -180+s/2 ... and -90+s/2 ...).
 
     python pipeline/pop_grid.py ext/ghs/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.tif --grid 0.25 --out data/pop_0.25.npy
 """

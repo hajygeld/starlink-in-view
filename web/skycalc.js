@@ -57,7 +57,7 @@ export class Sky {
   // Returns an internal buffer that the next call overwrites (copy it to keep it).
   positions(t) {
     const { n, nodes, step, L, sats, buf, w } = this;
-    // searchsorted-left of t in node times, then centre an L-point window (clipped)
+    // searchsorted-left of t in node times, then center an L-point window (clipped)
     let k = Math.ceil(t / step - 1e-9);
     let i0 = Math.min(Math.max(k - (L >> 1), 0), nodes - L);
     for (let a = 0; a < L; a++) {

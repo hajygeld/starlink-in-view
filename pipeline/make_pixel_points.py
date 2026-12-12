@@ -1,4 +1,4 @@
-"""Every populated GHS-POP 30" pixel as a GeoParquet point (pixel centre, EPSG:4326).
+"""Every populated GHS-POP 30" pixel as a GeoParquet point (pixel center, EPSG:4326).
 
 Columns: cell (0.25° grid id, same layout as inview.ground_grid), pop, geometry (WKB).
 Written in row groups so neither this script nor the readers need it all in RAM.

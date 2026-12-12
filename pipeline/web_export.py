@@ -32,7 +32,7 @@ LAGRANGE_N = 8
 
 
 def lagrange_window(tn, yn, tq, n=LAGRANGE_N):
-    """Interpolate yn (nodes, ...) at tq with an n-point window centred on tq.
+    """Interpolate yn (nodes, ...) at tq with an n-point window centered on tq.
     The browser implements exactly this (same window rule)."""
     out = np.empty((len(tq),) + yn.shape[1:])
     for k, t in enumerate(tq):

@@ -1,7 +1,7 @@
 """Per-country, population-weighted in-view statistics.
 
-Cells whose centre falls in a country carry that cell's population. Cells whose
-centre lands in the sea (coastal cells) are reported separately as unassigned
+Cells whose center falls in a country carry that cell's population. Cells whose
+center lands in the sea (coastal cells) are reported separately as unassigned
 population rather than silently dropped.
 
     python pipeline/country_stats.py --join results/join_cugeo_populated.parquet --pop data/pop_0.25.npy \
@@ -32,7 +32,7 @@ def main():
     pop = np.load(a.pop).ravel()
     j = pq.read_table(a.join).to_pandas()
     if "pop" not in j.columns:
-        # cell-centre assignment: a centre exactly on a shared border matches two countries;
+        # cell-center assignment: a center exactly on a shared border matches two countries;
         # split its population evenly
         j["w"] = 1.0 / j.groupby("cell")["cell"].transform("size")
         j["pop"] = pop[j["cell"].to_numpy()] * j["w"]
@@ -61,7 +61,7 @@ def main():
     out.to_csv(a.out, index=False, float_format="%.3f")
     assigned = j["pop"].sum()
     print(f"countries {len(out)}; population assigned {assigned:,.0f} of {pop.sum():,.0f} "
-          f"({assigned / pop.sum():.2%}); unassigned (centre at sea) {pop.sum() - assigned:,.0f}")
+          f"({assigned / pop.sum():.2%}); unassigned (center at sea) {pop.sum() - assigned:,.0f}")
     cols = ["name", "pop"] + [c for c in out.columns if c.startswith(("mean_inview", "pop_with_gap"))]
     print(out[cols].head(12).to_string(index=False, float_format=lambda v: f"{v:,.1f}"))
     gap = out[out.filter(like="pop_with_gap_e40").iloc[:, 0] > 0].sort_values(out.filter(like="pop_with_gap_e40").columns[0], ascending=False)

@@ -1,15 +1,15 @@
 # Starlink in view
 
 How many Starlink satellites are high above the horizon at each place on Earth, minute by
-minute? For the centre of every square of a 0.25-degree grid (1,036,800 points, about 28 km
+minute? For the center of every square of a 0.25-degree grid (1,036,800 points, about 28 km
 apart at the equator) and once a minute over a 24-hour period, this project counts the
 satellites that are at least 25 or 40 degrees above the horizon, weights the result by the
 estimated population of each square and shows it on a page with a sky view for any place.
 
-The headline result, from the 4 December 2026 study: an estimated 41.1 million people lived
+The headline result, from the study of December 4th, 2026: an estimated 41.1 million people lived
 in grid squares where at least one of the day's minute-by-minute checks found no Starlink
 satellite 40 degrees or more above the horizon. 98% of them lived north of 56°N. A gap here
-means a check at one instant at the centre of a square; for example, Stockholm's sky was
+means a check at one instant at the center of a square; for example, Stockholm's sky was
 without such a satellite for about 13 seconds around 03:49 UTC.
 
 Live page: <https://hajygeld.github.io/starlink-in-view/>. It is recalculated about every 4 hours
@@ -22,9 +22,9 @@ is more than 3.5 hours old.
 
 ## Two parts
 
-**The 4 December study** used SpaceX's own published position predictions, captured from
+**The December 4th study** used SpaceX's own published position predictions, captured from
 SpaceX's public feed. It holds the validated results and the benchmarks, including the NVIDIA
-cuGeo work. The days on either side (3 and 5 December) were run the same way as a check.
+cuGeo work. The days on either side (December 3rd and 5th) were run the same way as a check.
 
 **The live page** uses CelesTrak's orbits for Starlink, which CelesTrak fits to the same
 SpaceX predictions, and runs the same calculation about every 4 hours on GitHub's servers. Every
@@ -35,17 +35,17 @@ refresh also measures how far its positions are from SpaceX's own current predic
 
 | Claim on the page | Code | Evidence |
 |---|---|---|
-| Satellite positions, 4 Dec (SpaceX predictions, 60 s) | `pipeline/extract_day.py` (needs the private ephemcap archive), `pipeline/to_itrf.py` | `evidence/day/*.summary.json` |
+| Satellite positions, December 4th (SpaceX predictions, 60 s) | `pipeline/extract_day.py` (needs the private ephemcap archive), `pipeline/to_itrf.py` | `evidence/day/*.summary.json` |
 | Elevation test on every grid point, every minute | `pipeline/inview.py`, `pipeline/run_day.py` | `evidence/day/*.summary.json` |
-| CUDA program agrees with double precision at five times of 4 December at 25° (16 to 27 grid points differ, each by 1, at the height limit) | `pipeline/validate_inview.py` | `evidence/validation.json` |
+| CUDA program agrees with double precision at five times of December 4th at 25° (16 to 27 grid points differ, each by 1, at the height limit) | `pipeline/validate_inview.py` | `evidence/validation.json` |
 | CUDA program 119 to 166 times faster than the same method on 16 processor threads, in the recorded runs (graphics card times average ten runs with the data on the card; processor times are single runs including data preparation; the ratio varies between runs) | `pipeline/bench_cpu_gpu.py` | `evidence/bench_cpu_gpu.json` |
 | A full day at one height limit: 13.8 s of graphics card time for the CUDA program (16.7 trillion satellite and place checks) | `pipeline/run_day.py` | `evidence/day/*.summary.json` (`kernel_s_total`) |
-| The processor version used for the live page gives the same count at every grid point as double precision, at three times of 4 December at both height limits | `pipeline/validate_cpu_grid.py` | `evidence/validate_cpu_grid.json` |
+| The processor version used for the live page gives the same count at every grid point as double precision, at three times of December 4th at both height limits | `pipeline/validate_cpu_grid.py` | `evidence/validate_cpu_grid.json` |
 | cuGeo tested 42,569,168 populated 30 arcsecond squares against the country outlines in 2.17 s (first run) and matched 42,144,457; GEOS with 16 worker processes took 328 s and found the same matches and population totals, to rounding | `pipeline/make_pixel_points.py`, `pipeline/cugeo_pixel_join.py`, `pipeline/baseline_pixel_join.py` | `evidence/cugeo/pixel_join_*.json` |
-| Grid square centres tested against the country outlines; same square and country pairs as GEOS | `pipeline/make_join_inputs.py`, `pipeline/cugeo_country_join.py`, `pipeline/baseline_country_join.py` | `evidence/cugeo/join_*.json` |
+| Grid square centers tested against the country outlines; same square and country pairs as GEOS | `pipeline/make_join_inputs.py`, `pipeline/cugeo_country_join.py`, `pipeline/baseline_country_join.py` | `evidence/cugeo/join_*.json` |
 | The other 424,711 squares, outside every outline, given the nearest country outline in Web Mercator (cuGeo's answer is one of GEOS's nearest answers for every square) | `pipeline/project_for_nearest.py`, `pipeline/cugeo_nearest_fill.py`, `pipeline/merge_assignment.py` | `evidence/cugeo/cugeo_nearest.json`, `nearest_compare.json` |
 | Footprint-circle shortcut with cuGeo `ST_DWithin`; time grows with places times satellites; prefilter gives the same answer faster | `pipeline/make_dwithin_inputs.py`, `pipeline/cugeo_dwithin.py`, `pipeline/probe_dwithin_scaling.py`, `pipeline/make_dwithin_prefilter.py`, `pipeline/cugeo_dwithin_prefilter.py` | `evidence/cugeo/cugeo_dwithin_*.json`, `dwithin_scaling.json` |
-| Which orbit groups supply satellites at 40° or higher near 56°N, on 4 December | `pipeline/web_export.py` (orbit group of each satellite), `pipeline/shell_story.py` | `evidence/shell_story.json` |
+| Which orbit groups supply satellites at 40° or higher near 56°N, on December 4th | `pipeline/web_export.py` (orbit group of each satellite), `pipeline/shell_story.py` | `evidence/shell_story.json` |
 | Page data matches the calculation (positions, compression, browser counts) | `pipeline/web_export.py`, `pipeline/web_pack.py`, `web/test_skycalc.mjs` | `evidence/page_checks_dec4.json`, `evidence/browser_vs_kernel_dec4.json`; live checks in each period's `methods.json` |
 | Live positions against SpaceX's own predictions across the period | `pipeline/live_validate.py` | each period's `methods.json` (`live.position_check`) |
 
@@ -85,7 +85,7 @@ cuGeo at commit `d0a34a0` for the cuGeo steps (see `setup/`).
 - Orbits: [CelesTrak](https://celestrak.org) supplemental orbits (SupGP) for Starlink,
   fitted to SpaceX's public predictions. Downloaded at most once per rebuild, normally once per
   CelesTrak update, following CelesTrak's [usage policy](https://celestrak.org/usage-policy.php).
-- SpaceX public Starlink predictions: captured for the 4 December study; byte ranges only for
+- SpaceX public Starlink predictions: captured for the December 4th study; byte ranges only for
   the live checks.
 - Population: Schiavina M., Freire S., Carioli A., MacManus K. (2023), *GHS-POP R2023A, GHS
   population grid multitemporal (1975-2030)*, European Commission, Joint Research Centre,

@@ -28,7 +28,7 @@ from to_itrf import rotation_matrices  # noqa: E402
 
 
 def load_omm(path):
-    """Parse every OMM record. Records that SGP4 cannot initialise are counted, not hidden, and
+    """Parse every OMM record. Records that SGP4 cannot initialize are counted, not hidden, and
     when a satellite appears more than once only its newest element set is kept."""
     recs = json.loads(Path(path).read_text())
     parsed, failed = {}, 0

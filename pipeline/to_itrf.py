@@ -45,7 +45,7 @@ def main(inp: str, out: str):
     R, dut1, xp, yp, src = rotation_matrices(t)
     print(f"{len(t)} rotation matrices ({src}); dUT1 range {dut1.min():+.4f}..{dut1.max():+.4f} s")
     r_itrf = np.einsum("mij,nmj->nmi", R, r, optimize=True)
-    lon, lat, h = erfa.gc2gd(1, r_itrf * 1000.0)  # 1 = WGS84; metres in, radians/metres out
+    lon, lat, h = erfa.gc2gd(1, r_itrf * 1000.0)  # 1 = WGS84; meters in, radians/meters out
     np.savez(out, norad=d["norad"], t=t, r_itrf_km=r_itrf,
              lon_deg=np.degrees(lon), lat_deg=np.degrees(lat), h_km=(h / 1000.0).astype(np.float32),
              dut1_s=dut1, xp_rad=xp, yp_rad=yp, as_of=d["as_of"], alt0_km=d["alt0_km"])

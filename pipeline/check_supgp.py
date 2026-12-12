@@ -19,5 +19,5 @@ if not isinstance(recs, list) or len(recs) < MIN_RECORDS:
              f"{len(recs) if hasattr(recs, '__len__') else 0} items)")
 missing = sum(1 for r in recs if not (isinstance(r, dict) and "NORAD_CAT_ID" in r and "EPOCH" in r))
 if missing > len(recs) // 100:
-    sys.exit(f"{missing} of {len(recs)} records lack a catalogue number or epoch")
+    sys.exit(f"{missing} of {len(recs)} records lack a catalog number or epoch")
 print(f"CelesTrak reply: {len(recs)} orbit records")

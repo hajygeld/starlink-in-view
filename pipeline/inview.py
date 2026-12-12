@@ -22,7 +22,7 @@ E2 = F_WGS84 * (2 - F_WGS84)
 
 
 def ground_grid(step_deg: float = 0.25):
-    """Cell-centre grid. Returns lon, lat (deg, flattened) and ECEF p, up u (km)."""
+    """Cell-center grid. Returns lon, lat (deg, flattened) and ECEF p, up u (km)."""
     lon = np.arange(-180 + step_deg / 2, 180, step_deg)
     lat = np.arange(-90 + step_deg / 2, 90, step_deg)
     LON, LAT = np.meshgrid(lon, lat)
