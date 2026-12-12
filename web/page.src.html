@@ -122,6 +122,9 @@ th:first-child, td:first-child { text-align: left; white-space: normal; font-fam
 .tablewrap.text td { white-space: normal; text-align: left; font-family: var(--sans); }
 .tablewrap.text th { text-align: left; }
 .tablewrap.text td:first-child { width: 55%; }
+/* number tables whose cells may still wrap rather than widen the page */
+.tablewrap.fit td { white-space: normal; }
+.tablewrap.fit td:first-child { min-width: 11em; }
 th { font-weight: 500; color: var(--fg-dim); font-size: 12px; background: var(--panel); position: sticky; top: 0; vertical-align: bottom; }
 th button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0; font: inherit; text-align: inherit; }
 th[aria-sort] button { color: var(--fg-bright); }
@@ -284,7 +287,7 @@ td.gap { color: var(--zero); }
 const $ = (id) => document.getElementById(id);
 const fmt = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmtMil = (v, d = 1) => fmt(v / 1e6, d) + " million";
-const fmtS = (s) => (s >= 100 ? fmt(s, 0) : s >= 10 ? fmt(s, 1) : fmt(s, 2)) + " s";
+const fmtS = (s) => (s >= 100 ? fmt(s, 0) : s >= 10 ? fmt(s, 1) : fmt(s, 2)) + " s";   // never split "2.17 s"
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 let T0 = Date.UTC(2026, 11, 4) / 1000;
 const utcAt = (min) => new Date((T0 + min * 60) * 1000);
@@ -824,12 +827,12 @@ function renderMethods() {
   $("m-kernel").insertAdjacentHTML("beforeend", k);
   const C = m.cugeo, rows = [];
   const add = (what, matched, R, geos, parity) => rows.push([what, matched, fmtS(R.cold_s ?? R.times_s[0]), fmtS(R.warm_median_s ?? R.times_s[2]), geos, parity]);
-  if (C.cells_populated.cugeo) add("Centers of the 173,251 populated grid squares, tested against the country outlines", `${fmt(C.cells_populated.cugeo.rows_out)} square and country pairs`, C.cells_populated.cugeo, `${fmtS(C.cells_populated.geos.cold_s)}, 1 process`, "same pairs");
-  if (C.cells_all.cugeo) add("Centers of all 1,036,800 grid squares, tested against the country outlines", `${fmt(C.cells_all.cugeo.rows_out)} square and country pairs`, C.cells_all.cugeo, `${fmtS(C.cells_all.geos.cold_s)}, 1 process`, "same pairs");
-  if (C.pixels.cugeo) add(`${fmt(C.pixels.geos_16p.points)} populated 1 km squares, tested against the country outlines`, `${fmt(C.pixels.cugeo.matched_pixels)} squares inside a country`, C.pixels.cugeo, `${fmtS(C.pixels.geos_16p.elapsed_s)} with 16 worker processes, ${fmtS(C.pixels.geos_1t.elapsed_s)} with 1`, "same matches and population totals, to rounding");
-  if (C.nearest.cugeo) add(`The other ${fmt(C.nearest.compare.points)} squares, outside every outline, given the nearest country`, `${fmt(C.nearest.compare.points)} squares`, C.nearest.cugeo, `${fmtS(C.nearest.compare.geos_s)}, 1 process, data already loaded`, `one of GEOS's nearest answers for all ${fmt(C.nearest.compare.ids_agree)}`);
+  if (C.cells_populated.cugeo) add("173,251 populated grid squares, by center point", `${fmt(C.cells_populated.cugeo.rows_out)} pairs`, C.cells_populated.cugeo, fmtS(C.cells_populated.geos.cold_s), "yes");
+  if (C.cells_all.cugeo) add("All 1,036,800 grid squares, by center point", `${fmt(C.cells_all.cugeo.rows_out)} pairs`, C.cells_all.cugeo, fmtS(C.cells_all.geos.cold_s), "yes");
+  if (C.pixels.cugeo) add(`${fmt(C.pixels.geos_16p.points)} populated 1 km squares`, fmt(C.pixels.cugeo.matched_pixels), C.pixels.cugeo, `${fmtS(C.pixels.geos_16p.elapsed_s)} with 16 processes, ${fmtS(C.pixels.geos_1t.elapsed_s)} with 1`, "yes, totals to rounding");
+  if (C.nearest.cugeo) add(`The other ${fmt(C.nearest.compare.points)}, to the nearest country`, fmt(C.nearest.compare.points), C.nearest.cugeo, `${fmtS(C.nearest.compare.geos_s)}, data preloaded`, `yes, all ${fmt(C.nearest.compare.ids_agree)}`);
   let g = `<p>NVIDIA cuGeo placed the world's population in countries on the graphics card, using its spatial SQL against Natural Earth's 258 country outlines (548,000 corner points). The comparison is GEOS, the standard open-source geometry library, run through GeoPandas and Shapely on the same files. The timings run from the files on disk to the answer in memory, except the GEOS nearest-country timing, which starts with the data already loaded. The nearest country is the nearest country outline in the Web Mercator projection: half of these squares lie within 1.1 km of it and 99% within 62 km. Most are just off a coastline that the outlines simplify. Where two countries are equally near, GEOS returns both, which is why the two engines are compared by whether cuGeo's answer is among GEOS's.</p>`;
-  g += table(["Task", "Matched", "cuGeo, first run", "cuGeo, repeat run", "GEOS", "Results"], rows);
+  g += table(["Tested against the country outlines", "Matched to a country", "cuGeo, first run", "cuGeo, repeat run", "GEOS, 1 process unless noted", "Same answer as GEOS"], rows, "fit");
   const D = C.dwithin;
   if (D.unfiltered) {
     g += `<p>cuGeo was also used to test a common shortcut: treating each satellite's visible area as a circle on the ground, with cuGeo's geodesic distance join (<span class="mono">ST_DWithin</span>). The shortcut matched the exact calculation at ${fmt(100 * D.unfiltered.cells_equal / D.unfiltered.cells, 1)}% of places, and elsewhere differed by one or two satellites at the edge of a circle. In this kind of join cuGeo compares every place with every satellite, so its time grows in step with both:</p>`;
