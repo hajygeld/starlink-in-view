@@ -1,259 +1,259 @@
 ADM0_A3,NAME,NAME_SHORT,NAME_SOURCE
 ABW,Aruba,Aruba,UN M49
-AFG,Afghanistan,Afghanistan,UN M49
-AGO,Angola,Angola,UN M49
+AFG,Islamic Republic of Afghanistan,Afghanistan,UNTERM
+AGO,Republic of Angola,Angola,UNTERM
 AIA,Anguilla,Anguilla,UN M49
-ALB,Albania,Albania,UN M49
+ALB,Republic of Albania,Albania,UNTERM
 ALD,Åland Islands,Åland,UN M49
-AND,Andorra,Andorra,UN M49
-ARE,United Arab Emirates,United Arab Emirates,UN M49
-ARG,Argentina,Argentina,UN M49
-ARM,Armenia,Armenia,UN M49
+AND,Principality of Andorra,Andorra,UNTERM
+ARE,United Arab Emirates,United Arab Emirates,UNTERM
+ARG,Argentine Republic,Argentina,UNTERM
+ARM,Republic of Armenia,Armenia,UNTERM
 ASM,American Samoa,American Samoa,UN M49
 ATA,Antarctica,Antarctica,UN M49
 ATC,Ashmore and Cartier Islands,Ashmore and Cartier Is.,Natural Earth
 ATF,French Southern Territories,Fr. S. Antarctic Lands,UN M49
-ATG,Antigua and Barbuda,Antigua and Barb.,UN M49
-AUS,Australia,Australia,UN M49
-AUT,Austria,Austria,UN M49
-AZE,Azerbaijan,Azerbaijan,UN M49
-BDI,Burundi,Burundi,UN M49
-BEL,Belgium,Belgium,UN M49
-BEN,Benin,Benin,UN M49
-BFA,Burkina Faso,Burkina Faso,UN M49
-BGD,Bangladesh,Bangladesh,UN M49
-BGR,Bulgaria,Bulgaria,UN M49
-BHR,Bahrain,Bahrain,UN M49
-BHS,Bahamas,Bahamas,UN M49
-BIH,Bosnia and Herzegovina,Bosnia and Herz.,UN M49
+ATG,Antigua and Barbuda,Antigua and Barb.,UNTERM
+AUS,Australia,Australia,UNTERM
+AUT,Republic of Austria,Austria,UNTERM
+AZE,Republic of Azerbaijan,Azerbaijan,UNTERM
+BDI,Republic of Burundi,Burundi,UNTERM
+BEL,Kingdom of Belgium,Belgium,UNTERM
+BEN,Republic of Benin,Benin,UNTERM
+BFA,Burkina Faso,Burkina Faso,UNTERM
+BGD,People's Republic of Bangladesh,Bangladesh,UNTERM
+BGR,Republic of Bulgaria,Bulgaria,UNTERM
+BHR,Kingdom of Bahrain,Bahrain,UNTERM
+BHS,Commonwealth of The Bahamas,Bahamas,UNTERM
+BIH,Bosnia and Herzegovina,Bosnia and Herz.,UNTERM
 BJN,Bajo Nuevo Bank (Petrel Islands),Bajo Nuevo Bank,Natural Earth
 BLM,Saint Barthélemy,St-Barthélemy,UN M49
-BLR,Belarus,Belarus,UN M49
-BLZ,Belize,Belize,UN M49
+BLR,Republic of Belarus,Belarus,UNTERM
+BLZ,Belize,Belize,UNTERM
 BMU,Bermuda,Bermuda,UN M49
-BOL,Bolivia (Plurinational State of),Bolivia,UN M49
-BRA,Brazil,Brazil,UN M49
-BRB,Barbados,Barbados,UN M49
+BOL,Plurinational State of Bolivia,Bolivia,UNTERM
+BRA,Federative Republic of Brazil,Brazil,UNTERM
+BRB,Barbados,Barbados,UNTERM
 BRI,Brazilian Island,Brazilian I.,Natural Earth
-BRN,Brunei Darussalam,Brunei,UN M49
+BRN,Brunei Darussalam,Brunei,UNTERM
 BRT,Bir Tawil,Bir Tawil,Natural Earth
-BTN,Bhutan,Bhutan,UN M49
-BWA,Botswana,Botswana,UN M49
-CAF,Central African Republic,Central African Rep.,UN M49
-CAN,Canada,Canada,UN M49
-CHE,Switzerland,Switzerland,UN M49
-CHL,Chile,Chile,UN M49
-CHN,China,China,UN M49
-CIV,Côte d’Ivoire,Côte d'Ivoire,UN M49
+BTN,Kingdom of Bhutan,Bhutan,UNTERM
+BWA,Republic of Botswana,Botswana,UNTERM
+CAF,Central African Republic,Central African Rep.,UNTERM
+CAN,Canada,Canada,UNTERM
+CHE,Swiss Confederation,Switzerland,UNTERM
+CHL,Republic of Chile,Chile,UNTERM
+CHN,People's Republic of China,China,UNTERM
+CIV,Republic of Côte d'Ivoire,Côte d'Ivoire,UNTERM
 CLP,Clipperton Island,Clipperton I.,Natural Earth
-CMR,Cameroon,Cameroon,UN M49
+CMR,Republic of Cameroon,Cameroon,UNTERM
 CNM,United Nations Buffer Zone in Cyprus,Cyprus U.N. Buffer Zone,Natural Earth
-COD,Democratic Republic of the Congo,Dem. Rep. Congo,UN M49
-COG,Congo,Congo,UN M49
-COK,Cook Islands,Cook Is.,UN M49
-COL,Colombia,Colombia,UN M49
-COM,Comoros,Comoros,UN M49
-CPV,Cabo Verde,Cabo Verde,UN M49
-CRI,Costa Rica,Costa Rica,UN M49
+COD,Democratic Republic of the Congo,Dem. Rep. Congo,UNTERM
+COG,Republic of the Congo,Congo,UNTERM
+COK,Cook Islands,Cook Is.,UNTERM
+COL,Republic of Colombia,Colombia,UNTERM
+COM,Union of the Comoros,Comoros,UNTERM
+CPV,Republic of Cabo Verde,Cabo Verde,UNTERM
+CRI,Republic of Costa Rica,Costa Rica,UNTERM
 CSI,Coral Sea Islands,Coral Sea Is.,Natural Earth
-CUB,Cuba,Cuba,UN M49
+CUB,Republic of Cuba,Cuba,UNTERM
 CUW,Curaçao,Curaçao,UN M49
 CYM,Cayman Islands,Cayman Is.,UN M49
 CYN,Northern Cyprus,N. Cyprus,Natural Earth
-CYP,Cyprus,Cyprus,UN M49
-CZE,Czechia,Czechia,UN M49
-DEU,Germany,Germany,UN M49
-DJI,Djibouti,Djibouti,UN M49
-DMA,Dominica,Dominica,UN M49
-DNK,Denmark,Denmark,UN M49
-DOM,Dominican Republic,Dominican Rep.,UN M49
-DZA,Algeria,Algeria,UN M49
-ECU,Ecuador,Ecuador,UN M49
-EGY,Egypt,Egypt,UN M49
-ERI,Eritrea,Eritrea,UN M49
+CYP,Republic of Cyprus,Cyprus,UNTERM
+CZE,Czech Republic,Czechia,UNTERM
+DEU,Federal Republic of Germany,Germany,UNTERM
+DJI,Republic of Djibouti,Djibouti,UNTERM
+DMA,Commonwealth of Dominica,Dominica,UNTERM
+DNK,Kingdom of Denmark,Denmark,UNTERM
+DOM,Dominican Republic,Dominican Rep.,UNTERM
+DZA,People's Democratic Republic of Algeria,Algeria,UNTERM
+ECU,Republic of Ecuador,Ecuador,UNTERM
+EGY,Arab Republic of Egypt,Egypt,UNTERM
+ERI,State of Eritrea,Eritrea,UNTERM
 ESB,Dhekelia,Dhekelia,Natural Earth
-ESP,Spain,Spain,UN M49
-EST,Estonia,Estonia,UN M49
-ETH,Ethiopia,Ethiopia,UN M49
-FIN,Finland,Finland,UN M49
-FJI,Fiji,Fiji,UN M49
+ESP,Kingdom of Spain,Spain,UNTERM
+EST,Republic of Estonia,Estonia,UNTERM
+ETH,Federal Democratic Republic of Ethiopia,Ethiopia,UNTERM
+FIN,Republic of Finland,Finland,UNTERM
+FJI,Republic of Fiji,Fiji,UNTERM
 FLK,Falkland Islands (Malvinas),Falkland Is.,UN M49
-FRA,France,France,UN M49
+FRA,French Republic,France,UNTERM
 FRO,Faroe Islands,Faeroe Is.,UN M49
-FSM,Micronesia (Federated States of),Micronesia,UN M49
-GAB,Gabon,Gabon,UN M49
-GBR,United Kingdom of Great Britain and Northern Ireland,United Kingdom,UN M49
-GEO,Georgia,Georgia,UN M49
+FSM,Federated States of Micronesia,Micronesia,UNTERM
+GAB,Gabonese Republic,Gabon,UNTERM
+GBR,United Kingdom of Great Britain and Northern Ireland,United Kingdom,UNTERM
+GEO,Georgia,Georgia,UNTERM
 GGY,Guernsey,Guernsey,UN M49
-GHA,Ghana,Ghana,UN M49
+GHA,Republic of Ghana,Ghana,UNTERM
 GIB,Gibraltar,Gibraltar,UN M49
-GIN,Guinea,Guinea,UN M49
-GMB,Gambia,Gambia,UN M49
-GNB,Guinea-Bissau,Guinea-Bissau,UN M49
-GNQ,Equatorial Guinea,Eq. Guinea,UN M49
-GRC,Greece,Greece,UN M49
-GRD,Grenada,Grenada,UN M49
+GIN,Republic of Guinea,Guinea,UNTERM
+GMB,Republic of the Gambia,Gambia,UNTERM
+GNB,Republic of Guinea-Bissau,Guinea-Bissau,UNTERM
+GNQ,Republic of Equatorial Guinea,Eq. Guinea,UNTERM
+GRC,Hellenic Republic,Greece,UNTERM
+GRD,Grenada,Grenada,UNTERM
 GRL,Greenland,Greenland,UN M49
-GTM,Guatemala,Guatemala,UN M49
+GTM,Republic of Guatemala,Guatemala,UNTERM
 GUM,Guam,Guam,UN M49
-GUY,Guyana,Guyana,UN M49
+GUY,Co-operative Republic of Guyana,Guyana,UNTERM
 HKG,"China, Hong Kong Special Administrative Region",Hong Kong,UN M49
 HMD,Heard Island and McDonald Islands,Heard I. and McDonald Is.,UN M49
-HND,Honduras,Honduras,UN M49
-HRV,Croatia,Croatia,UN M49
-HTI,Haiti,Haiti,UN M49
-HUN,Hungary,Hungary,UN M49
-IDN,Indonesia,Indonesia,UN M49
+HND,Republic of Honduras,Honduras,UNTERM
+HRV,Republic of Croatia,Croatia,UNTERM
+HTI,Republic of Haiti,Haiti,UNTERM
+HUN,Hungary,Hungary,UNTERM
+IDN,Republic of Indonesia,Indonesia,UNTERM
 IMN,Isle of Man,Isle of Man,UN M49
-IND,India,India,UN M49
+IND,Republic of India,India,UNTERM
 IOA,Indian Ocean Territories,Indian Ocean Ter.,Natural Earth
 IOT,British Indian Ocean Territory,Br. Indian Ocean Ter.,UN M49
-IRL,Ireland,Ireland,UN M49
-IRN,Iran (Islamic Republic of),Iran,UN M49
-IRQ,Iraq,Iraq,UN M49
-ISL,Iceland,Iceland,UN M49
-ISR,Israel,Israel,UN M49
-ITA,Italy,Italy,UN M49
-JAM,Jamaica,Jamaica,UN M49
+IRL,Ireland,Ireland,UNTERM
+IRN,Islamic Republic of Iran,Iran,UNTERM
+IRQ,Republic of Iraq,Iraq,UNTERM
+ISL,Iceland,Iceland,UNTERM
+ISR,State of Israel,Israel,UNTERM
+ITA,Republic of Italy,Italy,UNTERM
+JAM,Jamaica,Jamaica,UNTERM
 JEY,Jersey,Jersey,UN M49
-JOR,Jordan,Jordan,UN M49
-JPN,Japan,Japan,UN M49
+JOR,Hashemite Kingdom of Jordan,Jordan,UNTERM
+JPN,Japan,Japan,UNTERM
 KAB,Baikonur Cosmodrome,Baikonur,Natural Earth
 KAS,Siachen Glacier,Siachen Glacier,Natural Earth
-KAZ,Kazakhstan,Kazakhstan,UN M49
-KEN,Kenya,Kenya,UN M49
-KGZ,Kyrgyzstan,Kyrgyzstan,UN M49
-KHM,Cambodia,Cambodia,UN M49
-KIR,Kiribati,Kiribati,UN M49
-KNA,Saint Kitts and Nevis,St. Kitts and Nevis,UN M49
-KOR,Republic of Korea,South Korea,UN M49
+KAZ,Republic of Kazakhstan,Kazakhstan,UNTERM
+KEN,Republic of Kenya,Kenya,UNTERM
+KGZ,Kyrgyz Republic,Kyrgyzstan,UNTERM
+KHM,Kingdom of Cambodia,Cambodia,UNTERM
+KIR,Republic of Kiribati,Kiribati,UNTERM
+KNA,Saint Kitts and Nevis,St. Kitts and Nevis,UNTERM
+KOR,Republic of Korea,South Korea,UNTERM
 KOS,Kosovo,Kosovo,Natural Earth
-KWT,Kuwait,Kuwait,UN M49
-LAO,Lao People's Democratic Republic,Laos,UN M49
-LBN,Lebanon,Lebanon,UN M49
-LBR,Liberia,Liberia,UN M49
-LBY,Libya,Libya,UN M49
-LCA,Saint Lucia,Saint Lucia,UN M49
-LIE,Liechtenstein,Liechtenstein,UN M49
-LKA,Sri Lanka,Sri Lanka,UN M49
-LSO,Lesotho,Lesotho,UN M49
-LTU,Lithuania,Lithuania,UN M49
-LUX,Luxembourg,Luxembourg,UN M49
-LVA,Latvia,Latvia,UN M49
+KWT,State of Kuwait,Kuwait,UNTERM
+LAO,Lao People's Democratic Republic,Laos,UNTERM
+LBN,Lebanese Republic,Lebanon,UNTERM
+LBR,Republic of Liberia,Liberia,UNTERM
+LBY,State of Libya,Libya,UNTERM
+LCA,Saint Lucia,Saint Lucia,UNTERM
+LIE,Principality of Liechtenstein,Liechtenstein,UNTERM
+LKA,Democratic Socialist Republic of Sri Lanka,Sri Lanka,UNTERM
+LSO,Kingdom of Lesotho,Lesotho,UNTERM
+LTU,Republic of Lithuania,Lithuania,UNTERM
+LUX,Grand Duchy of Luxembourg,Luxembourg,UNTERM
+LVA,Republic of Latvia,Latvia,UNTERM
 MAC,"China, Macao Special Administrative Region",Macao,UN M49
 MAF,Saint Martin (French Part),St-Martin,UN M49
-MAR,Morocco,Morocco,UN M49
-MCO,Monaco,Monaco,UN M49
-MDA,Republic of Moldova,Moldova,UN M49
-MDG,Madagascar,Madagascar,UN M49
-MDV,Maldives,Maldives,UN M49
-MEX,Mexico,Mexico,UN M49
-MHL,Marshall Islands,Marshall Is.,UN M49
-MKD,North Macedonia,North Macedonia,UN M49
-MLI,Mali,Mali,UN M49
-MLT,Malta,Malta,UN M49
-MMR,Myanmar,Myanmar,UN M49
-MNE,Montenegro,Montenegro,UN M49
-MNG,Mongolia,Mongolia,UN M49
+MAR,Kingdom of Morocco,Morocco,UNTERM
+MCO,Principality of Monaco,Monaco,UNTERM
+MDA,Republic of Moldova,Moldova,UNTERM
+MDG,Republic of Madagascar,Madagascar,UNTERM
+MDV,Republic of Maldives,Maldives,UNTERM
+MEX,United Mexican States,Mexico,UNTERM
+MHL,Republic of the Marshall Islands,Marshall Is.,UNTERM
+MKD,Republic of North Macedonia,North Macedonia,UNTERM
+MLI,Republic of Mali,Mali,UNTERM
+MLT,Republic of Malta,Malta,UNTERM
+MMR,Republic of the Union of Myanmar,Myanmar,UNTERM
+MNE,Montenegro,Montenegro,UNTERM
+MNG,Mongolia,Mongolia,UNTERM
 MNP,Northern Mariana Islands,N. Mariana Is.,UN M49
-MOZ,Mozambique,Mozambique,UN M49
-MRT,Mauritania,Mauritania,UN M49
+MOZ,Republic of Mozambique,Mozambique,UNTERM
+MRT,Islamic Republic of Mauritania,Mauritania,UNTERM
 MSR,Montserrat,Montserrat,UN M49
-MUS,Mauritius,Mauritius,UN M49
-MWI,Malawi,Malawi,UN M49
-MYS,Malaysia,Malaysia,UN M49
-NAM,Namibia,Namibia,UN M49
+MUS,Republic of Mauritius,Mauritius,UNTERM
+MWI,Republic of Malawi,Malawi,UNTERM
+MYS,Malaysia,Malaysia,UNTERM
+NAM,Republic of Namibia,Namibia,UNTERM
 NCL,New Caledonia,New Caledonia,UN M49
-NER,Niger,Niger,UN M49
+NER,Republic of the Niger,Niger,UNTERM
 NFK,Norfolk Island,Norfolk Island,UN M49
-NGA,Nigeria,Nigeria,UN M49
-NIC,Nicaragua,Nicaragua,UN M49
-NIU,Niue,Niue,UN M49
-NLD,Netherlands (Kingdom of the),Netherlands,UN M49
-NOR,Norway,Norway,UN M49
-NPL,Nepal,Nepal,UN M49
-NRU,Naoero,Nauru,UN M49
-NZL,New Zealand,New Zealand,UN M49
-OMN,Oman,Oman,UN M49
-PAK,Pakistan,Pakistan,UN M49
-PAN,Panama,Panama,UN M49
+NGA,Federal Republic of Nigeria,Nigeria,UNTERM
+NIC,Republic of Nicaragua,Nicaragua,UNTERM
+NIU,Niue,Niue,UNTERM
+NLD,Kingdom of the Netherlands,Netherlands,UNTERM
+NOR,Kingdom of Norway,Norway,UNTERM
+NPL,Nepal,Nepal,UNTERM
+NRU,Republic of Naoero,Nauru,UNTERM
+NZL,New Zealand,New Zealand,UNTERM
+OMN,Sultanate of Oman,Oman,UNTERM
+PAK,Islamic Republic of Pakistan,Pakistan,UNTERM
+PAN,Republic of Panama,Panama,UNTERM
 PCN,Pitcairn,Pitcairn Is.,UN M49
-PER,Peru,Peru,UN M49
+PER,Republic of Peru,Peru,UNTERM
 PGA,Spratly Islands,Spratly Is.,Natural Earth
-PHL,Philippines,Philippines,UN M49
-PLW,Palau,Palau,UN M49
-PNG,Papua New Guinea,Papua New Guinea,UN M49
-POL,Poland,Poland,UN M49
+PHL,Republic of the Philippines,Philippines,UNTERM
+PLW,Republic of Palau,Palau,UNTERM
+PNG,Independent State of Papua New Guinea,Papua New Guinea,UNTERM
+POL,Republic of Poland,Poland,UNTERM
 PRI,Puerto Rico,Puerto Rico,UN M49
-PRK,Democratic People's Republic of Korea,North Korea,UN M49
-PRT,Portugal,Portugal,UN M49
-PRY,Paraguay,Paraguay,UN M49
-PSX,State of Palestine,Palestine,UN M49
+PRK,Democratic People's Republic of Korea,North Korea,UNTERM
+PRT,Portuguese Republic,Portugal,UNTERM
+PRY,Republic of Paraguay,Paraguay,UNTERM
+PSX,State of Palestine,Palestine,UNTERM
 PYF,French Polynesia,Fr. Polynesia,UN M49
-QAT,Qatar,Qatar,UN M49
-ROU,Romania,Romania,UN M49
-RUS,Russian Federation,Russia,UN M49
-RWA,Rwanda,Rwanda,UN M49
+QAT,State of Qatar,Qatar,UNTERM
+ROU,Romania,Romania,UNTERM
+RUS,Russian Federation,Russia,UNTERM
+RWA,Republic of Rwanda,Rwanda,UNTERM
 SAH,Western Sahara,W. Sahara,UN M49
-SAU,Saudi Arabia,Saudi Arabia,UN M49
+SAU,Kingdom of Saudi Arabia,Saudi Arabia,UNTERM
 SCR,Scarborough Reef,Scarborough Reef,Natural Earth
-SDN,Sudan,Sudan,UN M49
-SDS,South Sudan,S. Sudan,UN M49
-SEN,Senegal,Senegal,UN M49
+SDN,Republic of the Sudan,Sudan,UNTERM
+SDS,Republic of South Sudan,S. Sudan,UNTERM
+SEN,Republic of Senegal,Senegal,UNTERM
 SER,Serranilla Bank,Serranilla Bank,Natural Earth
-SGP,Singapore,Singapore,UN M49
+SGP,Republic of Singapore,Singapore,UNTERM
 SGS,South Georgia and the South Sandwich Islands,S. Geo. and the Is.,UN M49
 SHN,Saint Helena,Saint Helena,UN M49
-SLB,Solomon Islands,Solomon Is.,UN M49
-SLE,Sierra Leone,Sierra Leone,UN M49
-SLV,El Salvador,El Salvador,UN M49
-SMR,San Marino,San Marino,UN M49
+SLB,Solomon Islands,Solomon Is.,UNTERM
+SLE,Republic of Sierra Leone,Sierra Leone,UNTERM
+SLV,Republic of El Salvador,El Salvador,UNTERM
+SMR,Republic of San Marino,San Marino,UNTERM
 SOL,Somaliland,Somaliland,Natural Earth
-SOM,Somalia,Somalia,UN M49
+SOM,Federal Republic of Somalia,Somalia,UNTERM
 SPI,Southern Patagonian Ice Field,Southern Patagonian Ice Field,Natural Earth
 SPM,Saint Pierre and Miquelon,St. Pierre and Miquelon,UN M49
-SRB,Serbia,Serbia,UN M49
-STP,Sao Tome and Principe,São Tomé and Principe,UN M49
-SUR,Suriname,Suriname,UN M49
-SVK,Slovakia,Slovakia,UN M49
-SVN,Slovenia,Slovenia,UN M49
-SWE,Sweden,Sweden,UN M49
-SWZ,Eswatini,eSwatini,UN M49
+SRB,Republic of Serbia,Serbia,UNTERM
+STP,Democratic Republic of Sao Tome and Principe,São Tomé and Principe,UNTERM
+SUR,Republic of Suriname,Suriname,UNTERM
+SVK,Slovak Republic,Slovakia,UNTERM
+SVN,Republic of Slovenia,Slovenia,UNTERM
+SWE,Kingdom of Sweden,Sweden,UNTERM
+SWZ,Kingdom of Eswatini,eSwatini,UNTERM
 SXM,Sint Maarten (Dutch part),Sint Maarten,UN M49
-SYC,Seychelles,Seychelles,UN M49
-SYR,Syrian Arab Republic,Syria,UN M49
+SYC,Republic of Seychelles,Seychelles,UNTERM
+SYR,Syrian Arab Republic,Syria,UNTERM
 TCA,Turks and Caicos Islands,Turks and Caicos Is.,UN M49
-TCD,Chad,Chad,UN M49
-TGO,Togo,Togo,UN M49
-THA,Thailand,Thailand,UN M49
-TJK,Tajikistan,Tajikistan,UN M49
-TKM,Turkmenistan,Turkmenistan,UN M49
-TLS,Timor-Leste,Timor-Leste,UN M49
-TON,Tonga,Tonga,UN M49
-TTO,Trinidad and Tobago,Trinidad and Tobago,UN M49
-TUN,Tunisia,Tunisia,UN M49
-TUR,Türkiye,Turkey,UN M49
-TUV,Tuvalu,Tuvalu,UN M49
+TCD,Republic of Chad,Chad,UNTERM
+TGO,Togolese Republic,Togo,UNTERM
+THA,Kingdom of Thailand,Thailand,UNTERM
+TJK,Republic of Tajikistan,Tajikistan,UNTERM
+TKM,Turkmenistan,Turkmenistan,UNTERM
+TLS,Democratic Republic of Timor-Leste,Timor-Leste,UNTERM
+TON,Kingdom of Tonga,Tonga,UNTERM
+TTO,Republic of Trinidad and Tobago,Trinidad and Tobago,UNTERM
+TUN,Republic of Tunisia,Tunisia,UNTERM
+TUR,Republic of Türkiye,Turkey,UNTERM
+TUV,Tuvalu,Tuvalu,UNTERM
 TWN,Taiwan,Taiwan,Natural Earth
-TZA,United Republic of Tanzania,Tanzania,UN M49
-UGA,Uganda,Uganda,UN M49
-UKR,Ukraine,Ukraine,UN M49
+TZA,United Republic of Tanzania,Tanzania,UNTERM
+UGA,Republic of Uganda,Uganda,UNTERM
+UKR,Ukraine,Ukraine,UNTERM
 UMI,United States Minor Outlying Islands,U.S. Minor Outlying Is.,UN M49
-URY,Uruguay,Uruguay,UN M49
-USA,United States of America,United States of America,UN M49
+URY,Oriental Republic of Uruguay,Uruguay,UNTERM
+USA,United States of America,United States of America,UNTERM
 USG,United States Naval Base Guantanamo Bay,USNB Guantanamo Bay,Natural Earth
-UZB,Uzbekistan,Uzbekistan,UN M49
-VAT,Holy See,Vatican,UN M49
-VCT,Saint Vincent and the Grenadines,St. Vin. and Gren.,UN M49
-VEN,Venezuela (Bolivarian Republic of),Venezuela,UN M49
+UZB,Republic of Uzbekistan,Uzbekistan,UNTERM
+VAT,Holy See,Vatican,UNTERM
+VCT,Saint Vincent and the Grenadines,St. Vin. and Gren.,UNTERM
+VEN,Bolivarian Republic of Venezuela,Venezuela,UNTERM
 VGB,British Virgin Islands,British Virgin Is.,UN M49
 VIR,United States Virgin Islands,U.S. Virgin Is.,UN M49
-VNM,Viet Nam,Vietnam,UN M49
-VUT,Vanuatu,Vanuatu,UN M49
+VNM,Socialist Republic of Viet Nam,Vietnam,UNTERM
+VUT,Republic of Vanuatu,Vanuatu,UNTERM
 WLF,Wallis and Futuna Islands,Wallis and Futuna Is.,UN M49
 WSB,Akrotiri,Akrotiri,Natural Earth
-WSM,Samoa,Samoa,UN M49
-YEM,Yemen,Yemen,UN M49
-ZAF,South Africa,South Africa,UN M49
-ZMB,Zambia,Zambia,UN M49
-ZWE,Zimbabwe,Zimbabwe,UN M49
+WSM,Independent State of Samoa,Samoa,UNTERM
+YEM,Republic of Yemen,Yemen,UNTERM
+ZAF,Republic of South Africa,South Africa,UNTERM
+ZMB,Republic of Zambia,Zambia,UNTERM
+ZWE,Republic of Zimbabwe,Zimbabwe,UNTERM
