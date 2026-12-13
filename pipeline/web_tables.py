@@ -96,8 +96,10 @@ def main():
         for e in eps_list:
             col = counts[e][:, j]
             zm = np.flatnonzero(col == 0)
+            # zero_min lists every minute with none, so the page's text and strip use one calculation
             rec[f"e{e}"] = {"mean": round(float(col.mean()), 2), "min": int(col.min()), "zero_minutes": int(zm.size),
-                            "zero_utc": [str(np.datetime64(int(t[i]), "s"))[11:16] for i in zm[:20]]}
+                            "zero_utc": [str(np.datetime64(int(t[i]), "s"))[11:16] for i in zm[:20]],
+                            "zero_min": [int(i) for i in zm]}
         cities.append(rec)
     cities.sort(key=lambda r: -r["pop"])
     (out / "cities.json").write_text(json.dumps(cities, separators=(",", ":"), ensure_ascii=False))

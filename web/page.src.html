@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Starlink In View</title>
 <meta property="og:title" content="Starlink in view">
-<meta property="og:description" content="How many Starlink satellites can be seen from each place on Earth minute by minute and where the sky goes empty.">
+<meta property="og:description" content="Where on Earth, and for how many people, a minute-by-minute check finds no Starlink satellite 40 degrees or more above the horizon.">
 <meta property="og:image" content="https://hajygeld.github.io/starlink-in-view/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -399,7 +399,7 @@ function renderHero() {
   const s25 = L ? L.summary["25"] : m.days["25"][m.day], s40 = L ? L.summary["40"] : m.days["40"][m.day];
   $("hero-num").textContent = fmtMil(g.total);
   $("hero-text").textContent = L
-    ? "people live in places where, at some moment during these 24 hours, no Starlink satellite was 40 degrees or more above the horizon."
+    ? "people live in places where, at some moment during these 24 hours, no Starlink satellite is forecast to be 40 degrees or more above the horizon."
     : "people live in places where, at some moment on December 4th, no Starlink satellite was 40 degrees or more above the horizon.";
   $("hero-sub").textContent = `Of these individuals, ${fmt(100 * g.north_of_56 / g.total, 0)}% live north of latitude 56°N. Averaged over everyone and every minute, ${fmt(s25.pop_mean_day, 1)} satellites are 25° or higher and ${fmt(s40.pop_mean_day, 1)} are 40° or higher.`;
   if (L) {
@@ -407,11 +407,11 @@ function renderHero() {
     $("period").textContent = `Every 0.25-degree grid square on Earth is checked at its center every minute from ${periodText()}; population is the 2025 GHS-POP estimate.` +
       `${built ? ` Updated at ${built.toISOString().slice(11, 16)} UTC on ${dateLbl(built)}.` : ""}` +
       " Geometry only; that is, a satellite overhead does not guarantee a connection.";
-    $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection, but it is not sufficient on its own, since beams, ground stations, capacity, licensing and the user's dish all play a role. Thus, these figures describe geometry rather than service. Furthermore, the satellite positions for the period shown are calculated from CelesTrak's orbits, which are fitted to SpaceX's published predictions; the extent to which they differ from SpaceX's own predictions is measured below. The December 4th study, by contrast, used SpaceX's own published predictions directly.";
+    $("caveat").textContent = "These figures count the satellites above a chosen angle and thus describe geometry rather than service; a terminal can also use satellites lower in the sky, and whether a connection works depends on the terminal, beams, ground stations, capacity and licensing. Furthermore, the satellite positions for the period shown are calculated from CelesTrak's orbits, which are fitted to SpaceX's published predictions; the extent to which they differ from SpaceX's own predictions is measured below. The December 4th study, by contrast, used SpaceX's own published predictions directly.";
     $("now").hidden = false; $("now").onclick = () => { if (S.playing) $("play").click(); setMinute(nowMinute()); };
   } else {
     $("period").textContent = `Every 0.25-degree grid square on Earth is checked at its center every minute from ${periodText()}, using SpaceX's own published predictions; population is the 2025 GHS-POP estimate. Geometry only; that is, a satellite overhead does not guarantee a connection.`;
-    $("caveat").textContent = "A satellite high in the sky is necessary for a Starlink connection, but it is not sufficient on its own, since beams, ground stations, capacity, licensing and the user's dish all play a role. Thus, these figures describe geometry rather than service. The positions are SpaceX's own published predictions, as published before 00:00 UTC on that day.";
+    $("caveat").textContent = "These figures count the satellites above a chosen angle and thus describe geometry rather than service; a terminal can also use satellites lower in the sky, and whether a connection works depends on the terminal, beams, ground stations, capacity and licensing. The positions are SpaceX's own published predictions, as published before 00:00 UTC on that day.";
   }
 }
 function checkOutdated() {
@@ -440,7 +440,7 @@ function renderProof() {
   } else if (bk) {
     const worst = Math.max(...Object.values(bk.by_eps).map((r) => r.mismatch_rate));
     $("pf-check").textContent = fmt(100 * (1 - worst), 2) + "%";
-    $("pf-check-t").textContent = `of the satellite counts your browser calculates ${L ? "for the period shown" : "for December 4th"} match the main calculation, at ${fmt(bk.cells)} sampled populated places every minute${L && L.position_check ? ". Each period's positions are also compared with SpaceX's own predictions" : ""}.`;
+    $("pf-check-t").textContent = `of the satellite counts your browser calculates ${L ? "for the period shown" : "for December 4th"} match the main calculation at both height limits (the lower rate is shown), at ${fmt(bk.cells)} sampled populated places every minute${L && L.position_check ? ". Each period's positions are also compared with SpaceX's own predictions" : ""}.`;
   }
   document.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", () => { $(a.dataset.open).open = true; }));
 }
@@ -545,7 +545,7 @@ function drawLegend() {
   r.insertAdjacentHTML("beforeend", `<span class="num">${vmax} or more</span>`);
   L.appendChild(r);
   L.insertAdjacentHTML("beforeend", S.layer === "live"
-    ? `<span>satellites at ${e}° or higher, averaged over 10 minutes on a 1-degree grid</span><span><span class="swatch" style="background:var(--zero)"></span>a check in these 10 minutes found none</span><span><span class="swatch" style="background:rgb(${mix(ZRGB, BG_RGB, 0.55)})"></span>a check earlier in the period found none</span>`
+    ? `<span>satellites at ${e}° or higher, averaged over up to 10 minute checks on a 1-degree grid</span><span><span class="swatch" style="background:var(--zero)"></span>a check in these 10 minutes found none</span><span><span class="swatch" style="background:rgb(${mix(ZRGB, BG_RGB, 0.55)})"></span>a check earlier in the period found none</span>`
     : `<span>satellites at ${e}° or higher, averaged over the period</span>`);
 }
 function setLayer(l) {
@@ -553,11 +553,19 @@ function setLayer(l) {
   document.querySelectorAll("[data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layer === l)));
   paintLayer(); drawLegend();
 }
+// A choice is applied only once its data has loaded, and only if no later choice was made meanwhile;
+// a failed load puts the button back on the height still shown. A height the visitor set with the
+// slider while the data loaded is kept.
+let maskReq = 0;
+const pressMask = (e) => { $("mask-25").setAttribute("aria-pressed", String(e === 25)); $("mask-40").setAttribute("aria-pressed", String(e === 40)); };
 async function setMask(e) {
+  const req = ++maskReq, elevBefore = S.elev;
+  pressMask(e);
+  try { await ensureMask(e); } catch { if (req === maskReq) pressMask(S.mask); return; }
+  if (req !== maskReq) return;
   S.mask = e;
-  $("mask-25").setAttribute("aria-pressed", String(e === 25)); $("mask-40").setAttribute("aria-pressed", String(e === 40));
-  try { await ensureMask(e); } catch { return; }
-  setElev(e); paintLayer(); drawLegend(); renderSentence();
+  if (S.elev === elevBefore) setElev(e);
+  paintLayer(); drawLegend(); renderSentence();
 }
 document.querySelectorAll("[data-layer]").forEach((b) => (b.onclick = () => setLayer(b.dataset.layer)));
 $("mask-25").onclick = () => setMask(25); $("mask-40").onclick = () => setMask(40);
@@ -614,7 +622,7 @@ function setObserver(lon, lat, name, city) {
 }
 $("city").addEventListener("input", (ev) => {
   const q = fold(ev.target.value.trim()), R = $("results");
-  if (q.length < 2) { R.hidden = true; return; }
+  if (q.length < 2) { R.innerHTML = ""; R.hidden = true; return; }
   const hits = S.data.cities.filter((c) => fold(c.name).startsWith(q) || c.alt.some((a) => fold(a).startsWith(q))).slice(0, 8);
   R.innerHTML = "";
   for (const c of hits) {
@@ -624,20 +632,32 @@ $("city").addEventListener("input", (ev) => {
   }
   R.hidden = hits.length === 0;
 });
-$("city").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const b = $("results").querySelector("button"); if (b) b.click(); } });
+$("city").addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !$("results").hidden) { const b = $("results").querySelector("button"); if (b) b.click(); } });
 
+// "14:30 and 23:06 UTC on December 13th, and 00:57 UTC on December 14th"
+function timesText(mins) {
+  const groups = [];
+  for (const m of mins) {
+    const d = dayLbl(m), last = groups[groups.length - 1];
+    if (last && last.d === d) last.t.push(hhmm(m)); else groups.push({ d, t: [hhmm(m)] });
+  }
+  const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  return join(groups.map((g) => `${join(g.t)} UTC on ${g.d}`));
+}
 function renderSentence() {
   const el = $("sentence"), e = S.mask, when = S.L ? "In the period shown" : "On December 4th";
   if (S.obsCity && S.elev === e) {
     const k = S.obsCity[`e${e}`], zm = k.zero_minutes;
-    const times = zm ? ` (${k.zero_utc.slice(0, 4).join(", ")}${zm > 4 ? " and later" : ""} UTC)` : "";
+    const times = zm ? ` (${k.zero_min ? timesText(k.zero_min.slice(0, 4)) : k.zero_utc.slice(0, 4).join(", ") + " UTC"}${zm > 4 ? ", and later" : ""})` : "";
     el.innerHTML = zm === 0
       ? `${when}, every minute's check found at least ${plural(k.min, "satellite", "satellites")} at ${e}° or higher over <b>${S.obsCity.name}</b>, with an average of ${fmt(k.mean, 1)}.`
       : `${when}, <b style="color:var(--zero)">${plural(zm, "minute check", "minute checks")}</b> found no satellite at ${e}° or higher over <b>${S.obsCity.name}</b>${times}. On average, there were ${fmt(k.mean, 1)}.`;
-    el.insertAdjacentHTML("beforeend", `<span class="src">These figures were calculated at the city's coordinates once a minute, in double precision.</span>`);
+    el.insertAdjacentHTML("beforeend", `<span class="src">These figures were calculated at the city's coordinates once a minute, in double precision. The strip and the sky view are calculated in your browser and can differ by one where a satellite lies within a few thousandths of a degree of the limit.</span>`);
   } else if (S.strip) {
     const c = S.strip.counts, zm = c.filter((v) => v === 0).length, mean = c.reduce((a, b) => a + b, 0) / c.length;
-    el.innerHTML = `${when}, ${zm === 0 ? "no minute check" : `<b style="color:var(--zero)">${plural(zm, "minute check", "minute checks")}</b>`} found no satellite at ${S.elev}° or higher over this place, with an average of ${fmt(mean, 1)}.` +
+    el.innerHTML = (zm === 0
+      ? `${when}, every minute check found at least one satellite at ${S.elev}° or higher over this place, with an average of ${fmt(mean, 1)}.`
+      : `${when}, <b style="color:var(--zero)">${plural(zm, "minute check", "minute checks")}</b> found no satellite at ${S.elev}° or higher over this place, with an average of ${fmt(mean, 1)}.`) +
       `<span class="src">These figures were calculated in your browser from the published satellite positions.</span>`;
   } else el.textContent = "Calculating this place.";
 }
@@ -685,7 +705,7 @@ function computeStrip() {
   if (key === S.stripKey && S.strip) { drawStrip(); return; }
   S.stripKey = key; S.strip = null; const job = ++stripJob;
   const counts = new Uint16Array(1441); let m = 0;
-  $("strip-label").textContent = `Satellites at ${S.elev}° or higher, minute by minute. Orange marks are minutes with none.`;
+  $("strip-label").textContent = stripLabel();
   const step = () => {
     if (job !== stripJob) return;
     const end = Math.min(1441, m + 60);
@@ -714,10 +734,22 @@ function drawStrip(partial, upto) {
   for (let i = 0; i < n; i++) { const px = pl + (i / 1440) * w, py = 4 + h - (counts[i] / mx) * h; i ? x.lineTo(px, py) : x.moveTo(px, py); }
   x.stroke();
   x.fillStyle = ZERO;
-  for (let i = 0; i < n; i++) if (counts[i] === 0) x.fillRect(pl + (i / 1440) * w - 1, 4 + h - 8, 3, 8);
+  const zl = cityZeros();
+  if (zl) { for (const i of zl) if (i < n) x.fillRect(pl + (i / 1440) * w - 1, 4 + h - 8, 3, 8); }
+  else for (let i = 0; i < n; i++) if (counts[i] === 0) x.fillRect(pl + (i / 1440) * w - 1, 4 + h - 8, 3, 8);
   const cx = pl + (S.minute / 1440) * w; x.strokeStyle = BRIGHT; x.lineWidth = 1; x.beginPath(); x.moveTo(cx, 4); x.lineTo(cx, 4 + h); x.stroke();
 }
-function setElev(v) { S.elev = v; $("elev").value = v; $("elev-v").textContent = v + "°"; drawDome(); computeStrip(); renderSentence(); }
+// For a listed city at 25° or 40°, the orange marks come from the same double-precision list as the
+// sentence; otherwise from the counts calculated in the browser.
+function cityZeros() {
+  const k = S.obsCity?.[`e${S.elev}`];
+  return k && k.zero_min ? k.zero_min : null;
+}
+function stripLabel() {
+  return `Satellites at ${S.elev}° or higher at each minute check, calculated in your browser. ` +
+    (cityZeros() ? "Orange marks the checks with none in the double-precision calculation for this city." : "Orange marks the checks with none.");
+}
+function setElev(v) { S.elev = v; $("elev").value = v; $("elev-v").textContent = v + "°"; $("strip-label").textContent = stripLabel(); drawDome(); computeStrip(); renderSentence(); }
 $("elev").addEventListener("input", (ev) => setElev(+ev.target.value));
 
 // ---------------------------------------------------------------- time and playback
@@ -780,7 +812,7 @@ function pageChecks(wc, bk, enc, when) {
     rows.push([`Satellite positions between the 5-minute points sent to your browser, against the minute-by-minute positions (${fmt(it.sats_checked)} sampled satellites, every minute)`, `largest difference ${km(it.max_err_km)}, 99% within ${km(it.p99_err_km)}`]);
   }
   if (enc) rows.push([`Rounding in the compressed position file, for each coordinate, against the positions it was made from`, `at most ${fmt(enc.max_reconstruction_error_m, 1)} m`]);
-  if (bk?.decode) rows.push([`Your browser's unpacking of the position file, against the original (${fmt(bk.decode.checked_values)} values)`, bk.decode.mismatches === 0 ? "identical" : `${fmt(bk.decode.mismatches)} differ`]);
+  if (bk?.decode) rows.push([`Your browser's unpacking of the position file, against the encoder's own reconstruction (${fmt(bk.decode.checked_values)} values)`, bk.decode.mismatches === 0 ? "identical" : `${fmt(bk.decode.mismatches)} differ`]);
   for (const e of ["25", "40"]) if (wc?.[`grid_e${e}`]) rows.push([`Every grid point with a minute with none visible at ${e}° also shows orange in the animated map (${fmt(wc[`grid_e${e}`].cells_025_with_gap)} points)`, wc[`grid_e${e}`].all_gap_cells_flagged_in_animation ? "yes, all of them" : "no"]);
   if (!bk && when.startsWith("Checks run on the data for this period")) rows.push(["Satellite counts calculated in your browser, against the main calculation", "not run for this period"]);
   if (bk) for (const [e, r] of Object.entries(bk.by_eps)) {
@@ -800,20 +832,24 @@ function renderMethods() {
       ["Satellites", `${fmt(pr.n_used)} of ${fmt(pr.n_omm)} (${plural(pr.dropped, "was", "were")} left out as decayed or invalid)${pr.n_records !== undefined && (pr.n_parse_failed || pr.n_duplicate_records) ? `; ${fmt(pr.n_records)} records downloaded, ${fmt(pr.n_parse_failed)} unreadable and ${fmt(pr.n_duplicate_records)} repeated` : ""}`],
       ["How closely CelesTrak's orbits fit SpaceX's predictions (CelesTrak's figure)", `typically ${fmt(pr.fit_rms_km.median * 1000, 0)} m, 95% within ${fmt(pr.fit_rms_km.p95 * 1000, 0)} m`],
       ["Age of the orbit data at the start of the period", `typically ${fmt(pr.epoch_age_h_at_t0.median, 1)} hours, at most ${fmt(pr.epoch_age_h_at_t0.max, 1)} hours`],
+      ...(pr.downloaded_utc && !pr.reused_download_utc ? [["CelesTrak download", `${pr.downloaded_utc.slice(11, 16)} UTC on ${dateLbl(new Date(pr.downloaded_utc))}`]] : []),
       ...(pr.reused_download_utc ? [["CelesTrak download", `Since CelesTrak could not be reached for this update, the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${dateLbl(new Date(pr.reused_download_utc))} were used again`]] : [])], "text");
     if (pc && pc.by_check_time) {
       h += `<p>In order to measure how far these positions drift from SpaceX's own predictions over the course of the period, the job downloads small pieces of SpaceX's current prediction files for ${fmt(pc.satellites_attempted)} randomly selected satellites at five points in the period and compares the positions minute by minute. In total, ${fmt(pc.satellites_compared)} satellites were compared; ${fmt(pc.failed_or_unusable)} could not be downloaded or read, and ${fmt(pc.not_in_spacex_manifest)} had no SpaceX file.</p>`;
       h += table(["Hours into the period", "Age of the orbit data", "Typical difference", "90% within", "99% within", "Largest difference", "Comparisons"],
         pc.by_check_time.map((r) => [fmt(r.hours_into_window, 0), `${fmt(r.orbit_age_h_median, 1)} h`, km(r.diff_km.median), km(r.diff_km.p90), km(r.diff_km.p99), km(r.diff_km.max), fmt(r.comparisons)]));
       const first = pc.by_check_time[0], lastc = pc.by_check_time[pc.by_check_time.length - 1];
-      if (first && lastc) h += `<p>The positions are closest to SpaceX's predictions at the start of the period (typically ${km(first.diff_km.median)} apart) and drift as the orbit data ages: ${fmt(lastc.hours_into_window, 0)} hours in, they are typically ${km(lastc.diff_km.median)} apart and at most ${km(lastc.diff_km.max)}. Seen from the ground at a distance of approximately 800 km, 12 km corresponds to roughly 1 degree, which is enough to move a satellite close to the height limit to the other side of it. Thus, minute-by-minute results late in the period are less certain than early ones. The December 4th study, which used SpaceX's own predictions, does not have this limitation.</p>`;
+      if (first && lastc) {
+        const grows = lastc.diff_km.median > first.diff_km.median;
+        h += `<p>At ${fmt(first.hours_into_window, 0)} hours into the period, the positions were typically ${km(first.diff_km.median)} from SpaceX's predictions; at ${fmt(lastc.hours_into_window, 0)} hours, they were typically ${km(lastc.diff_km.median)} apart and at most ${km(lastc.diff_km.max)}.${grows ? " Thus, the difference grows as the orbit data ages." : ""} Seen from the ground at a distance of approximately 800 km, 12 km corresponds to roughly 1 degree, which is enough to move a satellite close to the height limit to the other side of it; minute-by-minute results are therefore less certain where the difference is larger. The December 4th study used SpaceX's own predictions directly and thus avoids this additional orbit fit, although both calculations rely on predictions rather than observations.</p>`;
+      }
     }
     h += pageChecks(L.checks, L.browser_check, L.positions_encoding, "Checks run on the data for this period, as shown on this page:");
     el.insertAdjacentHTML("beforeend", h);
   }
   const v = m.validation;
   let h = `<p class="source">These checks were run on the December 4th study, which used SpaceX's own published predictions.</p>`;
-  h += `<p>At five times of December 4th, at the 25° limit, the CUDA program's count at every grid point was compared with separate double-precision code, which was in turn checked against a brute-force recount at 20,000 points.</p>`;
+  h += `<p>At five times from 00:00 on December 4th to 00:00 on December 5th, at the 25° limit, the CUDA program's count at every grid point was compared with separate double-precision code, which was in turn checked against a brute-force recount at 20,000 points.</p>`;
   if (v) h += table(["Time (UTC)", "Grid points where the CUDA program differs from double precision", "Largest difference", "Double-precision code against a brute-force recount of 20,000 points"],
     v.epochs.map((e) => [`${e.utc.slice(11, 16)} on ${dateLbl(new Date(e.utc + "Z"))}`, `${fmt(e.gpu_vs_cpu_mismatch_points)} of ${fmt(v.n_points)}`, e.gpu_vs_cpu_max_abs_diff, e.cpu_vs_brute_mismatch_points === 0 ? "identical" : `${e.cpu_vs_brute_mismatch_points} differ`]));
   h += `<p>Wherever they differ, a satellite lies within rounding distance of the height limit, and the counts differ by one.</p>`;
@@ -866,7 +902,7 @@ function renderMethods() {
       ["Between 56°N and 62°N", fmtMil(g40["56_to_62"]), fmt(100 * g40["56_to_62"] / g40.total, 1) + "%"],
       ["Within 5 degrees of the equator", fmtMil(g40.equatorial_pm5), fmt(100 * g40.equatorial_pm5 / g40.total, 1) + "%"],
       ["Everyone in such places", fmtMil(g40.total), "100%"]]) +
-    `<p>Near the equator, ${fmt(g40.equatorial_cells_with_gap)} of the ${fmt(g40.equatorial_cells_total)} grid points within 5 degrees of it had a single minute check with nothing at 40° or higher. At the grid point covering Libreville (0.375°N, 9.375°E) at ${nm.utc.slice(11)} UTC, the highest satellite was at ${nm.max_elevation_deg.toFixed(1)}°, which was confirmed by a double-precision recount of all 11,178 satellites. Thus, these are near misses rather than holes in coverage.</p>`);
+    `<p>Near the equator, ${fmt(g40.equatorial_cells_with_gap)} of the ${fmt(g40.equatorial_cells_total)} grid points within 5 degrees of it had a single minute check with nothing at 40° or higher. At the grid point covering Libreville (0.375°N, 9.375°E) at ${nm.utc.slice(11)} UTC, the highest satellite was at ${nm.max_elevation_deg.toFixed(1)}°, which was confirmed by a double-precision recount of all 11,178 satellites. Thus, the highest satellite there was just below the 40° limit rather than absent.</p>`);
 }
 const hhmm0 = (minute) => `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")} UTC`;
 

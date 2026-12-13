@@ -38,6 +38,15 @@ def load(p):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def position_check(d, tag):
+    """This period's comparison with SpaceX's predictions, or None; a result for another period is never used."""
+    pc = load(d / "validate_positions.json")
+    if pc is not None and pc.get("tag") != tag:
+        print(f"WARNING: position check is for {pc.get('tag')}, not {tag}; leaving it out", file=sys.stderr)
+        return None
+    return pc
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
@@ -89,7 +98,7 @@ def main():
     prop = load(d / f"propagate_{a.tag}.json")
     prop.pop("epoch_unix_by_norad", None)
     live = {"tag": a.tag, "t0_utc": prop["t0_utc"], "hours": prop["hours"], "built_utc": prop.get("built_utc"),
-            "engine": a.engine, "propagation": prop, "position_check": load(d / "validate_positions.json"),
+            "engine": a.engine, "propagation": prop, "position_check": position_check(d, a.tag),
             "checks": load(raw / "checks.json"), "browser_check": browser,
             "positions_encoding": load(served / "sats.json")["positions"], "summary": {}}
     for e, rd in zip((25, 40), runs):
