@@ -16,9 +16,9 @@ Live page: <https://hajygeld.github.io/starlink-in-view/>. It is recalculated ab
 by `.github/workflows/refresh.yml`, which runs every hour and rebuilds when the published data
 is more than 3.5 hours old.
 
-> This is geometry, not service. A satellite high in the sky is necessary for a Starlink
-> connection but not sufficient: beams, ground stations, capacity, licensing and the
-> user's dish all matter.
+> These figures describe geometry rather than service. They count the satellites above a chosen
+> angle, 25 or 40 degrees, and cannot show whether a connection works, which also depends on the
+> terminal, beams, ground stations, capacity and licensing.
 
 ## Two parts
 
@@ -27,8 +27,8 @@ SpaceX's public feed. It holds the validated results and the benchmarks, includi
 cuGeo work. The days on either side (December 3rd and 5th) were run the same way as a check.
 
 **The live page** uses CelesTrak's orbits for Starlink, which CelesTrak fits to the same
-SpaceX predictions, and runs the same calculation about every 4 hours on GitHub's servers. Every
-refresh also measures how far its positions are from SpaceX's own current predictions, at
+SpaceX predictions, and runs the same calculation about every 4 hours on GitHub's servers. Each
+refresh also attempts to measure how far its positions are from SpaceX's own current predictions, at
 5 points across the 24-hour period, by downloading small byte ranges of SpaceX's files.
 
 ## Where each claim comes from
@@ -37,7 +37,7 @@ refresh also measures how far its positions are from SpaceX's own current predic
 |---|---|---|
 | Satellite positions, December 4th (SpaceX predictions, 60 s) | `pipeline/extract_day.py` (needs the private ephemcap archive), `pipeline/to_itrf.py` | `evidence/day/*.summary.json` |
 | Elevation test on every grid point, every minute | `pipeline/inview.py`, `pipeline/run_day.py` | `evidence/day/*.summary.json` |
-| CUDA program agrees with double precision at five times of December 4th at 25° (16 to 27 grid points differ, each by 1, at the height limit) | `pipeline/validate_inview.py` | `evidence/validation.json` |
+| CUDA program agrees with double precision at five times from 00:00 on December 4th to 00:00 on December 5th at 25° (16 to 27 grid points differ, each by 1, at the height limit) | `pipeline/validate_inview.py` | `evidence/validation.json` |
 | CUDA program 119 to 166 times faster than the same method on 16 processor threads, in the recorded runs (graphics card times average ten runs with the data on the card; processor times are single runs including data preparation; the ratio varies between runs) | `pipeline/bench_cpu_gpu.py` | `evidence/bench_cpu_gpu.json` |
 | A full day at one height limit: 13.8 s of graphics card time for the CUDA program (16.7 trillion satellite and place checks) | `pipeline/run_day.py` | `evidence/day/*.summary.json` (`kernel_s_total`) |
 | The processor version used for the live page gives the same count at every grid point as double precision, at three times of December 4th at both height limits | `pipeline/validate_cpu_grid.py` | `evidence/validate_cpu_grid.json` |

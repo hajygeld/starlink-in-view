@@ -22,6 +22,13 @@ import pandas as pd
 
 # Natural Earth code -> ISO 3166 alpha-3, where they differ for the same country or area
 NE_TO_ISO = {"SDS": "SSD", "PSX": "PSE", "SAH": "ESH", "ALD": "ALA"}
+# Common names and abbreviations people type into the page's country filter
+SEARCH_EXTRA = {"USA": ["USA", "US", "United States", "America"], "GBR": ["UK", "Britain", "Great Britain", "England"],
+                "CIV": ["Ivory Coast"], "CZE": ["Czech Republic"], "TUR": ["Turkey"], "VAT": ["Vatican"],
+                "NLD": ["Holland"], "MMR": ["Burma"], "SWZ": ["Swaziland"], "CPV": ["Cape Verde"],
+                "TLS": ["East Timor"], "MKD": ["Macedonia"], "COD": ["DR Congo", "DRC"], "PRK": ["North Korea"],
+                "KOR": ["South Korea"], "RUS": ["Russia"], "LAO": ["Laos"], "VNM": ["Vietnam"], "IRN": ["Iran"],
+                "SYR": ["Syria"], "BOL": ["Bolivia"], "VEN": ["Venezuela"], "TZA": ["Tanzania"], "MDA": ["Moldova"]}
 # Natural Earth long names that still contain abbreviations
 NE_LONG_NAMES = {"CNM": "United Nations Buffer Zone in Cyprus", "USG": "United States Naval Base Guantanamo Bay"}
 
@@ -40,8 +47,10 @@ def main():
     for r in ne.itertuples():
         iso = NE_TO_ISO.get(r.ADM0_A3, r.ADM0_A3 if r.ADM0_A3 == r.ISO_A3_EH else None)
         name, source = (formal.get(iso), "UNTERM") if iso in formal else (un.get(iso), "UN M49") if iso in un else (None, None)
-        rows.append((r.ADM0_A3, name or NE_LONG_NAMES.get(r.ADM0_A3, r.NAME_LONG), r.NAME, source or "Natural Earth"))
-    out = pd.DataFrame(rows, columns=["ADM0_A3", "NAME", "NAME_SHORT", "NAME_SOURCE"]).sort_values("ADM0_A3")
+        shown = name or NE_LONG_NAMES.get(r.ADM0_A3, r.NAME_LONG)
+        search = [x for x in dict.fromkeys([r.NAME, r.NAME_LONG, *SEARCH_EXTRA.get(r.ADM0_A3, [])]) if x and x != shown]
+        rows.append((r.ADM0_A3, shown, r.NAME, " | ".join(search), source or "Natural Earth"))
+    out = pd.DataFrame(rows, columns=["ADM0_A3", "NAME", "NAME_SHORT", "SEARCH", "NAME_SOURCE"]).sort_values("ADM0_A3")
     out.to_csv(a.out, index=False, lineterminator="\n")
     print(f"{len(out)} areas: " + ", ".join(f"{n} from {k}" for k, n in out.NAME_SOURCE.value_counts().items()))
     print(out[out.NAME_SOURCE == "Natural Earth"].to_string(index=False))

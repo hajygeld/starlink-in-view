@@ -1,7 +1,7 @@
 """City summaries (float64, exact city coordinates) and the country table for the page.
 
-cities.json: name, country, lat, lon, pop_max, and per mask: mean in view, minutes with
-             zero, min, and the UTC minutes that were empty (float64 elevation test)
+cities.json: name, country, lat, lon, pop_max and per mask: mean in view, minutes with
+             zero, min and the UTC minutes that were empty (float64 elevation test)
 countries.json: population (30" assignment + nearest fill), pop-weighted mean in view,
              people in cells with any empty minute, worst-minute share covered (per mask)
 
@@ -65,9 +65,13 @@ def main():
     # official country names (pipeline/country_names.py), used for the cities and the country table
     ne = read_table(a.ne)
     names = ne[["ADM0_A3", "NAME"]].rename(columns={"ADM0_A3": "adm0", "NAME": "name"})
-    if "NAME_SHORT" in ne:                       # the common short name, for the page's country filter
+    if "SEARCH" in ne:                           # other names the page's country filter should find
+        names["alt"] = ne["SEARCH"].where(ne["SEARCH"].fillna("") != "")
+    elif "NAME_SHORT" in ne:
         names["alt"] = ne["NAME_SHORT"].where(ne["NAME_SHORT"] != ne["NAME"])
     name_of = dict(zip(names.adm0, names.name))
+    # the places file uses ISO codes where Natural Earth's country table uses its own
+    ISO_TO_NE = {"SSD": "SDS", "PSE": "PSX", "ESH": "SAH", "ALA": "ALD"}
 
     # ---- cities (float64, exact coordinates)
     pl = read_table(a.places)
@@ -91,7 +95,7 @@ def main():
             counts[e][k] = np.minimum(c[e], 255)
     cities = []
     for j, row in enumerate(pl.itertuples(index=False)):
-        rec = {"name": row.name, "alt": alts(row), "country": name_of.get(row.adm0_a3, row.adm0name), "adm0": row.adm0_a3,
+        rec = {"name": row.name, "alt": alts(row), "country": name_of.get(ISO_TO_NE.get(row.adm0_a3, row.adm0_a3), row.adm0name), "adm0": row.adm0_a3,
                "lat": round(float(row.latitude), 4), "lon": round(float(row.longitude), 4), "pop": int(row.pop_max)}
         for e in eps_list:
             col = counts[e][:, j]

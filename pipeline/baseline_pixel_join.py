@@ -1,6 +1,6 @@
 """GEOS baseline for the 42.6M-pixel -> country join, streamed by Parquet row
 group so memory stays bounded. Uses shapely 2 STRtree.query(predicate="intersects")
-(vectorised GEOS, the fastest single-process CPU path in the Python stack), with
+(vectorized GEOS, the fastest single-process CPU path in the Python stack), with
 an optional process pool for the multi-core number.
 
 Output: (cell, adm0, pop) aggregated, so it can be compared with cuGeo's result.

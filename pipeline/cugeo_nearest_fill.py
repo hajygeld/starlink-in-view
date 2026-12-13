@@ -1,5 +1,5 @@
 """Assign populated pixels that fall outside every Natural Earth polygon (coastline
-generalisation) to the nearest country, with cuGeo.
+generalization) to the nearest country, with cuGeo.
 
   stage unmatched : cuGeo LEFT JOIN ... WHERE c.adm0 IS NULL -> unmatched.parquet (EPSG:4326)
   stage nearest   : cuGeo LATERAL nearest (ORDER BY <-> LIMIT 1) on layers projected to

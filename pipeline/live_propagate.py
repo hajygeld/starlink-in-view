@@ -1,6 +1,6 @@
 """Live positions from CelesTrak SupGP (OMM fitted to SpaceX's public Starlink ephemerides).
 
-Propagates every OMM with SGP4 (vectorised sgp4 SatrecArray) at 60 s over the window
+Propagates every OMM with SGP4 (vectorized sgp4 SatrecArray) at 60 s over the window
 [t0, t0 + hours], converts TEME -> ITRS (GMST 1982 + polar motion, the frame SGP4
 is defined in) and ITRS -> GCRS with the same IAU 2006/2000A matrices the rest of the
 pipeline uses. Writes the two files the pipeline already consumes:
@@ -96,6 +96,10 @@ def main():
     lon, lat, h = erfa.gc2gd(1, np.nan_to_num(r_itrf) * 1000.0)
     h = np.where(np.isfinite(r_itrf).all(axis=2), h / 1000.0, np.nan)
     ok = np.isfinite(h).all(axis=1) & (np.nanmin(h, axis=1) >= a.min_height_km)
+    # a file that parses but leaves few usable satellites after propagation is refused before anything
+    # is written, so refresh.sh can fall back to the last good download
+    if ok.sum() < max(1000, 0.9 * len(recs)):
+        sys.exit(f"only {int(ok.sum())} of {len(recs)} satellites survive propagation; refusing to build a period from {a.omm}")
     norad = np.array([int(r["NORAD_CAT_ID"]) for r in recs])
     epochs = np.array([dt.datetime.fromisoformat(r["EPOCH"]).replace(tzinfo=dt.timezone.utc).timestamp() for r in recs])
     rms = np.array([float(r.get("RMS") or "nan") for r in recs])

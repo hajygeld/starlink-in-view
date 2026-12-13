@@ -77,8 +77,10 @@ def main():
             fontsize=13, family=sans)
     tx.text(0.06, 0.25, "Bright orange: where people live.\nDim orange: where nobody lives.", color=DIM,
             fontsize=11, family=sans, va="top", linespacing=1.4)
-    tx.text(0.06, 0.11, "SpaceX's own predictions for 11,178 satellites, checked\nevery minute at every 0.25-degree "
+    tx.text(0.06, 0.15, "SpaceX's own predictions for 11,178 satellites, checked\nevery minute at every 0.25-degree "
             "grid square.", color=DIM, fontsize=9.5, family=sans, va="top", linespacing=1.4)
+    tx.text(0.06, 0.055, "Population: GHS-POP 2025, European Commission JRC (CC BY 4.0).", color=DIM,
+            fontsize=9.5, family=sans, va="top")
     fig.savefig(a.out, facecolor=BG, dpi=100)
     print("wrote", a.out)
 

@@ -2,7 +2,7 @@
 the page's methods panel reports.
 
 Outputs (under --out):
-  sats.bin        float32 EME2000 positions, 10-min nodes, layout [epoch][sat][xyz], km
+  sats.bin        float32 EME2000 positions, 5-minute nodes, layout [epoch][sat][xyz], km
   rot.bin         float32 GCRS->ITRS matrices for every minute [minute][3][3]
   sats.json       norad list, shell label per satellite, node times, interpolation settings
   grid_e{E}.bin   1° x 10-min animation frames per elevation mask:

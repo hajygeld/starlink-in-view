@@ -242,10 +242,10 @@ td.gap { color: var(--zero); }
   </section>
 
   <details class="panel" id="countries">
-    <summary>Countries</summary>
+    <summary>Countries and areas</summary>
     <div class="bar"><p class="source" id="ct-src"></p><input class="filter" id="ct-filter" type="search" placeholder="Filter countries" aria-label="Filter countries"></div>
     <div class="tablewrap scroll"><table id="ct"><thead></thead><tbody></tbody></table></div>
-    <p class="source">Population: the GHS-POP R2023A estimate for 2025 from the European Commission's Joint Research Centre, at 30 arcseconds (approximately 1 km), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. For this page, each populated square was placed in a country with NVIDIA cuGeo, and squares outside the mapped country outlines were assigned to the nearest one; the squares were then added up into 0.25-degree grid squares.</p>
+    <p class="source">Population: the GHS-POP R2023A estimate for 2025 from the European Commission's Joint Research Centre, at 30 arcseconds (approximately 1 km), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Names follow the UN terminology database, the UN M49 list and Natural Earth, and do not express a view on sovereignty. For this page, each populated square was placed in a country with NVIDIA cuGeo, and squares outside the mapped country outlines were assigned to the nearest one; the squares were then added up into 0.25-degree grid squares.</p>
   </details>
 
   <details class="panel" id="methods">
@@ -375,7 +375,7 @@ async function ensureMask(e) {
     if (!S.grid[e]) S.grid[e] = parseGrid(await getBin(fileOf(`grid_e${e}`, `grid_e${e}.txt`)));
   } catch {
     $("map-status").hidden = false;
-    $("map-status").textContent = "A newer period has been published since this page loaded; please reload the page to see it.";
+    $("map-status").textContent = "The data for this height could not be loaded. Please try again, or reload the page.";
     throw new Error("stale");
   }
 }
@@ -563,6 +563,7 @@ async function setMask(e) {
   pressMask(e);
   try { await ensureMask(e); } catch { if (req === maskReq) pressMask(S.mask); return; }
   if (req !== maskReq) return;
+  $("map-status").hidden = true;   // clears the message left by an earlier failed attempt
   S.mask = e;
   if (S.elev === elevBefore) setElev(e);
   paintLayer(); drawLegend(); renderSentence();
@@ -834,6 +835,7 @@ function renderMethods() {
       ["Age of the orbit data at the start of the period", `typically ${fmt(pr.epoch_age_h_at_t0.median, 1)} hours, at most ${fmt(pr.epoch_age_h_at_t0.max, 1)} hours`],
       ...(pr.downloaded_utc && !pr.reused_download_utc ? [["CelesTrak download", `${pr.downloaded_utc.slice(11, 16)} UTC on ${dateLbl(new Date(pr.downloaded_utc))}`]] : []),
       ...(pr.reused_download_utc ? [["CelesTrak download", `Since CelesTrak could not be reached for this update, the orbits downloaded at ${pr.reused_download_utc.slice(11, 16)} UTC on ${dateLbl(new Date(pr.reused_download_utc))} were used again`]] : [])], "text");
+    if (!pc || !pc.by_check_time) h += `<p>The comparison with SpaceX's own predictions could not be completed for this period.</p>`;
     if (pc && pc.by_check_time) {
       h += `<p>In order to measure how far these positions drift from SpaceX's own predictions over the course of the period, the job downloads small pieces of SpaceX's current prediction files for ${fmt(pc.satellites_attempted)} randomly selected satellites at five points in the period and compares the positions minute by minute. In total, ${fmt(pc.satellites_compared)} satellites were compared; ${fmt(pc.failed_or_unusable)} could not be downloaded or read, and ${fmt(pc.not_in_spacex_manifest)} had no SpaceX file.</p>`;
       h += table(["Hours into the period", "Age of the orbit data", "Typical difference", "90% within", "99% within", "Largest difference", "Comparisons"],

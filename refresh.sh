@@ -11,41 +11,43 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ENGINE=${ENGINE:-cpu}
 mkdir -p work/raw work/live site cache
-REUSED=""        # set only when a failed download forced the reuse
-DOWNLOADED=""    # when the orbits in use were downloaded (Unix time)
 NOW=$(date -u +%s)
+
+# The cached copy is used (for reuse or as the comparison for a new download) only if it passes
+# the same check as a new download, so a damaged cache can never block recovery.
 AGE=-1
-PREVIOUS=()     # the cached file, which a new download is compared with
-if [ -f cache/supgp.json ] && [ -f cache/supgp.downloaded ]; then
+PREVIOUS=()
+if [ -f cache/supgp.json ] && [ -f cache/supgp.downloaded ] && python pipeline/check_supgp.py cache/supgp.json; then
   AGE=$(( NOW - $(cat cache/supgp.downloaded) )); PREVIOUS=(--previous cache/supgp.json)
+elif [ -f cache/supgp.json ]; then
+  echo "The cached orbit file failed the check and will not be used"
 fi
+
+# Propagate one input file; the step fails if too few satellites survive (see live_propagate.py).
+propagate() {
+  python pipeline/live_propagate.py "$1" --t0 auto --hours 24 --out-dir work/live "${@:2}"
+}
 
 if [ -n "${SUPGP_FILE:-}" ]; then
   cp "$SUPGP_FILE" work/raw/supgp.json
+  propagate work/raw/supgp.json
 elif [ "$AGE" -ge 0 ] && [ "$AGE" -lt 7200 ]; then
   echo "Reusing the orbits downloaded $(( AGE / 60 )) minutes ago (CelesTrak asks for two hours between downloads)"
   cp cache/supgp.json work/raw/supgp.json
-  DOWNLOADED=$(cat cache/supgp.downloaded)
-elif curl -fsS --compressed --connect-timeout 30 --max-time 180 --retry 4 --retry-delay 45 --retry-all-errors \
-      -A "starlink-in-view/0.1" -o work/raw/supgp.new.json \
-      "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink&FORMAT=json" \
-    && python pipeline/check_supgp.py work/raw/supgp.new.json "${PREVIOUS[@]}"; then
-  # only a reply that passes the full check replaces the cached copy, together with its time
+  propagate work/raw/supgp.json --downloaded "$(cat cache/supgp.downloaded)"
+elif curl -fsS --compressed --connect-timeout 30 --max-time 180 --retry 4 --retry-delay 45 --retry-all-errors       -A "starlink-in-view/0.1" -o work/raw/supgp.new.json       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink&FORMAT=json"     && python pipeline/check_supgp.py work/raw/supgp.new.json "${PREVIOUS[@]}"     && propagate work/raw/supgp.new.json --downloaded "$NOW"; then
+  # the new file replaces the cached copy, with its time, only after it has been propagated successfully
   mv work/raw/supgp.new.json work/raw/supgp.json
   cp work/raw/supgp.json cache/supgp.json
-  date -u +%s > cache/supgp.downloaded
-  DOWNLOADED=$(cat cache/supgp.downloaded)
+  echo "$NOW" > cache/supgp.downloaded
 elif [ "$AGE" -ge 0 ] && [ "$AGE" -lt 72000 ]; then
-  echo "CelesTrak download failed or was unusable; reusing the download from $(date -u -d @"$(cat cache/supgp.downloaded)" +%H:%M) UTC"
+  echo "A fresh usable file was not available from CelesTrak; reusing the download from $(date -u -d @"$(cat cache/supgp.downloaded)" +%H:%M) UTC"
   cp cache/supgp.json work/raw/supgp.json
-  REUSED=$(cat cache/supgp.downloaded)
-  DOWNLOADED=$REUSED
+  propagate work/raw/supgp.json --downloaded "$(cat cache/supgp.downloaded)" --reused-download "$(cat cache/supgp.downloaded)"
 else
-  echo "CelesTrak download failed or was unusable, and there is no recent download to reuse; keeping the previous period online" >&2
+  echo "A fresh usable file was not available from CelesTrak, and there is no recent download to reuse; keeping the previous period online" >&2
   exit 1
 fi
-python pipeline/live_propagate.py work/raw/supgp.json --t0 auto --hours 24 --out-dir work/live \
-  ${DOWNLOADED:+--downloaded "$DOWNLOADED"} ${REUSED:+--reused-download "$REUSED"}
 TAG=$(cat work/live/latest.txt)
 
 # Positions against SpaceX's own predictions at +0, +6, +12, +18 and +23 h (small byte ranges only).
